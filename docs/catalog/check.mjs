@@ -114,7 +114,7 @@ for (const r of CATALOG.retired) {
       for (const m of text.matchAll(re)) {
         if (inComment(text, m.index)) continue;
         if ((r.allow || []).some(a => a.file === f.rel && snippet(text, m.index).includes(a.text))) continue;
-        add({ severity: r.severity, id: r.id, decision: r.decision, where: `${repo}/${f.rel}:${lineOf(text, m.index)}`, msg: `${r.reason} — «${snippet(text, m.index)}»` });
+        add({ severity: (r.pending || []).includes(f.rel) ? 'warn' : r.severity, id: r.id, decision: r.decision, where: `${repo}/${f.rel}:${lineOf(text, m.index)}`, msg: `${r.reason} — «${snippet(text, m.index)}»` });
       }
     }
   }

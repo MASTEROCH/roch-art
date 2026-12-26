@@ -1,13 +1,13 @@
 {
   "about": "Единый каталог предложений экосистемы ROCH — источник истины для цен, условий и статусов. Пространство product_id совпадает с ProductId в roch-client-engine/packages/core/src/catalog.ts. Страж: node docs/catalog/check.mjs. Цены здесь не меняются без подтверждения Романа.",
-  "version": "2026-11-14",
-  "updated_at": "2026-11-14",
+  "version": "2026-12-27",
+  "updated_at": "2026-12-27",
   "canonical_rule": "Цены едины во всех продуктах, эталон — живой сайт roch-art.com (решение Романа 14.11.2026; записано в roch-client-engine catalog.ts).",
   "currency_rule": "USD — денежная цена. XTR — номинал Telegram Stars; долларовая цена рядом с ним — заявленная (display_usd), курс и доход от вывода не предполагаются.",
   "decisions": {
     "date": "2026-11-14", "doc": "docs/DECISIONS_D1-D6.md",
     "D1": "ROCH AI Pro — «до 20 разборов в сутки, 30 дней, без автопродления»",
-    "D2": "в ROCH AI только лестница $480 / $1 560 / $5 260; цена предложения после разбора — из roch-ai/lib/pricing.ts REBUILD_FROM по объёму",
+    "D2": "заменено 27.12.2026: лестница $490 / $1 500 / от $5 500 (бриф «стратегическое усиление сайта»); ROCH AI переходит на неё отдельной выкаткой; прежнее: $480 / $1 560 / $5 260; цена предложения после разбора — из roch-ai/lib/pricing.ts REBUILD_FROM по объёму",
     "D3": "бесплатных разборов 3",
     "D4": "оплата ROCH AI: строгая сумма и валюта, честные сообщения, /paysupport, журнал (миграция 0004 — после восстановления базы)",
     "D5": "Motion: MCP проверяет covers(), пакет без автопродления докупается",
@@ -39,42 +39,53 @@
     },
     {
       "product_id": "unpacking",
-      "name": "Распаковка идеи",
+      "name": "Разбор продукта",
       "brand": "ROCH",
-      "role": "персональная экспертиза: 2 часа с Романом",
+      "role": "персональная экспертиза: видеоразбор одного пути клиента, 2 рабочих дня",
       "landing": "https://roch-art.com",
       "status": "confirmed",
-      "price": 480, "currency": "USD",
-      "terms": "2 часа × $240; 100% до встречи; засчитывается в упаковку, если она заказана в течение 7 дней",
-      "sources": ["roch-art-business/index.html:1963", "roch-art-business/terms.html:77", "roch-art-business/pay.html:133"],
-      "aliases": ["$500 консультация (смета Folkville — не офер)", "Founder Reality Check $500 (бриф Client Engine)"]
+      "price": 490,
+      "currency": "USD",
+      "terms": "видеоразбор одного сценария, три правки по приоритету, эскиз главной; оплата до начала; все $490 засчитываются в прототип того же сценария в течение 14 дней",
+      "sources": [
+        "roch-art-business/index.html OFFERS.review"
+      ],
+      "aliases": [
+        "$500 консультация (смета Folkville — не офер)",
+        "Founder Reality Check $500 (бриф Client Engine)"
+      ],
+      "previous": "до 27.12.2026: «Распаковка идеи», $480, зачёт 7 дней — /terms и /pay ещё на этой версии"
     },
     {
       "product_id": "packaging",
-      "name": "Упаковка продукта",
+      "name": "Живой прототип",
       "brand": "ROCH",
-      "role": "персональная экспертиза: 3 дня",
+      "role": "персональная экспертиза: до пяти связанных экранов, 3 рабочих дня",
       "landing": "https://roch-art.com",
       "status": "confirmed",
-      "price": 1560, "currency": "USD",
-      "terms": "3 дня × $520; 50/50 ($780 + $780, или $540 + $540 после зачёта распаковки); 2 круга правок",
-      "sources": ["roch-art-business/index.html:2355", "roch-art-business/terms.html:86"]
+      "price": 1500,
+      "currency": "USD",
+      "terms": "до пяти связанных экранов одного сценария, паспорт идеи, вопросы для теста, ориентир сметы; после зачёта разбора остаётся $1 010",
+      "sources": [
+        "roch-art-business/index.html OFFERS.proto"
+      ],
+      "previous": "до 27.12.2026: «Упаковка продукта», $1 560, 50/50 — /terms и /pay ещё на этой версии"
     },
     {
       "product_id": "apphub_express",
-      "name": "Запуск под ключ",
+      "name": "Запуск с AppHUB",
       "brand": "AppHUB",
-      "role": "упаковка + продукт AppHUB",
+      "role": "первая рабочая версия командой AppHUB",
       "landing": "https://roch-art.com",
       "status": "confirmed",
-      "price": 5260, "currency": "USD",
-      "terms": "$5 260 = упаковка $1 560 + приложение на готовой базе AppHub $3 700; цена фиксированная, меняется только срок; 50/50 ($2 630 × 2); 1–2 недели, точный срок — после распаковки; зачёт распаковки $480 действует (упаковка входит в запуск)",
-      "sources": ["roch-art-business/index.html:2370"],
-      "resolved": [
-        "D2, 14.11.2026: цена фиксированная — $5 260, без «from»; Client Engine показывает так же (docs/DECISIONS_D1-D6.md)",
-        "D2: «$3 700» — приложение на готовой базе AppHub внутри запуска; «Разработка AppHUB от $5 000» (apphub_custom) — отдельный продукт, разработка с нуля по оценке. Противоречия нет",
-        "D2: зачёт распаковки ($480 в течение 7 дней) распространяется на запуск, потому что упаковка — его часть"
-      ]
+      "price": 5500,
+      "currency": "USD",
+      "terms": "от $5 500, от 2 недель; $5 500 — нижняя граница, состав, интеграции и итоговая смета фиксируются до старта",
+      "sources": [
+        "roch-art-business/index.html OFFERS.launch"
+      ],
+      "price_from": true,
+      "previous": "до 27.12.2026: «Запуск под ключ», фиксированные $5 260"
     },
     {
       "product_id": "branding",
@@ -151,11 +162,11 @@
   "promotions": [
     {
       "promo_id": "motion_pro_bonus",
-      "name": "ROCH Motion Pro в подарок к упаковке",
+      "name": "ROCH Motion Pro в подарок к прототипу",
       "value": "590 XTR → 0",
-      "condition": "упаковка заказана в течение 48 часов после распаковки",
+      "condition": "прототип заказан в течение 48 часов после разбора",
       "sources": ["roch-art-business/index.html:2403"],
-      "copy_conflict": "окно зачёта распаковки — 7 дней, окно бонуса — 48 часов; на странице оба рядом"
+      "copy_conflict": "окно зачёта разбора — 14 дней, окно бонуса — 48 часов; на главной условия разведены"
     }
   ],
 
@@ -178,16 +189,16 @@
     { "id": "roch_motion.pack100", "repo": "motion", "file": "данные/магазин.js", "regex": "year:\\s*\\{ stars: (\\d+)", "expect": "1490" },
     { "id": "roch_motion.lifetime", "repo": "motion", "file": "данные/магазин.js", "regex": "life:\\s*\\{ stars: (\\d+)", "expect": "13900" },
     { "id": "roch_motion.updates_year", "repo": "motion", "file": "данные/магазин.js", "regex": "upd:\\s*\\{ stars: (\\d+)", "expect": "2900" },
-    { "id": "unpacking.site", "repo": "roch-art", "file": "index.html", "contains": "$480" },
-    { "id": "packaging.site", "repo": "roch-art", "file": "index.html", "contains": "$1 560" },
-    { "id": "apphub_express.site", "repo": "roch-art", "file": "index.html", "contains": "$5 260" }
+    { "id": "unpacking.site", "repo": "roch-art", "file": "index.html", "regex": "\"review\": \\{ \"sum\": (\\d+)", "expect": "490" },
+    { "id": "packaging.site", "repo": "roch-art", "file": "index.html", "regex": "\"proto\":\\s+\\{ \"sum\": (\\d+)", "expect": "1500" },
+    { "id": "apphub_express.site", "repo": "roch-art", "file": "index.html", "regex": "\"launch\": \\{ \"sum\": (\\d+)", "expect": "5500" }
   ],
 
   "retired": [
-    { "id": "old-packaging-1490", "severity": "error", "repos": ["roch-ai", "roch-art"], "regex": "\\$\\s?1[ ,]?490", "reason": "упаковка стоит $1 560", "decision": "D2" },
+    { "id": "old-packaging-1490", "severity": "error", "repos": ["roch-ai", "roch-art"], "regex": "\\$\\s?1[ ,]?490", "reason": "прототип стоит $1 500", "decision": "D2" },
     { "id": "old-ai-upsell", "severity": "error", "repos": ["roch-ai"], "regex": "\\$\\s?2[ ,]?499|\\$\\s?999\\b|\\b2499\\b", "reason": "Full Build $2499 / Level 4 $999 — офферов больше нет; эталон — $480 / $1 560 / $5 260", "decision": "D2" },
     { "id": "old-ai-proposal-499", "severity": "error", "repos": ["roch-ai"], "regex": "\\$\\s?499\\b|\\b4999\\b", "reason": "«от $499/2499/4999» в CTA после аудита сайта — старая лестница", "decision": "D2" },
-    { "id": "tlprice-nojs-1500", "severity": "error", "repos": ["roch-art"], "regex": "id=\"tlPrice\"[^>]*>\\s*\\$1 500", "reason": "без JS и для поисковиков бегунок показывает $1 500 вместо $1 560", "decision": "fix" },
+    { "id": "old-ladder-2026-11", "severity": "error", "repos": ["roch-art"], "pending": ["terms.html", "pay.html"], "pending_doc": "docs/PRICES_2026-12-27.md", "regex": "\\$\\s?(480|540|780)\\b|\\$\\s?1[ ,\u00a0]?560|\\$\\s?(2[ ,\u00a0]?630|3[ ,\u00a0]?700|5[ ,\u00a0]?260)", "reason": "лестница до 27.12.2026; живая — $490 / $1 500 / от $5 500", "decision": "D2" },
     { "id": "free-five", "severity": "error", "repos": ["roch-ai", "roch-art", "roch-audit-live"], "regex": "перв[а-яё]* 5 разбор|[Ff]irst 5 (audits|analyses|breakdowns)|FIRST 5 BREAKDOWNS|\\(first 5\\)|5 free (audits|analyses|breakdowns)", "reason": "бесплатных разборов 3 (lib/store.ts, миграция 0001)", "decision": "D3" },
     { "id": "pro-unlimited", "severity": "error", "repos": ["roch-ai"], "regex": "[Бб]езлимит|[Uu]nlimited", "reason": "Pro — до 20 разборов в сутки", "decision": "D1", "allow": [{ "file": "app/page.tsx", "text": "Unlimited projects", "why": "учебный пример EXAMPLE_CODE, а не обещание ROCH AI" }] },
     { "id": "pro-cancel", "severity": "error", "repos": ["roch-ai"], "regex": "[Оо]тмена в один тап|[Cc]ancel (in|with) one tap|[Cc]ancel anytime", "reason": "Pro — разовая оплата на 30 дней, отменять нечего", "decision": "D1" },

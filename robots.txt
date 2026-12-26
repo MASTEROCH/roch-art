@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roch-art.com/sitemap.xml
