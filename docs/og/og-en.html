@@ -1,27 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><style>
-:root{--bg:#050706;--text:#fff;--text2:rgba(240,248,243,.88);--lime:#D4FF4F;
+/* Обложка ссылки roch-art.com. Свет, которым очерчен Роч, продолжается линией под заголовком.
+   Снять: 1200x630, dpr 2, JPEG. Фото: roch-lime.webp (кадр Роча 27.12.2026, лицо не менять; тон кожи сведён к Hero: свечение на лицо не класть). */
+:root{--bg:#000;--text:#fff;--text2:rgba(240,248,243,.86);--lime:#D4FF4F;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1200px;height:630px;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--text);position:relative}
-.glow{position:absolute;inset:0;background:radial-gradient(60% 70% at 85% 15%,rgba(212,255,79,.14),transparent 62%),linear-gradient(180deg,#07100B 0%,#050706 100%)}
-.pic{position:absolute;left:-90px;top:0;width:620px;height:630px;
-  -webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
-.pic img{width:630px;height:630px;object-fit:cover;object-position:50% 30%;display:block}
-.col{position:absolute;left:520px;right:48px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:0}
-.eb{font-size:24px;font-weight:800;letter-spacing:.01em;color:var(--text2);white-space:nowrap}
-.eb b{color:var(--lime);font-weight:900}
-h1{margin-top:18px;font-size:88px;line-height:.98;font-weight:900;letter-spacing:-.045em}
-h1 span{display:block}
-h1 .l{color:var(--lime);text-shadow:0 0 40px rgba(212,255,79,.45)}
-.sub{margin-top:22px;font-size:31px;line-height:1.2;font-weight:700;color:var(--text2);letter-spacing:-.02em}
-.foot{margin-top:26px;display:flex;align-items:center;gap:18px}
-.pill{padding:12px 22px;border-radius:99px;font-size:24px;font-weight:800;color:#fff;letter-spacing:-.01em;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3),inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.site{font-size:24px;font-weight:800;color:var(--text)}
-</style></head><body><div class="glow"></div>
-<div class="pic"><img src="roch-profile.webp" alt=""></div>
-<div class="col">
-  <div class="eb"><b>Roman Chernyavsky</b> · ROCH</div>
-  <h1><span>From idea to</span><span>prototype</span><span class="l">in 3 days.</span></h1>
-  <p class="sub">Have a product? I’ll find where customers drop off.</p>
-  <div class="foot"><span class="pill">Prototype $1,500 · Review $490</span><span class="site">roch-art.com</span></div>
-</div></body></html>
+.pic{position:absolute;right:-62px;top:0;width:1120px;height:630px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.aura{position:absolute;inset:0;background:radial-gradient(60% 40% at 30% 104%,rgba(212,255,79,.13),transparent 70%);mix-blend-mode:screen}
+svg{position:absolute;inset:0;width:1200px;height:630px;overflow:visible}
+.col{position:absolute;left:60px;top:38px;bottom:0;width:720px}
+.eb{display:flex;align-items:center;gap:22px;font-size:29px;font-weight:700;letter-spacing:-.015em;color:var(--text2);white-space:nowrap}
+.eb img{width:206px;height:87px;margin-left:-4px;display:block;filter:drop-shadow(0 0 16px rgba(212,255,79,.28))}
+.eb i{width:2px;height:40px;border-radius:2px;background:var(--lime);opacity:.85}
+h1{margin-top:18px;font-size:102px;line-height:.96;font-weight:900;letter-spacing:-.04em}
+h1 span{display:block;white-space:nowrap}
+h1 .l{color:var(--lime);text-shadow:0 0 46px rgba(212,255,79,.5)}
+.pr{position:absolute;left:0;bottom:84px;font-size:34px;line-height:1.16;font-weight:700;letter-spacing:-.022em;color:#fff;white-space:nowrap}
+</style></head><body>
+<div class="pic"><img src="roch-lime.webp" alt="" style="width:1120px;height:630px;display:block"></div><div class="aura"></div>
+<svg viewBox="0 0 1200 630" fill="none"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#D4FF4F" stop-opacity="0"/><stop offset=".12" stop-color="#D4FF4F" stop-opacity=".85"/><stop offset="1" stop-color="#D4FF4F"/></linearGradient><filter id="b" x="-20%" y="-400%" width="140%" height="900%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".22" stop-color="#888"/><stop offset=".5" stop-color="#fff"/></linearGradient><mask id="m" maskUnits="userSpaceOnUse" x="-20" y="440" width="1240" height="190"><rect x="-20" y="440" width="1240" height="190" fill="url(#mg)"/></mask></defs>
+<g id="ln" mask="url(#m)"><path d="M-10 577 H548 C638 577 689 567 698.5 520 C701.5 504 702.5 487 706.5 468 C709 457 714 449 722 442.5" stroke="url(#g)" stroke-width="7" filter="url(#b)" opacity=".75"/><path d="M-10 577 H548 C638 577 689 567 698.5 520 C701.5 504 702.5 487 706.5 468 C709 457 714 449 722 442.5" stroke="url(#g)" stroke-width="2.6" stroke-linecap="round"/></g></svg>
+<div class="col"><div class="eb"><img src="../../assets/logo-foot.png" alt="ROCH"><i></i><span>Roman Chernyavsky</span></div>
+<h1><span>From idea</span><span>to prototype</span><span class=l>in 3 days</span></h1>
+<div class="pr">Live screens you can<br>show to your customers</div></div></body></html>

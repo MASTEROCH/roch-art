@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://roch-art.com/pay">
 <meta property="og:title" content="Оплата — ROCH 0→1">
 <meta property="og:description" content="Банковский перевод в долларах или USDT (TRC-20). Реквизиты копируются одним касанием.">
-<meta property="og:image" content="https://roch-art.com/assets/og-cover.jpg?v=5">
+<meta property="og:image" content="https://roch-art.com/assets/og-roch.jpg?v=1">
 <meta name="theme-color" content="#050706">
 <link rel="icon" href="assets/favicon.png">
 <style>
@@ -52,6 +52,14 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
 .amt input:checked + .dot{box-shadow:inset 0 0 0 7px var(--lime)}
 .amt label:has(input:checked){background:var(--card2);box-shadow:inset 0 0 0 1.5px rgba(212,255,79,.55)}
 .amt input:focus-visible + .dot{outline:2px solid var(--lime);outline-offset:3px}
+/* сумма из счёта: у запуска нет фиксированной цены, у прежних заказов — своя; человек вписывает её сам */
+.inv{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s var(--ease)}
+.inv[hidden]{display:none}
+.inv:focus-within{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.inv.need{box-shadow:inset 0 0 0 1.5px var(--warn)}
+.inv span{font-weight:900;font-size:18px;color:var(--text3)}
+.amt .inv input{position:static;opacity:1;pointer-events:auto;flex:1;min-width:0;height:54px;padding:0;border:0;outline:0;background:none;color:var(--text);font:800 18px var(--font);letter-spacing:-.02em}
+.inv input::placeholder{color:var(--text3);font-weight:600}
 
 /* способ: сегменты */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px;padding:4px;border-radius:18px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
@@ -130,11 +138,11 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
   <section>
     <h2><i>01</i>Что вы оплачиваете</h2>
     <div class="amt" role="radiogroup">
-      <label><input type="radio" name="amt-ru" value="480" data-item="распаковка идеи" checked><span class="dot"></span><span><b>Распаковка идеи</b><small>2 часа, оплата до встречи</small></span><em>$480</em></label>
-      <label><input type="radio" name="amt-ru" value="780" data-item="предоплата за упаковку"><span class="dot"></span><span><b>Предоплата за упаковку</b><small>50 % до начала работы · после распаковки $540</small></span><em>$780</em></label>
-      <label><input type="radio" name="amt-ru" value="780" data-item="остаток за упаковку"><span class="dot"></span><span><b>Остаток за упаковку</b><small>50 % после того, как вы приняли прототип · после распаковки $540</small></span><em>$780</em></label>
-      <label><input type="radio" name="amt-ru" value="2630" data-item="предоплата за запуск под ключ"><span class="dot"></span><span><b>Предоплата за запуск под ключ</b><small>50 % до начала работы</small></span><em>$2 630</em></label>
-      <label><input type="radio" name="amt-ru" value="2630" data-item="остаток за запуск под ключ"><span class="dot"></span><span><b>Остаток за запуск под ключ</b><small>50 % после запуска</small></span><em>$2 630</em></label>
+      <label><input type="radio" name="amt-ru" value="490" data-item="разбор продукта" checked><span class="dot"></span><span><b>Разбор продукта</b><small>видеоразбор одного сценария, оплата до начала работы</small></span><em>$490</em></label>
+      <label><input type="radio" name="amt-ru" value="750" data-item="предоплата за прототип"><span class="dot"></span><span><b>Предоплата за прототип</b><small>50 % до начала работы</small></span><em>$750</em></label>
+      <label><input type="radio" name="amt-ru" value="750" data-item="остаток за прототип"><span class="dot"></span><span><b>Остаток за прототип</b><small>50 % после того, как вы приняли прототип</small></span><em>$750</em></label>
+      <label><input type="radio" name="amt-ru" value="" data-item="оплата по счёту" data-inv><span class="dot"></span><span><b>Сумма из счёта</b><small>запуск с AppHUB, прототип с зачётом разбора ($505) или прежний заказ</small></span></label>
+      <div class="inv" hidden><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="сумма из счёта" aria-label="Сумма из счёта в долларах"></div>
     </div>
   </section>
 
@@ -151,7 +159,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
         <button type="button" data-copy="GE92TB7452936110100009"><span><small>IBAN, счёт в долларах США</small><b class="m">GE92 TB74 5293 6110 1000 09</b></span><span class="cp"></span></button>
         <button type="button" data-copy="JSC TBC Bank"><span><small>Банк получателя</small><b>JSC TBC Bank, Тбилиси, Грузия</b></span><span class="cp"></span></button>
         <button type="button" data-copy="TBCBGE22"><span><small>SWIFT</small><b class="m">TBCBGE22</b></span><span class="cp"></span></button>
-        <button type="button" data-copy-sum><span><small>Сумма, USD</small><b class="m" data-sum>480.00</b></span><span class="cp"></span></button>
+        <button type="button" data-copy-sum><span><small>Сумма, USD</small><b class="m" data-sum>490.00</b></span><span class="cp"></span></button>
         <button type="button" data-copy="Payment for design services"><span><small>Назначение платежа</small><b>Payment for design services</b></span><span class="cp"></span></button>
       </div>
       <div class="note">
@@ -171,7 +179,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
       </div>
       <div class="rq">
         <button type="button" data-copy="TJ3pu1tmmJici14vKaj88p8AWN1gmC9VvN"><span><small>Адрес USDT в сети TRON (TRC-20)</small><b class="addr"><i>TJ3p</i>u1tmmJici14vKaj88p8AWN1gmC<i>9VvN</i></b></span><span class="cp"></span></button>
-        <button type="button" data-copy-sum><span><small>Сумма, USDT</small><b class="m" data-sum>480.00</b></span><span class="cp"></span></button>
+        <button type="button" data-copy-sum><span><small>Сумма, USDT</small><b class="m" data-sum>490.00</b></span><span class="cp"></span></button>
       </div>
       <div class="note">
         <p class="w">Отправляйте <b>только USDT и только в сети TRON (TRC-20)</b>. Перевод в другой сети не дойдёт, и вернуть его не получится.</p>
@@ -198,11 +206,11 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
   <section>
     <h2><i>01</i>What you are paying for</h2>
     <div class="amt" role="radiogroup">
-      <label><input type="radio" name="amt-en" value="480" data-item="idea unpacking" checked><span class="dot"></span><span><b>Idea unpacking</b><small>2 hours, paid before the meeting</small></span><em>$480</em></label>
-      <label><input type="radio" name="amt-en" value="780" data-item="packaging prepayment"><span class="dot"></span><span><b>Packaging prepayment</b><small>50% before work starts · $540 after an unpacking</small></span><em>$780</em></label>
-      <label><input type="radio" name="amt-en" value="780" data-item="packaging balance"><span class="dot"></span><span><b>Packaging balance</b><small>50% after you accept the prototype · $540 after an unpacking</small></span><em>$780</em></label>
-      <label><input type="radio" name="amt-en" value="2630" data-item="turnkey launch prepayment"><span class="dot"></span><span><b>Turnkey launch prepayment</b><small>50% before work starts</small></span><em>$2,630</em></label>
-      <label><input type="radio" name="amt-en" value="2630" data-item="turnkey launch balance"><span class="dot"></span><span><b>Turnkey launch balance</b><small>50% after the launch</small></span><em>$2,630</em></label>
+      <label><input type="radio" name="amt-en" value="490" data-item="product review" checked><span class="dot"></span><span><b>Product review</b><small>a video review of one journey, paid before work starts</small></span><em>$490</em></label>
+      <label><input type="radio" name="amt-en" value="750" data-item="prototype prepayment"><span class="dot"></span><span><b>Prototype prepayment</b><small>50% before work starts</small></span><em>$750</em></label>
+      <label><input type="radio" name="amt-en" value="750" data-item="prototype balance"><span class="dot"></span><span><b>Prototype balance</b><small>50% after you accept the prototype</small></span><em>$750</em></label>
+      <label><input type="radio" name="amt-en" value="" data-item="invoice payment" data-inv><span class="dot"></span><span><b>Amount from the invoice</b><small>MVP with AppHUB, a prototype with the review credited ($505) or an earlier order</small></span></label>
+      <div class="inv" hidden><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" maxlength="9" placeholder="invoice amount" aria-label="Invoice amount in US dollars"></div>
     </div>
   </section>
 
@@ -219,7 +227,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
         <button type="button" data-copy="GE92TB7452936110100009"><span><small>IBAN, US dollar account</small><b class="m">GE92 TB74 5293 6110 1000 09</b></span><span class="cp"></span></button>
         <button type="button" data-copy="JSC TBC Bank"><span><small>Beneficiary bank</small><b>JSC TBC Bank, Tbilisi, Georgia</b></span><span class="cp"></span></button>
         <button type="button" data-copy="TBCBGE22"><span><small>SWIFT</small><b class="m">TBCBGE22</b></span><span class="cp"></span></button>
-        <button type="button" data-copy-sum><span><small>Amount, USD</small><b class="m" data-sum>480.00</b></span><span class="cp"></span></button>
+        <button type="button" data-copy-sum><span><small>Amount, USD</small><b class="m" data-sum>490.00</b></span><span class="cp"></span></button>
         <button type="button" data-copy="Payment for design services"><span><small>Payment reference</small><b>Payment for design services</b></span><span class="cp"></span></button>
       </div>
       <div class="note">
@@ -239,7 +247,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
       </div>
       <div class="rq">
         <button type="button" data-copy="TJ3pu1tmmJici14vKaj88p8AWN1gmC9VvN"><span><small>USDT address on TRON (TRC-20)</small><b class="addr"><i>TJ3p</i>u1tmmJici14vKaj88p8AWN1gmC<i>9VvN</i></b></span><span class="cp"></span></button>
-        <button type="button" data-copy-sum><span><small>Amount, USDT</small><b class="m" data-sum>480.00</b></span><span class="cp"></span></button>
+        <button type="button" data-copy-sum><span><small>Amount, USDT</small><b class="m" data-sum>490.00</b></span><span class="cp"></span></button>
       </div>
       <div class="note">
         <p class="w">Send <b>only USDT and only on the TRON network (TRC-20)</b>. A transfer on another network will not arrive and cannot be returned.</p>
@@ -260,7 +268,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
 
 <div class="pbar">
   <div class="in">
-    <div class="sm"><small id="pbItem">К оплате</small><strong id="pbSum">$480</strong></div>
+    <div class="sm"><small id="pbItem">К оплате</small><strong id="pbSum">$490</strong></div>
     <a class="btn" id="pbGo" target="_blank" rel="noopener" href="https://t.me/broch">Прислать чек</a>
   </div>
 </div>
@@ -270,24 +278,29 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
   var LS = 'roch_lang', l = 'ru', method = 'bank';
   var GIFT = ''; try{ var g = JSON.parse(localStorage.getItem('roch_gift') || 'null'); if(g && g.c) GIFT = g.c; }catch(e){}
   var TX = {
-    ru: { title: 'Оплата — ROCH 0→1', go: 'Прислать чек', pay: 'К оплате', copy: 'Скопировать', ok: 'Скопировано', bank: 'банковский перевод', usdt: 'USDT (TRC-20)', gift: 'Код подарка: ' },
-    en: { title: 'Payment — ROCH 0→1', go: 'Send receipt', pay: 'To pay', copy: 'Copy', ok: 'Copied', bank: 'bank transfer', usdt: 'USDT (TRC-20)', gift: 'Gift code: ' }
+    ru: { title: 'Оплата — ROCH 0→1', go: 'Прислать чек', pay: 'К оплате', copy: 'Скопировать', ok: 'Скопировано', inv: 'впишите сумму', byInv: 'сумма по счёту', bank: 'банковский перевод', usdt: 'USDT (TRC-20)', gift: 'Код подарка: ' },
+    en: { title: 'Payment — ROCH 0→1', go: 'Send receipt', pay: 'To pay', copy: 'Copy', ok: 'Copied', inv: 'enter the amount', byInv: 'amount per invoice', bank: 'bank transfer', usdt: 'USDT (TRC-20)', gift: 'Gift code: ' }
   };
   var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var cur = function(){ return document.querySelector('main[data-lang="' + l + '"]'); };
   var picked = function(){ return cur().querySelector('.amt input:checked'); };
-  var money = function(n){ return l === 'en' ? '$' + Number(n).toLocaleString('en-US') : '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
+  var invBox = function(){ return cur().querySelector('.inv'); };
+  /* сумма к оплате: у готовых пунктов — их цена, у «суммы из счёта» — то, что вписал человек; пусто или мусор → 0 */
+  var parse = function(v){ v = String(v).replace(/[\s\u00a0$]/g, ''); v = /,\d{3}(\D|$)/.test(v) ? v.replace(/,/g, '') : v.replace(',', '.'); return /^\d{1,6}(\.\d{1,2})?$/.test(v) ? Number(v) : 0; };
+  var amount = function(){ var r = picked(); return r.hasAttribute('data-inv') ? parse(invBox().querySelector('input').value) : Number(r.value); };
+  var money = function(n){ n = n % 1 ? Number(n).toFixed(2) : String(n); return l === 'en' ? '$' + n.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '$' + n.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); };
   /* сумма и сообщение подтверждения собираются из выбора; первая строка сообщения — то, что Роч видит в уведомлении */
   var sync = function(tick){
-    var r = picked(), n = r.value, item = r.getAttribute('data-item'), tx = TX[l];
+    var r = picked(), n = amount(), item = r.getAttribute('data-item'), tx = TX[l], sum = n ? money(n) : tx.byInv;
+    invBox().hidden = !r.hasAttribute('data-inv'); if(n) invBox().classList.remove('need');
     document.getElementById('pbItem').textContent = tx.pay + (method === 'usdt' ? ' · USDT' : '');
-    var s = document.getElementById('pbSum'); s.textContent = money(n);
+    var s = document.getElementById('pbSum'); s.textContent = n ? money(n) : '$…';
     if(tick){ s.classList.remove('tick'); void s.offsetWidth; s.classList.add('tick'); }
-    [].forEach.call(cur().querySelectorAll('[data-sum]'), function(b){ b.textContent = Number(n).toFixed(2); });
+    [].forEach.call(cur().querySelectorAll('[data-sum]'), function(b){ b.textContent = n ? n.toFixed(2) : tx.inv; });
     var msg = l === 'en'
-      ? 'Hi Roma! Sending a payment confirmation: ' + item + ', ' + money(n) + ', ' + tx[method] + '. ' + (GIFT ? tx.gift + GIFT + '. ' : '') + 'Screenshot or transaction hash attached.'
-      : 'Привет, Рома! Отправляю подтверждение оплаты: ' + item + ', ' + money(n) + ', ' + tx[method] + '. ' + (GIFT ? tx.gift + GIFT + '. ' : '') + 'Скриншот или хеш транзакции прикладываю.';
+      ? 'Hi Roma! Sending a payment confirmation: ' + item + ', ' + sum + ', ' + tx[method] + '. ' + (GIFT ? tx.gift + GIFT + '. ' : '') + 'Screenshot or transaction hash attached.'
+      : 'Привет, Рома! Отправляю подтверждение оплаты: ' + item + ', ' + sum + ', ' + tx[method] + '. ' + (GIFT ? tx.gift + GIFT + '. ' : '') + 'Скриншот или хеш транзакции прикладываю.';
     var go = document.getElementById('pbGo'); go.href = 'https://t.me/broch?text=' + encodeURIComponent(msg); go.textContent = tx.go;
   };
   var setMethod = function(m){
@@ -299,7 +312,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
   var apply = function(x){
     var prev = l === x ? null : cur(); l = x; document.documentElement.lang = x;
     /* выбор суммы переносится между языками: индекс отмеченной карточки */
-    if(prev){ var idx = [].indexOf.call(prev.querySelectorAll('.amt input'), prev.querySelector('.amt input:checked')); var ins = cur().querySelectorAll('.amt input'); if(ins[idx]) ins[idx].checked = true; }
+    if(prev){ var idx = [].indexOf.call(prev.querySelectorAll('.amt input'), prev.querySelector('.amt input:checked')); var ins = cur().querySelectorAll('.amt input'); if(ins[idx] && ins[idx].type === 'radio') ins[idx].checked = true; invBox().querySelector('input').value = prev.querySelector('.inv input').value; }
     [].forEach.call(document.querySelectorAll('main[data-lang]'), function(m){ m.hidden = m.getAttribute('data-lang') !== x; });
     [].forEach.call(document.querySelectorAll('.lt button'), function(b){ b.classList.toggle('on', b.getAttribute('data-l') === x); });
     [].forEach.call(document.querySelectorAll('.rq .cp'), function(c){ if(!c.parentNode.classList.contains('ok')) c.innerHTML = ICON + '<span>' + TX[x].copy + '</span>'; });
@@ -310,11 +323,14 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
     b.addEventListener('click', function(){ var x = b.getAttribute('data-l'); try{ localStorage.setItem(LS, x); }catch(e){} apply(x); });
   });
   [].forEach.call(document.querySelectorAll('.seg button'), function(b){ b.addEventListener('click', function(){ setMethod(b.getAttribute('data-m')); }); });
-  [].forEach.call(document.querySelectorAll('.amt input'), function(r){ r.addEventListener('change', function(){ sync(true); }); });
+  [].forEach.call(document.querySelectorAll('.amt input[type=radio]'), function(r){ r.addEventListener('change', function(){ sync(true); if(r.hasAttribute('data-inv')) invBox().querySelector('input').focus(); }); });
+  [].forEach.call(document.querySelectorAll('.inv input'), function(i){ i.addEventListener('input', function(){ sync(false); }); });
   /* копирование: строка целиком — кнопка; без clipboard API — выделение текста, чтобы скопировать вручную */
   [].forEach.call(document.querySelectorAll('.rq button'), function(btn){
     btn.addEventListener('click', function(){
-      var v = btn.hasAttribute('data-copy-sum') ? Number(picked().value).toFixed(2) : btn.getAttribute('data-copy'), cp = btn.querySelector('.cp');
+      /* суммы ещё нет — копировать нечего: ведём к полю, а не кладём в буфер ноль */
+      if(btn.hasAttribute('data-copy-sum') && !amount()){ var bx = invBox(); bx.classList.add('need'); bx.scrollIntoView({ block: 'center' }); bx.querySelector('input').focus(); return; }
+      var v = btn.hasAttribute('data-copy-sum') ? amount().toFixed(2) : btn.getAttribute('data-copy'), cp = btn.querySelector('.cp');
       var done = function(){
         btn.classList.remove('ok'); void btn.offsetWidth; btn.classList.add('ok');
         cp.innerHTML = CHECK + '<span>' + TX[l].ok + '</span>';

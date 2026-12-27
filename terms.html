@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Условия работы и оплаты — ROCH 0→1</title>
-<meta name="description" content="Как устроена работа с ROCH 0→1: распаковка идеи за $480 и 2 часа, упаковка за $1 560 и 3 дня, запуск под ключ за $5 260, оплата на счёт ИП или в USDT, права, правки и возврат.">
+<meta name="description" content="Как устроена работа с ROCH 0→1: разбор продукта за $490 и 2 рабочих дня, живой прототип за $1 500 и 3 рабочих дня, запуск с AppHUB от $5 500, оплата на счёт ИП или в USDT, права, правки и возврат.">
 <link rel="canonical" href="https://roch-art.com/terms">
 <meta property="og:title" content="Условия работы и оплаты — ROCH 0→1">
-<meta property="og:description" content="Распаковка $480 за 2 часа, упаковка $1 560 за 3 дня, запуск под ключ $5 260, оплата на счёт ИП или в USDT.">
-<meta property="og:image" content="https://roch-art.com/assets/og-cover.jpg?v=5">
+<meta property="og:description" content="Разбор продукта $490 за 2 рабочих дня, живой прототип $1 500 за 3 рабочих дня, запуск с AppHUB от $5 500, оплата на счёт ИП или в USDT.">
+<meta property="og:image" content="https://roch-art.com/assets/og-roch.jpg?v=1">
 <meta name="theme-color" content="#050706">
 <link rel="icon" href="assets/favicon.png">
 <style>
@@ -35,6 +35,8 @@ h1{margin-top:10px;font-size:clamp(30px,8vw,44px);line-height:1.08;font-weight:9
 .sum b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}
 .sum b.l{color:var(--lime)}
 .sum span{display:block;margin-top:2px;font-size:12.5px;color:var(--text3)}
+/* «от $5 500» и «рабочих дней» не помещаются в три колонки узкого телефона — там строки: сумма слева, срок справа */
+@media (max-width:479px){ .sum{grid-template-columns:1fr} .sum div{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;padding:13px 16px} .sum b{white-space:nowrap} .sum span{margin-top:0;font-size:14px;line-height:1.35} }
 section{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
 h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
 h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
@@ -68,35 +70,36 @@ p.t{margin-top:12px;color:var(--text2)}
   <h1>Как мы работаем и как оплатить</h1>
   <p class="lead">Всё, что важно знать до оплаты: что входит в работу, как платить, что с правами и что будет, если вы передумаете.</p>
   <div class="sum">
-    <div><b class="l">$480</b><span>распаковка за 2 часа</span></div>
-    <div><b>$1 560</b><span>упаковка за 3 дня</span></div>
-    <div><b>$5 260</b><span>запуск под ключ за 1–2 недели</span></div>
+    <div><b class="l">$490</b><span>разбор продукта за 2 рабочих дня</span></div>
+    <div><b>$1 500</b><span>живой прототип за 3 рабочих дня</span></div>
+    <div><b>от $5 500</b><span>запуск с AppHUB от 2 недель</span></div>
   </div>
 
   <section>
-    <h2><i>01</i>Распаковка — $480</h2>
+    <h2><i>01</i>Разбор продукта — $490</h2>
     <ul>
-      <li>Два часа по видеосвязи, лично со мной: вы рассказываете идею, а я прямо на встрече раскладываю её — кто купит, за что платит и с чего начать.</li>
-      <li>Распаковка оплачивается полностью до встречи. Если вы заказываете упаковку в течение <b>7 дней</b> после распаковки, <b>$480 засчитываются в её цену</b>.</li>
-      <li>Соглашение о неразглашении (NDA) подписываю до встречи, если оно вам нужно.</li>
+      <li>Подойдёт, если продукт уже работает. Я прохожу один сценарий от входа до целевого действия и записываю видео с тремя правками в порядке приоритета. На эскизе показываю, что изменить первым и как проверить результат.</li>
+      <li>Срок — <b>2 рабочих дня</b> с момента оплаты.</li>
+      <li>Разбор оплачивается полностью до начала работы. Если в течение <b>14 дней</b> после разбора вы заказываете прототип того же сценария, <b>все $490 засчитываются в его цену</b>.</li>
+      <li>Соглашение о неразглашении (NDA) подписываю до первой встречи, если оно вам нужно.</li>
     </ul>
   </section>
 
   <section>
-    <h2><i>02</i>Упаковка — $1 560</h2>
+    <h2><i>02</i>Живой прототип — $1 500</h2>
     <ul>
-      <li>Входит: паспорт идеи, концепция и игровой слой, живой прототип ключевых сценариев в телефоне, визуальный стиль, план запуска и смета разработки. <a href="/passport">Пример паспорта идеи</a></li>
-      <li>Срок — <b>3 дня</b> с момента предоплаты.</li>
-      <li>В цену входят <b>две волны правок</b> в рамках той же идеи. Новая идея или новые сценарии оцениваются отдельно и до начала работы.</li>
-      <li>Бонус: если вы заказываете упаковку в течение 48 часов после распаковки, ROCH Motion Pro на 30 механик — в подарок.</li>
+      <li>Входит: до пяти связанных экранов одного сценария по ссылке для телефона, краткий паспорт идеи, вопросы для теста и предварительная оценка разработки. <a href="/passport">Пример паспорта идеи</a></li>
+      <li>Срок — <b>3 рабочих дня</b> с момента предоплаты.</li>
+      <li>В цену входят <b>два круга правок</b> в рамках того же сценария. Новая идея или новый сценарий оцениваются отдельно и до начала работы.</li>
+      <li>Бонус: если вы заказываете прототип в течение 48 часов после разбора, ROCH Motion Pro на 30 механик — в подарок.</li>
     </ul>
   </section>
 
   <section>
-    <h2><i>03</i>Запуск под ключ — $5 260</h2>
+    <h2><i>03</i>Запуск с AppHUB — от $5 500</h2>
     <ul>
-      <li>Входит: всё, что есть в упаковке, и работающий продукт, который делает и запускает моя студия AppHub.</li>
-      <li>Срок — <b>1–2 недели</b> с момента предоплаты. Точный срок я называю после распаковки.</li>
+      <li>Входит: рабочая версия сервиса для первых клиентов — веб-приложение или Telegram Mini App с аналитикой ключевого действия. Её разрабатывает AppHUB, студия, в которой я сооснователь.</li>
+      <li>$5 500 и <b>2 недели</b> — нижняя граница. Состав работ, интеграции, срок и итоговую смету фиксируем до старта.</li>
     </ul>
   </section>
 
@@ -108,18 +111,19 @@ p.t{margin-top:12px;color:var(--text2)}
     </div>
     <ul>
       <li>Реквизиты, адрес USDT и QR-код — на странице <a href="/pay">Оплата</a>. Там же готовое сообщение, которым вы подтверждаете перевод.</li>
-      <li>Распаковка оплачивается полностью до встречи.</li>
-      <li>Упаковка оплачивается в два платежа: <b>50 % до начала работы</b> и <b>50 % после того, как вы приняли прототип</b>, до передачи файлов. Если распаковка засчитана в цену, остаётся $1 080: по $540 до и после.</li>
-      <li>Запуск под ключ оплачивается в два платежа: <b>50 % до начала работы</b> и <b>50 % после запуска</b>.</li>
+      <li>Разбор оплачивается полностью до начала работы.</li>
+      <li>Прототип оплачивается в два платежа по $750: <b>50 % до начала работы</b> и <b>50 % после того, как вы приняли прототип</b>, до передачи файлов. Если разбор засчитан в цену, остаётся $1 010: по $505 до и после.</li>
+      <li>Запуск оплачивается по согласованной смете в два платежа: <b>50 % до начала работы</b> и <b>50 % после запуска</b>.</li>
       <li>Цены указаны в долларах. Если вы платите в другой валюте, сумму пересчитываем по курсу банка на день выставления счёта.</li>
-            <li>Если вы заказали только упаковку, разработку можно заказать у моей студии AppHub по смете из упаковки. С ней заключается отдельный договор и выставляется отдельный счёт.</li>
+      <li>Если вы заказали только прототип, разработку можно заказать у AppHUB. На неё заключается отдельный договор и выставляется отдельный счёт.</li>
+      <li>Эти условия действуют для заказов с 27 декабря 2026 года. Если вы заказали работу раньше, для вас остаются цена и условия, о которых мы договорились.</li>
     </ul>
   </section>
 
   <section>
     <h2><i>05</i>Права и файлы</h2>
     <ul>
-      <li>После полной оплаты все файлы и права на результат переходят вам. Упаковку можно отдать любым разработчикам.</li>
+      <li>После полной оплаты все файлы и права на результат переходят вам. Прототип и паспорт идеи можно отдать любым разработчикам.</li>
       <li>Показываю работу в портфолио только с вашего согласия.</li>
     </ul>
   </section>
@@ -144,35 +148,36 @@ p.t{margin-top:12px;color:var(--text2)}
   <h1>How we work and how to pay</h1>
   <p class="lead">Everything worth knowing before you pay: what the work includes, how to pay, what happens with the rights, and what if you change your mind.</p>
   <div class="sum">
-    <div><b class="l">$480</b><span>unpacking in 2 hours</span></div>
-    <div><b>$1,560</b><span>packaging in 3 days</span></div>
-    <div><b>$5,260</b><span>turnkey launch in 1–2 weeks</span></div>
+    <div><b class="l">$490</b><span>product review in 2 business days</span></div>
+    <div><b>$1,500</b><span>interactive prototype in 3 business days</span></div>
+    <div><b>from $5,500</b><span>MVP with AppHUB in 2+ weeks</span></div>
   </div>
 
   <section>
-    <h2><i>01</i>Unpacking — $480</h2>
+    <h2><i>01</i>Product review — $490</h2>
     <ul>
-      <li>Two hours on a video call with me in person: you tell me the idea, and right in the meeting I take it apart — who will buy it, what they pay for and where to start.</li>
-      <li>Unpacking is paid in full before the meeting. If you order packaging within <b>7 days</b> after the unpacking, <b>the $480 counts toward its price</b>.</li>
-      <li>I sign a non-disclosure agreement (NDA) before the meeting if you need one.</li>
+      <li>For a product that is already live. I walk through one journey from entry to the target action and record a video with three fixes in order of priority. A sketch shows what to change first and how to check the result.</li>
+      <li>Timeline: <b>2 business days</b> from the payment.</li>
+      <li>The review is paid in full before work starts. If you order a prototype of the same journey within <b>14 days</b> after the review, <b>all $490 counts toward its price</b>.</li>
+      <li>I sign a non-disclosure agreement (NDA) before the first meeting if you need one.</li>
     </ul>
   </section>
 
   <section>
-    <h2><i>02</i>Packaging — $1,560</h2>
+    <h2><i>02</i>Interactive prototype — $1,500</h2>
     <ul>
-      <li>Included: the idea passport, a concept and game layer, a live prototype of the key flows on your phone, a visual style, a launch plan and a development estimate. <a href="/passport">Sample idea passport</a></li>
-      <li>Timeline: <b>3 days</b> from the prepayment.</li>
-      <li>The price includes <b>two rounds of revisions</b> within the same idea. A new idea or new flows are estimated separately, before work starts.</li>
-      <li>Bonus: if you order packaging within 48 hours after the unpacking, ROCH Motion Pro with 30 mechanics is yours as a gift.</li>
+      <li>Included: up to five connected screens of one journey at a link for your phone, a short idea passport, questions for the test and a preliminary development estimate. <a href="/passport">Sample idea passport</a></li>
+      <li>Timeline: <b>3 business days</b> from the prepayment.</li>
+      <li>The price includes <b>two rounds of revisions</b> within the same journey. A new idea or a new journey is estimated separately, before work starts.</li>
+      <li>Bonus: if you order a prototype within 48 hours after the review, ROCH Motion Pro with 30 mechanics is yours as a gift.</li>
     </ul>
   </section>
 
   <section>
-    <h2><i>03</i>Turnkey launch — $5,260</h2>
+    <h2><i>03</i>MVP with AppHUB — from $5,500</h2>
     <ul>
-      <li>Included: everything in packaging plus a working product that my studio AppHub builds and launches.</li>
-      <li>Timeline: <b>1–2 weeks</b> from the prepayment. I name the exact timeline after the unpacking.</li>
+      <li>Included: a working version for your first clients — a web app or a Telegram Mini App with analytics for the key action. It is built by AppHUB, the studio I co-founded.</li>
+      <li>$5,500 and <b>2 weeks</b> are the lower limit. We agree on the scope, integrations, timeline and final estimate before the start.</li>
     </ul>
   </section>
 
@@ -184,18 +189,19 @@ p.t{margin-top:12px;color:var(--text2)}
     </div>
     <ul>
       <li>Bank details, the USDT address and its QR code are on the <a href="/pay">Payment</a> page, together with a ready message that confirms your transfer.</li>
-      <li>Unpacking is paid in full before the meeting.</li>
-      <li>Packaging is paid in two parts: <b>50% before work starts</b> and <b>50% after you accept the prototype</b>, before the files are handed over. With the unpacking credited, $1,080 remains: $540 before and $540 after.</li>
-      <li>The turnkey launch is paid in two parts: <b>50% before work starts</b> and <b>50% after the launch</b>.</li>
+      <li>The review is paid in full before work starts.</li>
+      <li>The prototype is paid in two parts of $750: <b>50% before work starts</b> and <b>50% after you accept the prototype</b>, before the files are handed over. With the review credited, $1,010 remains: $505 before and $505 after.</li>
+      <li>The MVP is paid by the agreed estimate in two parts: <b>50% before work starts</b> and <b>50% after the launch</b>.</li>
       <li>Prices are in US dollars. If you pay in another currency, we convert at the bank rate on the invoice date.</li>
-            <li>If you ordered packaging only, development can be ordered from my studio AppHub according to the estimate in your package, under a separate contract and invoice.</li>
+      <li>If you ordered a prototype only, development can be ordered from AppHUB under a separate contract and invoice.</li>
+      <li>These terms apply to orders placed from December 27, 2026. If you ordered earlier, the price and terms we agreed on still apply to you.</li>
     </ul>
   </section>
 
   <section>
     <h2><i>05</i>Rights and files</h2>
     <ul>
-      <li>After full payment, all files and rights to the result pass to you. You can hand the package to any developers.</li>
+      <li>After full payment, all files and rights to the result pass to you. You can hand the prototype and the idea passport to any developers.</li>
       <li>I show the work in my portfolio only with your consent.</li>
     </ul>
   </section>
