@@ -23,7 +23,7 @@
    "apphub_admin_lang_chosen": "1",
    "pb_admin_mascot_greeted_v2": "1"
   },
-  "query": "",
+  "query": "cur=usd",
   "waitFor": "document.querySelector('.welcome-title') && document.querySelector('button.btn.btn-primary')",
   "css": "",
   "settle_ms": 1500
@@ -144,7 +144,7 @@
    "pre": [
     {
      "do": "eval",
-     "value": "var m=window.__reelMiss?Array.from(window.__reelMiss):[];setTimeout(function(){location.href='https://epoch-batumi-admin.vercel.app/?reelmiss='+encodeURIComponent(JSON.stringify(m));},30);return 1",
+     "value": "var m=window.__reelMiss?Array.from(window.__reelMiss):[];setTimeout(function(){location.href='https://epoch-batumi-admin.vercel.app/?cur=usd&reelmiss='+encodeURIComponent(JSON.stringify(m));},30);return 1",
      "hold_ms": 3500
     },
     {

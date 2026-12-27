@@ -13,7 +13,7 @@
  },
  "prep": {
   "localStorage": {
-   "anzh_onboarded": "1",
+   "anzh_onboarded": "1", "anzh_price_mode_v1": "USD",
    "anzh_lang": "ru"
   },
   "query": "",
@@ -24,7 +24,7 @@
  },
  "prep_en": {
   "localStorage": {
-   "anzh_onboarded": "1",
+   "anzh_onboarded": "1", "anzh_price_mode_v1": "USD",
    "anzh_lang": "en"
   }
  },
