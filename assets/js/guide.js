@@ -59,7 +59,7 @@
   var TX = {
     ru: {
       cover: 'Привет, я Рома. Покажу вам свои лучшие работы, это займёт пару минут.',
-      gamedev: 'Начинал я в играх 2D-художником и дорос до арт-директора, а наши игры скачали 700 миллионов раз.',
+      gamedev: 'Начинал я в играх 2D-художником и дорос до арт-директора, а наши игры скачали больше миллиарда раз.',
       'PEONIA': 'Здесь букет можно описать словами, и приложение само его соберёт.',
       'KING Fit': 'Это тренер в телефоне: он ведёт человека через тренировки и питание весь день.',
       'EPOCH': 'Гость выбирает стол прямо на плане зала и бронирует его без звонка.',
@@ -80,7 +80,7 @@
     },
     en: {
       cover: "Hi, I'm Roman. I'll show you my best work, it takes a couple of minutes.",
-      gamedev: 'I started in games as a 2D artist and grew into an art director, and our games were downloaded 700 million times.',
+      gamedev: 'I started in games as a 2D artist and grew into an art director, and our games were downloaded over a billion times.',
       'PEONIA': 'Here you describe a bouquet in words, and the app puts it together.',
       'KING Fit': "It's a coach in your phone that guides you through workouts and meals all day.",
       'EPOCH': 'Guests pick a table right on the floor plan and book it without a call.',

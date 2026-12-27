@@ -10,6 +10,36 @@
 <title>ROCH — прототип вашей идеи за 3 дня и разбор продукта · Роман Чернявский</title>
 <meta name="description" content="Роман Чернявский, продуктовый стратег и креативный директор. Живой прототип идеи за 3 рабочих дня — $1 500. Разбор работающего продукта за 2 рабочих дня — $490. Для запуска подключаю AppHUB.">
 <link rel="canonical" href="https://roch-art.com/">
+<link rel="alternate" hreflang="ru" href="https://roch-art.com/">
+<link rel="alternate" hreflang="en" href="https://roch-art.com/en">
+<link rel="alternate" hreflang="x-default" href="https://roch-art.com/en">
+<script>
+/* До отрисовки. 1) Откуда пришёл человек: метка ссылки (utm_…) или сайт-источник, без личных данных.
+   2) Язык: выбранный раньше или в ссылке, иначе язык телефона. Русский живёт на /, английский на /en (en.html собирает docs/en/build.mjs).
+   Поисковых роботов не переводим: они читают обе страницы по их адресам. */
+(function(){
+  var d = document.documentElement, here = d.lang, q = new URLSearchParams(location.search), ua = navigator.userAgent, ls = null, want = q.get('lang');
+  try{
+    if(sessionStorage.getItem('roch_src') === null){
+      var u = ['utm_source', 'utm_medium', 'utm_campaign'].map(function(k){ return q.get(k); }).filter(Boolean).join(' / '), h = '';
+      if(document.referrer) h = new URL(document.referrer).hostname.replace(/^www\./, '');
+      if(h === location.hostname || /(^|\.)roch-art\.com$/.test(h)) h = '';
+      if(/Instagram/.test(ua)) h = 'Instagram'; else if(/FBAN|FBAV/.test(ua)) h = 'Facebook';
+      sessionStorage.setItem('roch_src', (u || h).slice(0, 80));
+    }
+  }catch(e){}
+  try{ ls = localStorage.getItem('roch_lang'); }catch(e){}
+  if(want === 'ru' || want === 'en'){ try{ localStorage.setItem('roch_lang', want); }catch(e){} }
+  else want = here === 'en' ? 'en' : ls === 'ru' || ls === 'en' ? ls
+    : /bot|crawl|spider|slurp|preview|lighthouse/i.test(ua) ? here
+    : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en';
+  if(!ls && here === 'en' && want === 'en'){ try{ localStorage.setItem('roch_lang', 'en'); }catch(e){} }
+  if(want !== here && /^\/(en\/?)?$/.test(location.pathname)){
+    q.delete('lang'); q = q.toString(); d.style.visibility = 'hidden';
+    location.replace((want === 'en' ? '/en' : '/') + (q ? '?' + q : '') + location.hash);
+  }
+})();
+</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roch-art.com/">
 <meta property="og:site_name" content="ROCH">
@@ -211,7 +241,7 @@ header.hide .hud-nav{
   transition:color .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease)}
 .hud-link svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;
   stroke-linecap:round;stroke-linejoin:round;transition:stroke .35s var(--ease)}
-.hud-link span{white-space:nowrap;font-size:9.5px;letter-spacing:0}
+.hud-link span{white-space:nowrap;font-size:11px;letter-spacing:-.01em}
 /* активная вкладка — тонировка и контур, а не заливка: лаймовая заливка на экране одна — у целевого действия.
    Заливка вкладки спорила с «Записаться» в 27 кадрах из 46 и на десктопе перетягивала её (прищур 1,0 против 0,97;
    critic.mjs, 21.10, #1236). Указатель не должен быть ярче цели */
@@ -547,6 +577,7 @@ h1 .w i{animation-delay:var(--wd)}
   .fin .sec-head .eyebrow{justify-content:flex-start!important}
 }
 /* ссылка на образец паспорта идеи (passport.html, тёмная тема Hotelito) */
+[data-only][hidden]{display:none!important}
 .pp-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:700;color:var(--lime);text-decoration:none;
   border-bottom:1px solid rgba(212,255,79,.35);padding-bottom:1px}
 .pp-link::after{content:'→';font-weight:800}
@@ -1186,8 +1217,6 @@ a,button,summary,input,.btn,.hud-link,.lang-tog,.eco-card,.c-chip,.fpill{touch-a
 .hr-id span{display:block;margin-top:3px;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--text2)}
 @media (max-width:359px){ .hr-id span{font-size:11.5px} }
 /* «Кто» → портфолио дизайнера (Роч 29.10): заметная кнопка под фактами, а не чип в ряду ссылок */
-.me-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;width:100%;max-width:440px;min-height:56px}
-.me-cta .ico{width:18px;height:18px}
 
 /* ---- ДО/ПОСЛЕ: идея на словах → продукт (механика — из index) ---- */
 .morph-badge.b0{color:var(--text2);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
@@ -1634,12 +1663,7 @@ a,button,summary,input,.btn,.hud-link,.lang-tog,.eco-card,.c-chip,.fpill{touch-a
   
 }
 /* ═══ ROCH MOTION на сайте: механики каталога, перенесённые в код страницы (числа — из skill/fx) ═══ */
-/* aurora (bg.js): шейдерное сияние за героем, палец его толкает; без WebGL остаётся фон страницы */
 .bz-hero{position:relative;z-index:0}
-.au-cv{position:absolute;z-index:-1;top:-120px;left:50%;width:100vw;height:min(calc(100svh + 120px),980px);
-  transform:translateX(-50%);display:block;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease);
-  -webkit-mask-image:linear-gradient(#000 22%,rgba(0,0,0,.4) 46%,transparent 70%);mask-image:linear-gradient(#000 22%,rgba(0,0,0,.4) 46%,transparent 70%)}
-.au-cv.on{opacity:.8}
 /* word-spring (type.js): слова заголовка выпрыгивают пружиной из-под маски, акцент — последним */
 .ws-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .08em .2em;margin:-.14em -.08em -.2em}
 .ws-w{display:inline-block;transform-origin:50% 100%}
@@ -1749,8 +1773,8 @@ a,button,summary,input,.btn,.hud-link,.lang-tog,.eco-card,.c-chip,.fpill{touch-a
 }
 .cs-dim{position:absolute;inset:0;z-index:4;border-radius:inherit;background:#050706;opacity:0;pointer-events:none}
 /* задняя карта колоды — без шильдика и луча по рамке: они торчали над передней (Роч, 13.10) */
-#prices .tiers.csk .price .badge,#prices .tiers.csk .price .bb-svg{transition:opacity .25s var(--ease)}
-#prices .tiers.csk .price[inert] .badge,#prices .tiers.csk .price[inert] .bb-svg{opacity:0}
+#prices .tiers.csk .price .badge{transition:opacity .25s var(--ease)}
+#prices .tiers.csk .price[inert] .badge{opacity:0}
 .cs-gl{position:absolute;inset:0;z-index:5;border-radius:inherit;pointer-events:none;opacity:0;
   background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.2) 50%,transparent 65%) 160% 0/260% 100% no-repeat}
 .cs-nav{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:12px;font-weight:700;color:var(--text3)}
@@ -1770,8 +1794,6 @@ a,button,summary,input,.btn,.hud-link,.lang-tog,.eco-card,.c-chip,.fpill{touch-a
   100%{transform:rotateX(0)}}
 /* border-beam (cards.js): свет бежит по рамке — выделение движением рамки, а не вечным свечением */
 .price.feat,.price.offer{animation:none}
-.bb-svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
-.bb-svg path{fill:none;stroke-linecap:round}
 /* бейдж тарифа сидит на рамке — луч проходит под ним, а не поверх */
 .price > .badge{z-index:4}
 /* stamp-words (type.js): печати убраны 13.10 — стили остались без разметки */
@@ -1930,7 +1952,7 @@ html[lang="en"] .bz-hero h1{font-size:clamp(26px,8vw,50px)}
 /* ---- навигация: шестой пункт «Бриф» — действие, поэтому лайм ---- */
 .hud-brief{color:var(--lime)}
 .hud-brief .ico{color:inherit}
-@media (max-width:374px){ .hud-nav{gap:0;padding:6px 4px} .hud-link{padding-left:0;padding-right:0} .hud-link span{font-size:9px;letter-spacing:-.02em} }
+@media (max-width:374px){ .hud-nav{gap:0;padding:6px 4px} .hud-link{padding-left:0;padding-right:0} .hud-link span{font-size:10px;letter-spacing:-.03em} }
 
 /* ---- кейсы ---- */
 .eb-n{margin-left:2px;font-weight:800;color:var(--text3)}
@@ -2069,6 +2091,24 @@ button.r-alt{padding:0;min-height:32px;border:0;background:none;font-family:var(
 .ask .ak-tri .btn{margin:0;min-height:48px;padding:10px 6px;font-size:13.5px;line-height:1.15;text-align:center}
 #akOut{min-height:230px;white-space:pre-wrap}
 .ak-say{min-height:20px;margin-top:10px;text-align:center;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--lime)}
+.ak-hint.ak-mid{text-align:center;color:var(--text2)}
+.ask [aria-invalid="true"]:focus{background:rgba(255,120,100,.05);box-shadow:inset 0 0 0 1.5px rgba(255,120,100,.95)}
+.ask .ak-send[aria-busy=true]{pointer-events:none;opacity:.72}
+.ask .ak-send[aria-busy=true] .oc-arr{animation:akGo .7s var(--ease) infinite}
+@keyframes akGo{0%{transform:translateX(-6px);opacity:0}45%{opacity:1}100%{transform:translateX(12px);opacity:0}}
+.ask .ak-tri .btn{gap:6px}
+.ask .ak-tri .btn .ico{flex:0 0 auto;width:15px;height:15px;margin:0}
+/* отправка не прошла: запасной путь выходит вперёд */
+.ask .btn.ak-alt{color:var(--lime);box-shadow:inset 0 0 0 1.5px rgba(212,255,79,.75)}
+.ak-trap{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}
+.ak-sent{padding:18px 0 6px;text-align:center}
+.ak-sent h3{padding:0}
+.ak-sent .m-sub{margin-inline:auto}
+.ak-sent .m-sub b{color:var(--lime);font-weight:800;overflow-wrap:anywhere}
+.ak-ok{display:block;width:96px;height:96px;margin:0 auto 18px;overflow:visible;fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ak-ok circle{fill:rgba(212,255,79,.08);stroke-dasharray:264;stroke-dashoffset:264;transform:rotate(-90deg);transform-origin:50% 50%;animation:akDraw .6s var(--ease) .05s forwards}
+.ak-ok path{stroke-width:7;stroke-dasharray:56;stroke-dashoffset:56;animation:akDraw .34s var(--ease) .5s forwards}
+@keyframes akDraw{to{stroke-dashoffset:0}}
 .ak-in{animation:akIn .42s var(--spring) both}
 @keyframes akIn{from{opacity:0;transform:translateX(18px)}}
 .ak-in.back{animation-name:akBack}
@@ -2078,6 +2118,7 @@ button.r-alt{padding:0;min-height:32px;border:0;background:none;font-family:var(
   .ask{border-radius:28px;border-bottom:1px solid rgba(255,255,255,.15);padding:26px 28px 24px;max-width:600px}
   .ask .grab{display:none}
 }
+@media (prefers-reduced-motion:reduce){ .ak-ok circle,.ak-ok path{animation:none;stroke-dashoffset:0} .ask .ak-send[aria-busy=true] .oc-arr{animation:none} }
 @media (max-width:359px){ .ak-tri{grid-template-columns:1fr 1fr} .ak-opt{padding:9px 12px} .ak-opt span{font-size:14px} .ak-opt b{font-size:15px} }
 
 /* ═══ ПЕРВЫЙ ЭКРАН «ИЗ ГОЛОВЫ — В ТЕЛЕФОН» ═══
@@ -2088,8 +2129,8 @@ button.r-alt{padding:0;min-height:32px;border:0;background:none;font-family:var(
 html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 .mh{position:absolute;z-index:1;left:50%;top:0;width:100vw;margin-left:-50vw;height:calc(var(--hw)*.9);pointer-events:none;-webkit-user-select:none;user-select:none}
 .mh-hit{position:absolute;inset:0;pointer-events:auto;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mh-halo{position:absolute;left:calc(var(--ix,0px) + var(--hw)*.56);top:calc(var(--iy,0px) + var(--hw)*.33);width:calc(var(--hw)*1.36);height:calc(var(--hw)*1.36);margin:calc(var(--hw)*-.68) 0 0 calc(var(--hw)*-.68);border-radius:50%;
-  background:radial-gradient(closest-side,rgba(176,232,52,.36),rgba(96,160,38,.19) 32%,rgba(28,74,38,.08) 62%,transparent);opacity:calc(.68 + var(--fl,0)*.26);transform:scale(calc(1 + var(--fl,0)*.07));transition:none}
+.mh-halo{position:absolute;left:0;top:0;width:calc(var(--hw)*1.36);height:calc(var(--hw)*1.36);margin:calc(var(--hw)*-.68) 0 0 calc(var(--hw)*-.68);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(176,232,52,.36),rgba(96,160,38,.19) 32%,rgba(28,74,38,.08) 62%,transparent);opacity:calc(.68 + var(--fl,0)*.26);transform:translate(calc(var(--ix,0px) + var(--hw)*.56),calc(var(--iy,0px) + var(--hw)*.33)) scale(calc(1 + var(--fl,0)*.07));transition:none}
 .mh-me{position:absolute;z-index:4;left:var(--ix,0px);top:var(--iy,0px);width:var(--hw);aspect-ratio:1344/1240;
   -webkit-mask-image:linear-gradient(#000 56%,rgba(0,0,0,.5) 74%,transparent 92%);mask-image:linear-gradient(#000 56%,rgba(0,0,0,.5) 74%,transparent 92%)}
 .mh-br{position:absolute;inset:0;transform-origin:50% 90%;animation:mhBreath 5.6s ease-in-out infinite alternate}
@@ -2107,7 +2148,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 .mh-n img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
 .mh-p{width:var(--pw,112px)}
 .mh-ph{position:relative;aspect-ratio:390/844;border-radius:calc(var(--pw)*.135);background:#070a08;
-  box-shadow:0 0 0 calc(var(--pw)*.024) #050706,0 0 0 calc(var(--pw)*.024 + 1.6px) #A3A6AA,calc(var(--pw)*.03) 0 0 calc(var(--pw)*.024 + 1px) #5E6166,calc(var(--pw)*.036) 0 0 calc(var(--pw)*.024 + 1px) #24262A,0 0 60px -6px var(--pc,#D4FF4F),0 34px 50px -14px rgba(0,0,0,.9)}
+  box-shadow:0 0 0 calc(var(--pw)*.024) #050706,0 0 0 calc(var(--pw)*.024 + 1.6px) #A3A6AA,calc(var(--pw)*.03) 0 0 calc(var(--pw)*.024 + 1px) #5E6166,calc(var(--pw)*.036) 0 0 calc(var(--pw)*.024 + 1px) #24262A,0 34px 50px -14px rgba(0,0,0,.9)}
 .mh-ph > span{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 .mh-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .mh-ph > span::after{content:'';position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.14),transparent 26%)}
@@ -2135,7 +2176,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 .mh-w span{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 8px;border-radius:99px;background:var(--lime);box-shadow:0 6px 16px -4px rgba(0,0,0,.6),0 0 18px -4px rgba(212,255,79,.7);transition:transform .3s var(--spring)}
 .mh-w svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .mh-w:active span{transform:scale(.95)}.mh-w:focus-visible{outline:none}.mh-w:focus-visible span{outline:2px solid #fff;outline-offset:3px}
-.mh.ask .mh-w span{animation:mhAsk 1.5s ease-in-out 3}@keyframes mhAsk{50%{transform:scale(1.07);box-shadow:0 6px 16px -4px rgba(0,0,0,.6),0 0 0 7px rgba(212,255,79,.18),0 0 30px rgba(212,255,79,.8)}}
+.mh.want .mh-w span{animation:mhAsk 1.5s ease-in-out 3}@keyframes mhAsk{50%{transform:scale(1.07);box-shadow:0 6px 16px -4px rgba(0,0,0,.6),0 0 0 7px rgba(212,255,79,.18),0 0 30px rgba(212,255,79,.8)}}
 .mh-o{position:absolute;z-index:8;pointer-events:auto;left:0;top:0;border:0;padding:0;background:none;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent}.mh-o[hidden]{display:none}.mh-o:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
 /* «Есть продукт»: слева вопрос, с которым клиент уходит, справа экран, где на него уже отвечено */
 .mh-q{position:relative;display:grid;align-items:center;min-height:calc(var(--nw)*.72);padding:calc(var(--nw)*.1) calc(var(--nw)*.11);border-radius:calc(var(--nw)*.17) calc(var(--nw)*.17) calc(var(--nw)*.17) calc(var(--nw)*.04);
@@ -2166,7 +2207,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 @media (min-width:1024px){
   .bz-hero{--h1:clamp(58px,min(6vw,10vh),88px);--hw:clamp(600px,calc((100svh - 176px)*1.084),860px);grid-template-columns:1.06fr .94fr;column-gap:24px;padding:24px 0 10px;
     grid-template-areas:"top visual" "code visual" "mode visual" "head visual" "lead visual" "cta visual" "micro visual" "route visual" "under visual" "bot visual";grid-template-rows:1fr repeat(8,auto) 1fr}
-  .bz-hero > :not(.au-cv):not(.mh):not(.sr){position:relative;z-index:3}
+  .bz-hero > :not(.mh):not(.sr){position:relative;z-index:3}
   .bz-hero .lead{max-width:540px}
   .bz-hero .hr-id,.bz-hero h1{pointer-events:none} /* записка и её кнопка стоят над текстовой колонкой */
   .bz-hero .mh{grid-area:visual;align-self:start;margin-top:clamp(0px,4.6vh,56px)!important;position:relative;z-index:1;left:auto;top:auto;width:auto;margin:0;height:calc(var(--hw)*.9)}
@@ -2178,7 +2219,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   .mh-w:hover span{transform:translateY(-2px) scale(1.03)}
 }
 @media (min-width:1024px) and (max-width:1279.98px){ .bz-hero .lead,.bz-hero .bz-cta{max-width:430px} .bz-hero .hr-id .hr-x{display:none} .bz-hero .hr-mode{max-width:280px} }
-@media (prefers-reduced-motion:reduce){ .mh-br,.mh-c > i{animation:none} .mh-br img{animation:none;opacity:1} .mh.ask .mh-w span,.mh-you::after{animation:none} }
+@media (prefers-reduced-motion:reduce){ .mh-br,.mh-c > i{animation:none} .mh-br img{animation:none;opacity:1} .mh.want .mh-w span,.mh-you::after{animation:none} }
 
 /* ---- «Три строки → экраны»: прежний аттракцион первого экрана получил своё место ---- */
 #ideas{padding-top:40px}
@@ -2190,6 +2231,328 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   #ideas .sec-head{max-width:560px;margin-bottom:0}
 }
 @media (min-width:1024px){ #prices > .sec-head .lead{margin-left:auto;margin-right:auto} }
+/* ═══ ХРОМ В ТЕМНОТЕ И ОДИН ЛАЙМОВЫЙ ЛУЧ (27.12.2026, Роч: «сайт делай дороже») ═══
+   Лаймовым светятся контур портрета и главное действие. Всё остальное — графит, серебро и белый.
+   Новый цвет, свечение или рамка сюда не добавляются: сначала спроси, источник ли это света. */
+:root{
+  --text2:rgba(236,238,241,.68); --text3:rgba(236,238,241,.52);
+  --card:rgba(17,18,20,.9); --stroke:rgba(255,255,255,.085);
+  --glass-hi:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.018) 46%,rgba(255,255,255,.03));
+  --shadow:0 2px 4px rgba(0,0,0,.3),0 18px 34px -18px rgba(0,0,0,.8),0 60px 90px -50px rgba(0,0,0,.9);
+  --lq:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 52%,rgba(255,255,255,.1));
+  --lq-rim:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 .75px rgba(255,255,255,.16),inset 0 10px 12px -10px rgba(255,255,255,.2);
+}
+/* ночь: один мягкий свет сверху вместо трёх цветных облаков. Облака и летающие точки сняты: заодно фон больше не рисуется каждый кадр */
+.bg{background-image:radial-gradient(110vmax 56vmax at 50% -22vmax,rgba(206,216,224,.115),transparent 68%)}
+.orbs,.pcl,.sxp-spark{display:none!important}
+.bg::after{opacity:.032}
+.cur-glow{background:radial-gradient(circle,rgba(255,255,255,.045),transparent 65%)}
+.sxp{height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75) 30%,#fff);box-shadow:none}
+.mh-halo{opacity:calc(.42 + var(--fl,0)*.3)}
+
+/* титры: крупнее и легче, смысловое слово белое, подводка серая */
+h1,h2,h3{font-weight:700}
+h2{font-size:clamp(34px,9.4vw,46px);line-height:1.02;letter-spacing:-.045em;margin-bottom:16px;text-wrap:balance}
+h2:has(.grad){color:rgba(236,238,241,.5)}
+.grad,.ws-w.grad{animation:none;background:none;color:#fff;-webkit-text-fill-color:#fff}
+.bz-hero h1{font-weight:750}
+.hl::before{display:none}
+.hl em{animation:none;background:linear-gradient(180deg,#E9FF9E,var(--lime) 62%);-webkit-background-clip:text;background-clip:text}
+.eyebrow{gap:12px;margin-bottom:18px;font-size:11px;font-weight:600;letter-spacing:.17em;color:var(--text2)}
+.eyebrow::before{width:26px;height:1px;border-radius:0;background:rgba(255,255,255,.42);box-shadow:none}
+.p-diff{font-weight:600;letter-spacing:.15em}
+
+/* предметы: графит, свет по верхней кромке, тень в три слоя */
+.glass{background:var(--glass-hi),var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.13)}
+.glass::before{background:radial-gradient(120% 70% at 50% -30%,rgba(255,255,255,.085),transparent 62%)}
+.price.feat,.price.offer,.act.hot{animation:none;border-color:rgba(255,255,255,.17);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.24)}
+.price.offer{background:radial-gradient(90% 60% at 50% -12%,rgba(255,255,255,.12),transparent 66%),linear-gradient(180deg,rgba(255,255,255,.05),transparent 40%),#141517}
+.price.offer::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);height:1px}
+.act-vis{background:radial-gradient(90% 80% at 50% 0,rgba(255,255,255,.06),transparent 70%),#0B0C0D;border-color:rgba(255,255,255,.07)}
+
+/* главное действие — единственная лаймовая плоскость на экране: без ореола, с кромкой */
+.btn{font-weight:700;background:linear-gradient(180deg,#E0FF72,#CBF43F);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(70,96,0,.28),0 1px 2px rgba(0,0,0,.5),0 18px 30px -20px rgba(0,0,0,.95)}
+.btn::before,.btn-sh{display:none}
+/* остальные кнопки — стекло: блик сверху, волос по контуру, белый текст */
+.btn.sec,.up-open,.me-in,.dk-b:not(.dk-play),.price.feat .pre-btn{color:#fff;font-weight:650;background:var(--lq);border:0;box-shadow:var(--lq-rim),0 10px 22px -14px rgba(0,0,0,.8)}
+.me-in{padding:8px 13px;font-weight:600}
+.fpill{font-weight:600;border-color:transparent;background:rgba(255,255,255,.06)}
+.fpill.on{color:#0B0C0D;background:linear-gradient(180deg,#fff,#DDE0E4);box-shadow:inset 0 1px 0 #fff}
+/* стекло над картинкой: размывает то, что под ним, белый текст читается на любом экране */
+.up-count,.mh-w span{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 50%,rgba(255,255,255,.12)),rgba(20,22,24,.42);
+  -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:var(--lq-rim),0 14px 30px -12px rgba(0,0,0,.7);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.up-count{padding:11px 19px;font-size:14px;font-weight:600}
+.up-count b{font-weight:750}
+.mh-w span{font-weight:700}
+@keyframes mhAsk{50%{transform:scale(1.07)}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){ .up-count,.mh-w span,.hud-nav,.cta-bar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1C1E20} }
+
+/* цвет снят с того, что не действие */
+.p-price{font-size:30px;font-weight:650;letter-spacing:-.04em;color:#fff;text-shadow:none}
+.price.feat .p-diff,.act-n{color:var(--text2)}
+.act-n{font-weight:600;letter-spacing:.15em}
+.ctag,.pr-free .pf-k,.morph-badge.b0,.morph-badge{color:rgba(255,255,255,.84);background:rgba(255,255,255,.075);border-color:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.badge.gold{color:#101214;border:0;background:linear-gradient(180deg,#fff,#C9CDD3);box-shadow:0 10px 22px -10px rgba(0,0,0,.8),inset 0 1px 0 #fff}
+.badge.gold::after{display:none}
+.p-list li::before{display:none}
+.p-list li::after{left:2px;top:13px;width:12px;height:6px;border-left:1.6px solid rgba(255,255,255,.78);border-bottom:1.6px solid rgba(255,255,255,.78)}
+.pp-link{color:#fff}
+.pr-free .pf-go{color:#fff}
+.svc .ic{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035));border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.07),0 12px 20px -12px rgba(0,0,0,.8)}
+.svc .ic .ico,.svc .ic svg{color:#fff;stroke:#fff}
+.bc-me{color:var(--text2);background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.bc-ava{box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.lm-t i{color:var(--text3)}
+.me-lm .foot-logo,.me-lm .foot-cv,.logo-img{filter:none}
+.pj-offer{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}.pj-offer b{color:#fff}
+.dk-light{opacity:.62}
+.fin-face.sw-on .fin-pic,.fin-face.sw-done .fin-pic{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px -30px #000}
+
+/* мелкий лайм: стрелки, точки, метки, соты подсказок — серебро */
+.morph-badge.b2{color:#0B0C0D;background:linear-gradient(180deg,#fff,#D5D9DE);border:0;box-shadow:inset 0 1px 0 #fff}
+.morph-nav .ico,.morph-nav svg,.fq summary .ico,.c-chip .ico,.c-chip svg{color:rgba(255,255,255,.82);stroke:currentColor}
+.fq summary:hover{color:#fff}
+.xbb{border-color:rgba(255,255,255,.2)}
+.up-note{background:rgba(18,19,21,.92)}
+.up-phone::before{background:radial-gradient(closest-side,rgba(214,222,230,.17),transparent)}
+.dk-dock{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(15,16,18,.86);box-shadow:var(--lq-rim),0 24px 40px -20px #000}
+.c-chip,.c-chip.c-main{color:#fff;font-weight:600;background:var(--lq);border-color:transparent;box-shadow:var(--lq-rim)}
+.c-chip.c-main .ico{color:#fff}
+.bf-node{stroke:rgba(255,255,255,.4)}.bf-line{stroke:rgba(255,255,255,.12)}
+
+/* окна: тот же графит. Выбранное — белым контуром, лаймовая только «Отправить» */
+.modal{border-color:rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 40%),rgba(17,18,20,.97);box-shadow:0 -30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.22)}
+.ak-opt.on,.ak-pill.on{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.72)}
+.ak-opt.on b,.ak-pill.on span{color:#fff}
+.ak-opt span{font-weight:600}.ak-opt b{font-weight:650}
+.ask textarea:focus,.ask input[type=text]:focus{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.ask [aria-invalid="true"],.ask [aria-invalid="true"]:focus{background:rgba(255,120,100,.05);box-shadow:inset 0 0 0 1.5px rgba(255,120,100,.95)}
+.pc-b{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.ak-prog p b{color:#fff}.ak-prog i.on,.ak-prog .on{background:#fff}
+.morph-dots .on{background:#fff;box-shadow:none}
+/* закрытый просмотр картинок не ловит клавиатуру */
+.lb{visibility:hidden;transition:opacity .3s var(--ease),visibility 0s .3s}.lb.open{visibility:visible;transition:opacity .3s var(--ease)}
+.pj-case dt{font-weight:600;letter-spacing:.14em;color:var(--text2)}
+
+/* свет падает на предмет: на телефон в «Попробуйте», на карточку цены, на лицо в финале */
+#ideas,#prices,#contact{isolation:isolate}
+#ideas::before,#prices::before,#contact::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:50%;width:min(100vw,1100px);aspect-ratio:1.15;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(214,222,230,.15),rgba(214,222,230,.055) 46%,transparent)}
+#ideas::before{top:34%}#prices::before{top:70px}#contact::before{top:-20px}
+#prices .price{background:radial-gradient(90% 60% at 50% -12%,rgba(255,255,255,.09),transparent 66%),#131416}
+
+/* цифры вместо приборов: кольцо «10+» ничего не измеряло */
+.stats{gap:0;margin-top:30px}
+.stat.glass{padding:4px 0 4px 18px;text-align:left;border:0;border-left:1px solid rgba(255,255,255,.16);border-radius:0;background:none;box-shadow:none}
+.stat.glass:first-child{padding-left:0;border-left:0}
+.stat.glass::before,.rgw{display:none}
+.rg-box{width:auto;height:auto;margin:0}
+.stat .n{position:static;justify-content:flex-start;font-size:clamp(34px,10.4vw,46px);font-weight:600;letter-spacing:-.055em;line-height:1;color:#fff}
+.stat .n small{margin-left:2px;align-self:baseline;font-size:.5em;font-weight:600;letter-spacing:-.02em;line-height:1}
+.stat .n{align-items:baseline}
+.stat .n[data-suffix="+"] small{font-size:.84em}
+.stat .l{margin-top:8px;font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.3;color:var(--text2)}
+.st-note{text-align:left;font-weight:500}
+
+/* шапка: логотип и язык лежат на темноте, рамка одна — у меню */
+.nav.glass{padding:4px 2px 2px;border:0;background:none;box-shadow:none;overflow:visible}.nav.glass::before{display:none}
+.lang-tog{padding:0;border:0;background:none;gap:0}.lang-tog .lt-o{position:relative;padding:12px 9px;font-weight:600}.lang-tog .lt-o + .lt-o::before{content:'';position:absolute;left:0;top:13px;bottom:13px;width:1px;background:rgba(255,255,255,.2)}
+.lang-tog .lt-o.on{color:#fff;background:none;box-shadow:none}
+.hud-nav{margin-top:2px;border:0;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.035)),rgba(14,15,17,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 .75px rgba(255,255,255,.1),0 16px 30px -18px rgba(0,0,0,.9)}
+.hud-link{font-weight:600}
+.hud-link.on,.hud-link.on:hover{color:#fff;background:rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.hr-mode,.bz-hero .hr-mode{background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.1),inset 0 2px 6px rgba(0,0,0,.4)}
+.hm-thumb{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 6px 14px -8px #000}
+.hm-b{font-weight:600}.hm-b[aria-pressed="true"]{color:#fff}
+.cta-bar{border:0;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04)),rgba(16,17,19,.84);box-shadow:var(--lq-rim),0 24px 50px -16px rgba(0,0,0,.95)}
+.cta-bar .info b{color:#fff;font-weight:650}.cta-bar .info small{font-weight:600}
+
+/* имя: титр, как в кино. Плечо под ним растворяется, поэтому световой контур не проходит через буквы */
+.bz-hero .hr-id b{letter-spacing:-.03em}
+@media (max-width:1023.98px){
+  .bz-hero{padding-top:calc(var(--hw)*.572 - 3px)}
+  .bz-hero .hr-id{margin-bottom:14px;font-size:13px;font-weight:500;line-height:1.3;color:rgba(236,238,241,.74)}
+  .bz-hero .hr-id b{margin-bottom:3px;font-size:21px;font-weight:700;line-height:1.08}
+  .mh-me{-webkit-mask-image:linear-gradient(#000 44%,rgba(0,0,0,.62) 53%,rgba(0,0,0,.14) 63%,transparent 71%),radial-gradient(74% 44% at 10% 70%,transparent 44%,#000 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(#000 44%,rgba(0,0,0,.62) 53%,rgba(0,0,0,.14) 63%,transparent 71%),radial-gradient(74% 44% at 10% 70%,transparent 44%,#000 100%);mask-composite:intersect}
+}
+/* портрет ставит скрипт: сдвиг через transform не двигает вёрстку при загрузке */
+.mh-me{left:0;top:0;transform:translate(var(--ix,0px),var(--iy,0px))}
+
+/* место под приложение человека: настоящий корпус, на экране рисуется каркас, искра — его идея */
+.mh-ph.em{display:block;border:0;background:#0A0B0C;box-shadow:0 0 0 calc(var(--pw)*.024) #050607,0 0 0 calc(var(--pw)*.024 + 1.6px) #B9BDC3,calc(var(--pw)*.03) 0 0 calc(var(--pw)*.024 + 1px) #6A6D73,calc(var(--pw)*.036) 0 0 calc(var(--pw)*.024 + 1px) #24262A,0 34px 50px -14px rgba(0,0,0,.9)}
+.mh-ph.em > span{background:radial-gradient(80% 34% at 50% 31%,rgba(212,255,79,.2),transparent 100%),linear-gradient(180deg,#1A1C1E,#0B0C0D 62%)}
+.mh-ph.em svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;overflow:hidden}
+.em .bl > *{fill:rgba(255,255,255,.035);stroke:rgba(255,255,255,.62);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:0}
+.em .bl path{fill:none;stroke-width:9;stroke:rgba(255,255,255,.34)}
+.em .go{fill:var(--lime)}.em .idea{fill:var(--lime);transform-origin:195px 269px}
+.mh-c.on .em .bl > *{animation:slDraw .95s cubic-bezier(.4,0,.2,1) calc(.18s + var(--i)*.13s) backwards}
+.mh-c.on .em .idea{animation:slSpark .9s var(--spring) .75s backwards}
+.mh-c.on .em .go{animation:slGo .5s var(--ease) 1.55s backwards}
+@keyframes slDraw{from{stroke-dashoffset:1;fill:transparent}}
+@keyframes slSpark{from{transform:scale(0) rotate(-90deg);opacity:0}}
+@keyframes slGo{from{opacity:0}}
+
+@media (min-width:1024px){
+  h2{font-size:clamp(46px,4.3vw,58px)}
+  #ideas h2,#cases h2{font-size:clamp(42px,3.7vw,50px)}
+  /* одна линия: логотип слева, меню по центру, язык справа */
+  .nav.glass{height:58px;padding:0}.logo-img{height:30px}
+  .hud-nav{position:relative;width:max-content;margin:-55px auto 0;padding:4px;gap:0;border-radius:99px}
+  .hud-link{flex:0 0 auto;flex-direction:row;gap:7px;min-height:44px;padding:0 17px;border-radius:99px}
+  .hud-link span{font-size:13.5px}.hud-link .ico{width:16px;height:16px}
+  header.hide{transform:none}
+  .stats{margin-top:0}
+  .stat .n{font-size:60px}.stat .l{font-size:14px}.stat.glass{padding-left:26px}
+  .bz-hero .hr-id b{font-size:20px;font-weight:700}
+  .p-price{font-size:36px}
+  .hr-rt{white-space:nowrap}
+  .up-count{font-size:15px;padding:13px 22px}
+  #ideas::before{left:72%;top:0;width:900px}
+  .mh-me{-webkit-mask-image:linear-gradient(#000 56%,rgba(0,0,0,.5) 74%,transparent 92%),radial-gradient(66% 70% at 0 92%,transparent 46%,#000 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(#000 56%,rgba(0,0,0,.5) 74%,transparent 92%),radial-gradient(66% 70% at 0 92%,transparent 46%,#000 100%);mask-composite:intersect}
+}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px);background:linear-gradient(180deg,#E8FF8C,#D4FA4C)}
+  .btn.sec:hover,.up-open:hover,.me-in:hover,.dk-b:not(.dk-play):hover{background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.1) 52%,rgba(255,255,255,.15))}
+  .fpill:not(.on):hover,.eco-card:hover{border-color:rgba(255,255,255,.24)}
+}
+@media (prefers-reduced-motion:reduce){ .mh-c.on .em .bl > *,.mh-c.on .em .idea,.mh-c.on .em .go{animation:none} }
+
+/* ——— правка арт-директора ——— */
+/* один свет: за головой. Северное сияние, горы и звёзды сняты — на тёмном они читались грязью */
+.bz-hero::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:50%;top:-8%;width:min(118vw,1180px);aspect-ratio:1.1;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(206,222,204,.17),rgba(206,222,204,.06) 45%,transparent)}
+/* лайм в меню не живёт: он у контура и у главной кнопки */
+.hud-brief{color:#fff}
+.hr-ava{box-shadow:0 0 0 2px var(--bg),0 0 0 3px rgba(255,255,255,.42)}
+#about .eyebrow{display:none}
+/* чёрный фон снимка тает в фоне страницы: рамки не видно */
+#about .me-pic{background:none;border:0;box-shadow:none}
+#about .me-pic > img{-webkit-mask-image:linear-gradient(transparent,#000 17%);mask-image:linear-gradient(transparent,#000 17%)}
+.hw-chat{margin:26px 0 34px;gap:10px}
+@media (max-width:1023.98px){ .mh-me{width:calc(var(--hw)*.955)} }
+@media (min-width:1024px){
+  .bz-hero::before{left:66%;top:-4%;width:980px;aspect-ratio:1}
+  /* нижняя плашка — для большого пальца. На компьютере кнопка живёт в меню и загорается, когда первый экран ушёл */
+  .cta-bar,.edge-scrim.bot{display:none}
+  .hud-brief{transition:color .35s var(--ease),background .35s var(--ease)}
+  body:has(.cta-bar.show) .hud-brief{color:#0B0C0D;background:linear-gradient(180deg,#E2FF7E,var(--lime))}
+  /* «Кто»: портрет во всю высоту слева, вся речь справа, без коробок */
+  #about{display:grid;grid-template:"pic head" 1fr "pic me" 1.35fr / minmax(0,.92fr) minmax(0,1fr);column-gap:72px}
+  #about .ab{display:contents}
+  #about .sec-head{grid-area:head;align-self:end;margin:0 0 26px}
+  #about .me{align-self:start;padding:0;background:none;border:0;box-shadow:none}
+  #about .me::before,#about .me::after{display:none}
+  #about .me h3{max-width:15em;margin-bottom:16px;font-size:26px;font-weight:600;line-height:1.2;letter-spacing:-.025em}
+  #about .me p{max-width:33em;font-size:17px;line-height:1.6}#about .me p + p{margin-top:14px}
+  #about .me .me-t{margin-bottom:26px}
+  #about .me-pic > img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 15%,#000 74%,transparent 99%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(transparent,#000 15%,#000 74%,transparent 99%);mask-composite:intersect}
+  #how .hw-chat .bc-msg{width:max-content;max-width:100%}
+  .hw-chat{max-width:none}.hw-chat .bc-me{align-self:flex-start;margin-left:56px}
+}
+.terms-line a,.sv-more em{border-bottom-color:rgba(255,255,255,.3)}
+.pp-link{color:#fff;border-bottom-color:rgba(255,255,255,.3)}
+.final a,.fin a,.bc-msg span{text-wrap:balance}
+
+/* ═══ Иконки приложений: форма iOS (суперэллипс), свет сверху, стеклянная кромка — рецепт «Остапа», под тёмный фон ═══ */
+.apx{position:relative;display:block;width:100%;height:100%;border-radius:22.37%;overflow:hidden;isolation:isolate;box-shadow:0 1px 2px rgba(0,0,0,.45),0 8px 16px -8px rgba(0,0,0,.75)}
+.apx img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0;box-shadow:none;object-fit:cover;transform:none;transition:none;-webkit-user-drag:none}
+/* свет: сверху ярче, снизу тень */
+.apx::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 58%,rgba(0,0,0,.12));box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 0 7px rgba(255,255,255,.2),inset 0 -1.5px 2px rgba(0,0,0,.2)}
+/* стеклянная кромка: ярче там, куда падает свет, — слева сверху и справа снизу */
+.apx::before{content:'';position:absolute;inset:0;z-index:3;padding:1.25px;border-radius:inherit;pointer-events:none;background:conic-gradient(from 315deg,rgba(255,255,255,.98),rgba(255,255,255,.62) 14%,rgba(255,255,255,.14) 30%,rgba(255,255,255,.74) 50%,rgba(255,255,255,.3) 64%,rgba(255,255,255,.12) 78%,rgba(255,255,255,.98));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@supports (corner-shape:superellipse(2)){ .apx,.apx::before,.apx::after{corner-shape:superellipse(2.32);border-radius:50%} }
+/* движение: слои видны, только пока иконка играет. В покое это одна картинка */
+.apx-f{position:absolute;inset:0;z-index:1;visibility:hidden;overflow:hidden}
+.apx.go .apx-f{visibility:visible}.apx.go .apx-b{visibility:hidden}
+.apx-f::after{content:'';position:absolute;top:-20%;bottom:-20%;left:-70%;width:46%;transform:rotate(18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0))}
+.apx.go .apx-f::after{animation:axS .9s cubic-bezier(.4,0,.3,1) .15s both}
+@keyframes axS{to{left:130%}}
+.go[data-k=peonia] .xm{transform-origin:18% 88%;animation:axPeo 1.3s cubic-bezier(.35,0,.25,1)}
+@keyframes axPeo{0%,100%{transform:none}28%{transform:rotate(-10deg) scale(.84)}62%{transform:rotate(5deg) scale(1.09)}}
+.go[data-k=anzhtma] .xm{animation:axPen 1.05s cubic-bezier(.6,0,.25,1)}
+@keyframes axPen{0%{clip-path:inset(0 70% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.go[data-k=kingfit] .xc{transform-origin:50% 32%;animation:axCr 1.2s cubic-bezier(.3,.6,.3,1)}
+@keyframes axCr{0%,100%{transform:none}30%{transform:translateY(-9%) rotate(-10deg)}55%{transform:translateY(1.5%) rotate(3deg)}75%{transform:translateY(-3%)}}
+.go[data-k=kingfit] .xl{transform-origin:40.7% 64%;animation:axOp 1.2s ease-in-out}
+.go[data-k=kingfit] .xr{transform-origin:59.4% 64%;animation:axCl 1.2s ease-in-out}
+@keyframes axOp{0%,18%,82%,100%{transform:none}30%,70%{transform:scaleY(3)}}
+@keyframes axCl{0%,18%,82%,100%{transform:none}30%,70%{transform:scaleY(.32)}}
+.go[data-k=epoch] .xm{animation:axHalf 1.2s cubic-bezier(.5,0,.15,1.15)}
+@keyframes axHalf{to{transform:rotate(-180deg)}}
+.go[data-k=butyfly] .xl{transform-origin:49.4% 50%;animation:axWing 1.25s ease-in-out}.go[data-k=butyfly] .xr{transform-origin:50.6% 50%;animation:axWing 1.25s ease-in-out}
+@keyframes axWing{0%,34%,68%,100%{transform:none}17%{transform:scaleX(.28)}51%{transform:scaleX(.36)}84%{transform:scaleX(.7)}}
+.go[data-k=babyland] .xf{transform-origin:50% 28%;animation:axLeaf 1.3s ease-in-out}.go[data-k=babyland] .xe{transform-origin:50% 56.5%;animation:axBl 1.3s linear}
+@keyframes axLeaf{0%,100%{transform:none}25%{transform:rotate(-22deg)}55%{transform:rotate(16deg)}80%{transform:rotate(-7deg)}}
+@keyframes axBl{0%,26%,38%,52%,64%,100%{transform:none}32%,58%{transform:scaleY(.06)}}
+.go[data-k=hotelito] .xw{animation:axSea 1.3s ease-in-out}
+@keyframes axSea{0%,100%{transform:none}25%{transform:translateX(-6%)}50%{transform:translateX(5%)}75%{transform:translateX(-3%)}}
+.go[data-k=furniturum] img{transform-origin:20% 50%;animation:axBar .75s cubic-bezier(.2,.9,.3,1.12) both}.go[data-k=furniturum] .xb{animation-delay:.12s}.go[data-k=furniturum] .xc{animation-delay:.24s}
+@keyframes axBar{from{transform:scaleX(.1)}}
+.go[data-k=furniturum] .apx-b{animation:none}
+.go[data-k=paratravel] .xm{animation:axTurn 1.3s cubic-bezier(.45,0,.2,1)}.go[data-k=linkos] .xm{animation:axTurn 1.3s cubic-bezier(.45,0,.2,1)}
+@keyframes axTurn{to{transform:rotate(360deg)}}
+.go[data-k=drhilling] .xm{animation:axBeat 1.2s ease-in-out}
+@keyframes axBeat{0%,34%,72%,100%{transform:none}16%{transform:scale(1.16)}50%{transform:scale(1.1)}}
+.go[data-k=dine] .xm{animation:axFork 1.1s ease-in-out}
+@keyframes axFork{0%,100%{transform:none}25%{transform:rotate(-14deg) scale(.94)}55%{transform:rotate(9deg) scale(1.05)}80%{transform:rotate(-3deg)}}
+.go[data-k=alliance] .xa,.go[data-k=alliance] .xc{animation:axUp .8s cubic-bezier(.2,.9,.3,1.1) both}.go[data-k=alliance] .xc{animation-delay:.14s}
+@keyframes axUp{from{transform:translateY(74%)}}
+.go[data-k=neon] .xs{animation:axSun 1.25s cubic-bezier(.2,.7,.2,1)}
+@keyframes axSun{from{transform:translateY(46%)}}
+.go[data-k=almare] .xm{transform-origin:50% 74%;animation:axRock 1.3s ease-in-out}
+@keyframes axRock{0%,100%{transform:none}25%{transform:rotate(-9deg)}55%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
+/* первый экран: ряд иконок; та, что играет, приподнимается */
+.hr-avas{padding-left:0}
+.hr-ava{width:42px;height:42px;margin-left:-6px;border-radius:22.37%;background:none;box-shadow:none}
+.hr-ava:first-child{margin-left:0}
+.hr-ava .apx{box-shadow:0 0 0 2.5px var(--bg),0 8px 16px -8px rgba(0,0,0,.8);transition:transform .45s var(--spring)}
+.hr-ava.lit{z-index:2}.hr-ava.lit .apx{transform:translateY(-4px) scale(1.07)}
+/* док */
+.dk-i .apx{transition:transform .3s var(--spring)}.dk-i:active .apx{transform:scale(.9)}
+.dk-s::before{border-radius:22.37%;z-index:1;box-shadow:0 14px 30px -10px rgba(0,0,0,.6),inset 0 1px 1px rgba(255,255,255,.6),inset 0 0 0 .75px rgba(255,255,255,.34),inset 0 0 8px rgba(255,255,255,.22),inset 0 -1px 2px rgba(0,0,0,.2)}
+@supports (corner-shape:superellipse(2)){ .dk-s::before{corner-shape:superellipse(2.32);border-radius:50%} }
+.dk-v{z-index:2}
+@media (max-width:1023px){
+  /* лента: одна линия, едет вместе с телефонами. По центру — приложение, которое сейчас в телефоне */
+  .dk-dock{display:block;width:100vw;height:92px;margin:2px calc(50% - 50vw) 0;transform:none;padding:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;touch-action:pan-y;cursor:grab;
+    -webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+  .dk-i{position:absolute;left:50%;top:50%;width:52px;margin:-26px 0 0 -26px;touch-action:pan-y}
+  .dk-i::after{display:none}
+  .dk-info{padding-top:12px}
+}
+@media (min-width:1024px){
+  .dk-dock{background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.045));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.3),0 24px 50px -24px rgba(0,0,0,.8)}
+  .dk-i{max-width:54px}.dk-i .apx{transition:transform .16s ease-out;transform-origin:50% 100%}
+}
+/* живые заставки: каждая движется по-своему, слоями. Открытый телефон, скрытый и далёкий — на паузе */
+.dk-live{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .5s var(--ease)}
+.dk-live.in{opacity:1}
+.dk-live img,.dk-live i{position:absolute;display:block;max-width:none;pointer-events:none}
+.dk-live *{animation-play-state:paused}
+.dk-p.run .dk-live *{animation-play-state:running}
+@keyframes lwR{to{transform:rotate(360deg)}}
+@keyframes lwX{to{transform:translate3d(var(--x,0),var(--y,0),0)}}
+@keyframes lwS{to{transform:scale(var(--x,1),var(--y,1))}}
+@keyframes lwO{to{opacity:var(--o,.2)}}
+@keyframes lwB{0%,46%,100%{transform:none}12%{transform:scale(var(--x))}24%{transform:scale(1.005)}34%{transform:scale(var(--y))}}
+@keyframes lwD{0%,52%,100%{transform:perspective(700px) rotateY(0)}66%,86%{transform:perspective(700px) rotateY(-46deg)}}
+.dk-p{animation:dkBob 3.6s ease-in-out infinite alternate paused}.dk-p:nth-child(even){animation-duration:4.4s;animation-delay:-2s}
+.dk-p.fl{animation-play-state:running}.dk-p.hush{animation:none}
+@keyframes dkBob{to{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){ .dk-p,.dk-live *,.apx-f *{animation:none!important} }
+/* знак приложения в шапке истории и в карточке — та же форма */
+.sv-ava,#pjAva,#pjAva img{border-radius:22.37%!important}
+@supports (corner-shape:superellipse(2)){ .sv-ava,#pjAva,#pjAva img{corner-shape:superellipse(2.32);border-radius:50%!important} }
+/* ряд первого экрана: иконки не режут друг друга */
+.hr-avas{gap:7px}.hr-ava{width:40px;height:40px;margin-left:0}.hr-ava .apx{box-shadow:0 8px 16px -8px rgba(0,0,0,.8)}
+@media (max-width:359px){ .hr-avas{gap:6px}.hr-ava{width:34px;height:34px} }
+.sv-ava{box-shadow:0 0 0 1px rgba(255,255,255,.3),0 6px 18px rgba(0,0,0,.45)}
 </style>
 </head>
 <body>
@@ -2259,7 +2622,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   <div class="sec-head reveal">
     <div class="eyebrow">Попробуйте на своей нише</div>
     <h2 data-hd="ideas">Три строки владельца <span class="grad">становятся экранами</span></h2>
-    <p class="lead">Здесь <span id="exN">19</span> ниш и настоящие экраны из моих работ. Нажмите на строку, и телефон покажет, как она решена.</p>
+    <p class="lead">Здесь <span id="exN">18</span> ниш и настоящие экраны из моих работ. Нажмите на строку, и телефон покажет, как она решена.</p>
     <div class="hr-reels">
       <div class="hr-avas" id="heroReels"></div>
       <a class="hr-rt" href="#cases">Живые примеры: ролик и демо по касанию</a>
@@ -2302,10 +2665,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         </div>
         <div class="ex" data-label="Новостройка" data-res="Alliance Centropolis — квартиры в 3D, доходность на калькуляторе и стройка онлайн" data-url="https://masteroch.github.io/alliance-centropolis/?v=5" data-n="6" data-fan="assets/cases/m/alliance-1.webp,assets/cases/m/alliance-4.webp">
           <div class="up-note"><div class="nt-h">Идея приложения</div><ul><li tabindex="0" role="button" data-scr="assets/cases/m/alliance-3.webp">квартира в 3D до просмотра</li><li tabindex="0" role="button" data-scr="assets/cases/m/alliance-6.webp">доходность считается сама</li><li tabindex="0" role="button" data-scr="assets/cases/m/alliance-5.webp">стройка онлайн по этапам</li></ul></div>
-          <div class="up-phone"><div class="up-fan"></div><div class="up-ph"><div class="up-empty"><i></i><i></i><i></i><i></i><i></i></div></div></div>
-        </div>
-        <div class="ex" data-label="Частный офис" data-res="PBC HUB — личная база связей: кому написать сегодня, кого познакомить и карта сети в 3D" data-n="7" data-fan="assets/cases/m/pbc-6.webp,assets/cases/m/pbc-3.webp">
-          <div class="up-note"><div class="nt-h">Идея приложения</div><ul><li tabindex="0" role="button" data-scr="assets/cases/m/pbc-4.webp">кому написать сегодня</li><li tabindex="0" role="button" data-scr="assets/cases/m/pbc-2.webp">все связи в одном месте</li><li tabindex="0" role="button" data-scr="assets/cases/m/pbc-5.webp">карта: через кого познакомиться</li></ul></div>
           <div class="up-phone"><div class="up-fan"></div><div class="up-ph"><div class="up-empty"><i></i><i></i><i></i><i></i><i></i></div></div></div>
         </div>
         <div class="ex" data-label="Мебель и производство" data-res="Furniturum — клиент видит свою кухню до замера" data-url="https://furniturum-m5t1.vercel.app" data-n="8" data-fan="assets/cases/m/furniturum-1.webp,assets/cases/m/furniturum-5.webp">
@@ -2414,8 +2773,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         <p>Я Роман Чернявский, продуктовый стратег, креативный директор и сооснователь AppHUB. <b>Больше десяти лет</b> работал в геймдеве. В команде Bowmasters участвовал в выборе визуального направления и создании графики.</p>
         <p>Разбор и прототип веду лично. Для разработки могу подключить AppHUB. С готовым прототипом вы также можете пойти к своей команде.</p>
       </div>
-      <div class="me-facts"><a class="me-in" href="https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/" target="_blank" rel="noopener"><i class="ico i-in"></i>LinkedIn<i class="ico i-out"></i></a></div>
-      <a class="btn me-cta" href="/design"><i class="ico i-grid"></i><span class="oc-txt">Портфолио дизайнера</span><span class="oc-arr">→</span></a>
+      <div class="me-facts"><a class="me-in" href="https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/" target="_blank" rel="noopener"><i class="ico i-in"></i>LinkedIn<i class="ico i-out"></i></a><a class="me-in" href="/design"><i class="ico i-grid"></i>Портфолио дизайнера</a></div>
     </div>
   </div>
 </section>
@@ -2427,34 +2785,11 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     <div class="lm" role="img" aria-label="Playgendary · My.Games · Belka Games · Century Games · Vizor"><div class="lm-t"><span>Playgendary</span><i>◆</i><span>My.Games</span><i>◆</i><span>Belka Games</span><i>◆</i><span>Century Games</span><i>◆</i><span>Vizor</span><i>◆</i></div></div>
   </div>
   <div class="stats">
-    <div class="stat glass"><div class="rg-box"><svg class="rgw" viewBox="0 0 84 84" aria-hidden="true"><circle class="rg-t" cx="42" cy="42" r="38.5"/><circle class="rg" cx="42" cy="42" r="38.5" data-f=".92"/></svg><div class="n" data-count="700" data-suffix="M+" data-small="1">0</div></div><div class="l">установок</div></div>
+    <div class="stat glass"><div class="rg-box"><svg class="rgw" viewBox="0 0 84 84" aria-hidden="true"><circle class="rg-t" cx="42" cy="42" r="38.5"/><circle class="rg" cx="42" cy="42" r="38.5" data-f=".92"/></svg><div class="n" data-count="1" data-suffix=" млрд+" data-small="1">0</div></div><div class="l">установок</div></div>
     <div class="stat glass"><div class="rg-box"><svg class="rgw" viewBox="0 0 84 84" aria-hidden="true"><circle class="rg-t" cx="42" cy="42" r="38.5"/><circle class="rg" cx="42" cy="42" r="38.5" data-f=".72"/></svg><div class="n" data-count="10" data-suffix="+" data-small="1">0</div></div><div class="l">лет в геймдеве</div></div>
     <div class="stat glass"><div class="rg-box"><svg class="rgw" viewBox="0 0 84 84" aria-hidden="true"><circle class="rg-t" cx="42" cy="42" r="38.5"/><circle class="rg" cx="42" cy="42" r="38.5" data-f="1"/></svg><div class="n" data-count="5" data-suffix="" data-small="1">0</div></div><div class="l">игровых студий</div></div>
   </div>
-  <p class="st-note reveal">700M+ — суммарные установки игр, над которыми я работал.</p>
-</section>
-
-<!-- ============ BEHIND ROCH ============
-     Signature: разбросанные детали собираются в фанерный самолёт, а потом те же самые детали — в экран приложения.
-     Каждая строка манифеста загорается вместе со своей фазой. Сцена — assets/js/plane.js, полная история — ROCH Journal. -->
-<section id="behind">
-  <div class="bh reveal">
-    <div class="bh-stage" id="bhStage" role="button" tabindex="0" aria-label="Детали собираются в фанерный самолёт, кисть его красит, он взлетает и превращается в экран приложения. Нажмите, чтобы повторить."><canvas aria-hidden="true"></canvas></div>
-    <div class="bh-t">
-      <div class="sec-head">
-        <div class="eyebrow">Behind ROCH</div>
-        <h2>Изобретатель <span class="grad">с&nbsp;детства.</span></h2>
-      </div>
-      <p>В детстве я собирал из старых деталей, дерева и фанеры всё, что мог себе представить.</p>
-      <p>Сегодня моими инструментами стали продуктовая стратегия, дизайн, технологии и искусственный интеллект. Но суть моей работы осталась прежней.</p>
-      <ol class="bh-lines" id="bhLines">
-        <li>Видеть скрытый потенциал.</li>
-        <li>Соединять неочевидное.</li>
-        <li>Создавать то, чего ещё не существует.</li>
-      </ol>
-      <a class="btn sec bh-cta" href="/journal/iz-saraya-moego-deda"><span class="oc-txt">Узнать мою историю</span><span class="oc-arr">→</span></a>
-    </div>
-  </div>
+  <p class="st-note reveal">Больше миллиарда — суммарные установки игр, над которыми я работал.</p>
 </section>
 
 <!-- ============ КАК ЭТО ПРОИСХОДИТ: три акта ============ -->
@@ -2642,6 +2977,29 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   </div>
 </section>
 
+<!-- ============ BEHIND ROCH ============
+     Signature: разбросанные детали собираются в фанерный самолёт, а потом те же самые детали — в экран приложения.
+     Каждая строка манифеста загорается вместе со своей фазой. Сцена — assets/js/plane.js, полная история — ROCH Journal. -->
+<section id="behind">
+  <div class="bh reveal">
+    <div class="bh-stage" id="bhStage" role="button" tabindex="0" aria-label="Детали собираются в фанерный самолёт, кисть его красит, он взлетает и превращается в экран приложения. Нажмите, чтобы повторить."><canvas aria-hidden="true"></canvas></div>
+    <div class="bh-t">
+      <div class="sec-head">
+        <div class="eyebrow">Behind ROCH</div>
+        <h2>Изобретатель <span class="grad">с&nbsp;детства.</span></h2>
+      </div>
+      <p>В детстве я собирал из старых деталей, дерева и фанеры всё, что мог себе представить.</p>
+      <p>Сегодня моими инструментами стали продуктовая стратегия, дизайн, технологии и искусственный интеллект. Но суть моей работы осталась прежней.</p>
+      <ol class="bh-lines" id="bhLines">
+        <li>Видеть скрытый потенциал.</li>
+        <li>Соединять неочевидное.</li>
+        <li>Создавать то, чего ещё не существует.</li>
+      </ol>
+      <a class="btn sec bh-cta" href="/journal/iz-saraya-moego-deda"><span class="oc-txt">Узнать мою историю</span><span class="oc-arr">→</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ВОПРОСЫ ============ -->
 <section id="faq">
   <div class="sec-head reveal">
@@ -2727,8 +3085,9 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 </div>
 
 <!-- ============ ОБСУДИТЬ ПРОЕКТ: быстрый запрос и бриф в три шага ============
-     Ничего не отправляется само: человек видит текст и сам открывает Telegram или почту. Ответы живут в памяти страницы,
-     не попадают ни в адрес, ни в аналитику, ни на сервер. -->
+     Ничего не отправляется само: человек видит текст, оставляет контакт и нажимает «Отправить» — тогда текст и контакт уходят Роману
+     (roch-audit/api/vibe-brief → Telegram). Не хочет — открывает Telegram или почту. До нажатия ответы живут в памяти страницы:
+     ни в адресе, ни в аналитике, ни на сервере их нет. -->
 <div class="modal-back" id="askBack">
   <div class="modal ask" role="dialog" aria-modal="true" aria-labelledby="akT">
     <button class="m-close" id="askClose" type="button" aria-label="Закрыть"><i class="ico i-x"></i></button>
@@ -2742,14 +3101,17 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         <div class="ak-opts">
           <label class="ak-opt"><input type="radio" name="akQ" value="review"><span>Разбор продукта</span><b data-p="review">$490</b></label>
           <label class="ak-opt"><input type="radio" name="akQ" value="proto"><span>Живой прототип</span><b data-p="proto">$1&nbsp;500</b></label>
-          <label class="ak-opt"><input type="radio" name="akQ" value="launch"><span>Запуск MVP</span><b data-p="launch">от&nbsp;$5&nbsp;500</b></label>
+          <label class="ak-opt"><input type="radio" name="akQ" value="launch"><span>Запуск с AppHUB</span><b data-p="launch">от&nbsp;$5&nbsp;500</b></label>
           <label class="ak-opt"><input type="radio" name="akQ" value="advice"><span>Нужен совет по выбору</span></label>
         </div>
       </fieldset>
       <label class="ak-f"><span class="ak-l">О задаче <em>необязательно</em></span><textarea id="akText" rows="3" maxlength="3000"></textarea></label>
-      <a class="btn offer-cta" id="akTg" href="https://t.me/broch" target="_blank" rel="noopener"><i class="ico i-tg"></i><span class="oc-txt">Продолжить в Telegram</span></a>
-      <button type="button" class="btn sec" id="akBrief"><span class="oc-txt">Заполнить бриф · 3 шага</span></button>
-      <p class="ak-more"><a id="akMail" href="mailto:rc@roch-art.com">Написать по почте</a><button type="button" id="akCopy">Скопировать текст</button></p>
+      <label class="ak-f"><span class="ak-l">Куда вам ответить?</span><input type="text" class="ak-c" id="akQC" maxlength="120" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="@ник в Telegram или почта" aria-describedby="akQCE"></label>
+      <p class="ak-err" id="akQCE" role="alert" data-noi18n></p>
+      <button type="button" class="btn offer-cta ak-send" id="akQSend"><span class="oc-txt">Отправить</span><span class="oc-arr">→</span></button>
+      <p class="ak-hint ak-mid">Мне придут только этот текст и контакт.</p>
+      <a class="btn sec" id="akTg" href="https://t.me/broch" target="_blank" rel="noopener"><i class="ico i-tg"></i><span class="oc-txt">Продолжить в Telegram</span></a>
+      <p class="ak-more"><button type="button" id="akBrief">Заполнить бриф · 3 шага</button><a id="akMail" href="mailto:rc@roch-art.com">По почте</a><button type="button" id="akCopy">Скопировать</button></p>
     </div>
 
     <form class="ak" id="akForm" hidden novalidate>
@@ -2776,7 +3138,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         <div class="ak-opts">
           <label class="ak-opt"><input type="radio" name="akS" value="review"><span>Разбор продукта</span><b data-p="review">$490</b></label>
           <label class="ak-opt"><input type="radio" name="akS" value="proto"><span>Живой прототип</span><b data-p="proto">$1&nbsp;500</b></label>
-          <label class="ak-opt"><input type="radio" name="akS" value="launch"><span>Запуск MVP</span><b data-p="launch">от&nbsp;$5&nbsp;500</b></label>
+          <label class="ak-opt"><input type="radio" name="akS" value="launch"><span>Запуск с AppHUB</span><b data-p="launch">от&nbsp;$5&nbsp;500</b></label>
           <label class="ak-opt"><input type="radio" name="akS" value="advice"><span>Нужен совет по выбору</span></label>
         </div></fieldset>
         <fieldset class="ak-f"><legend>Когда хотите начать?</legend><div class="ak-pills"><label class="ak-pill"><input type="radio" name="akWhen" value="flex"><span>Срок гибкий</span></label><label class="ak-pill"><input type="radio" name="akWhen" value="week"><span>В ближайшую неделю</span></label><label class="ak-pill"><input type="radio" name="akWhen" value="month"><span>В течение месяца</span></label><label class="ak-pill"><input type="radio" name="akWhen" value="quarter"><span>В ближайшие 3 месяца</span></label></div></fieldset>
@@ -2788,13 +3150,25 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 
     <div class="ak" id="akDone" hidden>
       <h3 tabindex="-1">Проверьте сообщение</h3>
-      <p class="m-sub">Текст можно править. Проверьте его и нажмите «Отправить» в выбранном приложении.</p>
-      <label class="ak-f"><span class="sr">Текст сообщения</span><textarea id="akOut" rows="10"></textarea></label>
-      <p class="ak-hint ak-warn" id="akLong" hidden>Текст длинный, поэтому приложение откроется без него. Мы скопируем сообщение, останется его вставить.</p>
-      <a class="btn offer-cta" id="akOutTg" href="https://t.me/broch" target="_blank" rel="noopener"><i class="ico i-tg"></i><span class="oc-txt">Открыть Telegram</span></a>
-      <div class="ak-tri"><a class="btn sec" id="akOutMail" href="mailto:rc@roch-art.com">По почте</a><button type="button" class="btn sec" id="akOutCopy">Скопировать</button><button type="button" class="btn sec" id="akOutTxt">Скачать .txt</button></div>
-      <p class="ak-more"><button type="button" id="akEdit">Изменить ответы</button><button type="button" id="akReset">Заполнить заново</button></p>
+      <p class="m-sub">Текст можно править. Оставьте контакт и отправьте, я отвечу лично.</p>
+      <label class="ak-f"><span class="sr">Текст сообщения</span><textarea id="akOut" rows="8" maxlength="9000"></textarea></label>
+      <label class="ak-f"><span class="ak-l">Куда вам ответить?</span><input type="text" class="ak-c" id="akOC" maxlength="120" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="@ник в Telegram или почта" aria-describedby="akOCE"></label>
+      <p class="ak-err" id="akOCE" role="alert" data-noi18n></p>
+      <button type="button" class="btn offer-cta ak-send" id="akOSend"><span class="oc-txt">Отправить</span><span class="oc-arr">→</span></button>
+      <p class="ak-hint ak-mid">Мне придут только этот текст и контакт.</p>
+      <div class="ak-tri"><a class="btn sec" id="akOutTg" href="https://t.me/broch" target="_blank" rel="noopener"><i class="ico i-tg"></i>Telegram</a><a class="btn sec" id="akOutMail" href="mailto:rc@roch-art.com">По почте</a><button type="button" class="btn sec" id="akOutCopy">Скопировать</button></div>
+      <p class="ak-hint ak-warn" id="akLong" hidden>Для Telegram и почты текст длинный, поэтому приложение откроется без него. Мы скопируем сообщение, останется его вставить.</p>
+      <p class="ak-more"><button type="button" id="akEdit">Изменить ответы</button><button type="button" id="akReset">Заполнить заново</button><button type="button" id="akOutTxt">Скачать .txt</button></p>
     </div>
+
+    <div class="ak ak-sent" id="akSent" hidden>
+      <svg class="ak-ok" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="42"/><path d="M30 49.5l12.5 12.5L67 36"/></svg>
+      <h3 tabindex="-1">Сообщение у меня</h3>
+      <p class="m-sub"><span>Отвечу лично:</span> <b id="akSentTo" data-noi18n></b></p>
+      <button type="button" class="btn sec" id="akSentOk"><span class="oc-txt">Вернуться на сайт</span></button>
+      <p class="ak-more"><button type="button" id="akSentFix">Исправить контакт</button></p>
+    </div>
+    <label class="ak-trap" aria-hidden="true">Site<input type="text" id="akSite" tabindex="-1" autocomplete="off"></label>
     <p class="ak-say" id="akSay" role="status" aria-live="polite" data-noi18n></p>
   </div>
 </div>
@@ -2838,10 +3212,13 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
+  /* откуда пришёл человек: метка ссылки или сайт-источник. Считает скрипт в <head>, до перехода между / и /en */
+  var SRC = ''; try{ SRC = sessionStorage.getItem('roch_src') || ''; }catch(e){}
+
   /* ===== Аналитика: тот же бикон, что на главной; метка biz: отделяет дверь ===== */
   function track(event, meta){
     try{
-      var payload = JSON.stringify({ event: event, meta: meta || '' });
+      var payload = JSON.stringify({ event: event, meta: meta || '', src: SRC });
       if(navigator.sendBeacon){
         navigator.sendBeacon(API_BASE + '/api/vibe-track', new Blob([payload], {type:'application/json'}));
       } else {
@@ -2934,8 +3311,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 "сезонный Battle Pass за TON и звёзды":"a seasonal Battle Pass for TON and Stars",
 "рулетка с призовым фондом":"a spin wheel with a prize pool",
 "герой, которого собираешь по частям":"a hero you build piece by piece",
-"Частный офис":"Private office",
-"PBC HUB — личная база связей: кому написать сегодня, кого познакомить и карта сети в 3D":"PBC HUB — a private relationship base: who to write to today, who to introduce and a 3D map of the network",
 "кому написать сегодня":"who to write to today",
 "все связи в одном месте":"every contact in one place",
 "карта: через кого познакомиться":"a map of who can introduce you",
@@ -3088,7 +3463,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     "За что он готов платить или зачем вернётся?":"What will they pay for, or why will they come back?",
     "Смотреть пример паспорта":"See a sample passport",
     "Срок начинается с согласованной даты, когда материалы у меня.":"The clock starts on the agreed date, once I have your materials.",
-    "700M+ — суммарные установки игр, над которыми я работал.":"700M+ is the combined installs of the games I worked on.",
+    "Больше миллиарда — суммарные установки игр, над которыми я работал.":"Over a billion combined installs across the games I worked on."," млрд+":"B+",
     "Предпринимателям":"For entrepreneurs",
     "с идеей или работающим продуктом":"with an idea or a working product",
     "Чаще всего приходят владельцы бизнеса: они хорошо знают своего клиента, но видят, что путь к покупке можно сделать проще. Вот ниши, для которых я уже собирал решения.":"Most often I work with business owners. They know their customer well but see that the path to a purchase could be simpler. Here are the niches I’ve already built solutions for.",
@@ -3199,6 +3574,11 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     "О задаче":"About the task",
     "необязательно":"optional",
     "Продолжить в Telegram":"Continue in Telegram",
+    "Куда вам ответить?":"Where should I reply?","@ник в Telegram или почта":"Telegram @username or email",
+    "Отправить":"Send","Мне придут только этот текст и контакт.":"I’ll receive only this text and your contact.",
+    "Текст можно править. Оставьте контакт и отправьте, я отвечу лично.":"You can edit the text. Leave a contact and send it. I’ll reply personally.",
+    "Для Telegram и почты текст длинный, поэтому приложение откроется без него. Мы скопируем сообщение, останется его вставить.":"The text is too long for Telegram and email links, so the app will open without it. We’ll copy the message for you to paste.",
+    "Сообщение у меня":"I’ve got your message","Отвечу лично:":"I’ll reply personally to","Вернуться на сайт":"Back to the site","Исправить контакт":"Fix the contact",
     "Написать по почте":"Email Roman",
     "Скопировать текст":"Copy the text",
     "Ваш проект":"Your project",
@@ -3246,11 +3626,22 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   /* проекты: тексты берутся из index.html и портфолио-бота (build) */
   (function(sup){ for(var k in sup){ I18N_EN[k] = sup[k]; } })({"Ресторан: меню, бронь стола и выручка владельцу": "Restaurant: menu, table booking and revenue for the owner", "Ресторан в Батуми: меню с фото и корзиной, бронь стола на плане зала с QR на входе, три языка. Плюс панель управления: KPI смены в реальном времени, выручка за день, неделю и месяц, заказы по залу, подтверждение броней и редактор меню на 319 блюд.": "A restaurant in Batumi: a menu with photos and a cart, table booking on the floor plan with a QR at the door, three languages. Plus an admin panel: live shift KPIs, revenue for the day, week and month, orders by hall, booking confirmation and a menu editor for 319 dishes.", "Цветочный магазин, где букет подбирают словами": "A flower shop where you pick a bouquet with words", "«Маме, нежное, до $50» — и ИИ-флорист за 10 секунд предлагает три букета из того, что есть сегодня. Свой букет из поштучных цветов, фото перед отправкой, курьер на карте и каждый 6-й букет в подарок. Флорист ведёт заказы в канбане — клиент сразу видит статус.": "“For mom, something gentle, under $50” — and the AI florist offers three bouquets from today’s stock in 10 seconds. Build-your-own bouquets from single stems, a photo before dispatch, the courier on the map and every 6th bouquet free. The florist runs orders on a kanban board, and the customer sees the status instantly.", "Цветы": "Flowers", "ИИ-букет": "AI bouquet", "Доставка за 60 мин": "60-min delivery", "Кабинет косметолога: процедуры, запись, лояльность": "Cosmetologist cabinet: procedures, booking, loyalty", "Telegram Mini App косметолога Анжелики: каталог процедур с ценами, онлайн-запись с выбором времени и мастера, паспорт кожи, клуб лояльности с баллами, магазин домашнего ухода ANZH.store и AI-ассистент. Petrol-luxe — изумруд и золото на глубоком тёмном.": "Angelika's cosmetologist Telegram Mini App: a procedure catalog with prices, online booking with time and specialist selection, a skin passport, a loyalty club with points, the ANZH.store home-care shop, and an AI assistant. Petrol-luxe — emerald and gold on deep dark.", "Beauty": "Beauty", "TMA": "TMA", "Лояльность": "Loyalty", "Ресторан: меню, бронь и бонусы гостям": "Restaurant: menu, table booking, guest bonuses", "Ресторан в Батуми: меню с фото и корзиной, бронь стола по шагам, бонусные уровни и QR-карта гостя, три языка. Плюс панель управления: KPI смены в реальном времени, заказы по залу, подтверждение броней и редактор меню на 319 блюд.": "A restaurant in Batumi: a photo menu with a cart, step-by-step table booking, bonus tiers and a guest QR card, three languages. Plus a control panel: live shift KPIs, orders by table, booking confirmations and a menu editor for 319 dishes.", "HoReCa": "HoReCa", "Бронь": "Booking", "Клиника: прайс, запись к врачу, кабинет клиники": "Clinic: price list, doctor booking, clinic dashboard", "Клиника антивозрастной медицины: прайс на сотни позиций, запись с выбором врача и времени, 11 специалистов, результаты «до и после». Внутри — и приложение пациента, и кабинет клиники: выручка, средний чек, база пациентов с LTV, автоподтверждение записи.": "An anti-aging clinic: a price list of hundreds of items, booking with doctor and time choice, 11 specialists, before-and-after results. Inside — both the patient app and the clinic dashboard: revenue, average check, patient base with LTV, automatic booking confirmation.", "Медицина": "Medicine", "Запись": "Booking", "Мебель: своя кухня в комнате до замера": "Furniture: your kitchen in your room before measuring", "Мебельный центр: соберите кухню и увидьте её в своей комнате по фотографии. Магазин материалов, корзина, услуги собственного цеха. В админке — воронка заявок по этапам, очередь цеха раскроя и каталог с фото и ценами с выгрузкой с сайта.": "A furniture center: build a kitchen and see it in your own room from a photo. A materials shop, a cart, the company's own workshop services. In the admin — a lead funnel by stage, the cutting-shop queue and a catalog with photos and prices synced from the website.", "Ритейл": "Retail", "Конфигуратор": "Configurator", "Заявки": "Leads", "Тур за четыре вопроса вместо переписки": "A tour in four questions instead of a long chat", "Клуб путешествий: подбор тура за четыре вопроса, горящие направления, консьерж-сервис, бонусный счёт и уровни с кэшбэком, чек-лист поездки. В админке — ИИ-сводка по бизнесу, воронка сделок, задачи и календарь вылетов.": "A travel club: a tour picked in four questions, hot destinations, a concierge service, a bonus account and cashback tiers, a trip checklist. In the admin — an AI business summary, a deal funnel, tasks and a departures calendar.", "Туризм": "Tourism", "ИИ": "AI", "Медцентр: онлайн-запись к врачу, 16 направлений": "Medical center: online doctor booking, 16 specialties", "Приложение медцентра «Dr. Hilling»: онлайн-запись к врачу за минуту, 16 направлений с ценами, каталог из 25 врачей, детальные экраны направлений, личный кабинет пациента с медкартой и баллами, маскот «Хилли». Светлое navy + gold liquid glass.": "The «Dr. Hilling» medical-center app: book a doctor in a minute, 16 specialties with prices, a 25-doctor catalog, detailed specialty screens, a patient cabinet with a medical card and points, and the dr.Hilly mascot. Light navy + gold liquid glass.", "Dr. Hilling": "Dr. Hilling", "Недвижимость": "Real estate", "3D": "3D", "Детский праздник за три минуты": "A kids' party in three minutes", "Детский праздник за три минуты: десятки программ и героев, банкетный стол и смета, которая пересчитывается на лету. Родитель собирает праздник сам и сразу видит цену.": "A kids' party in three minutes: dozens of programs and characters, a banquet table and an estimate that recalculates on the fly. Parents build the party themselves and see the price right away.", "Детям": "Kids", "Конструктор": "Builder", "Смета": "Estimate", "Лояльность ресторана: меню, баллы, лиги гостей": "Restaurant loyalty: menu, points, guest leagues", "Ресторанная система лояльности в Telegram: меню и заказ, баллы за визиты, лиги гостей (бронза → золото), награды и купоны. Гость возвращается — ресторан растит средний чек.": "A restaurant loyalty system in Telegram: menu and ordering, points for visits, guest leagues (bronze → gold), rewards and coupons. Guests keep coming back — the restaurant grows its average check.", "Dine": "Dine", "Загородный гостевой дом: бронь, визы, загрузка": "A country guest house: booking, visas, occupancy", "Загородный гостевой дом с ретро-атмосферой: номера и А-фреймы у воды, бани и чаны, визы гостей и история места. В хозяйской панели — заявки на визу, календарь занятости объектов, задачи команды и прайс.": "A country guest house with a retro feel: rooms and A-frames by the water, saunas and hot tubs, guest visas and the story of the place. In the owner's panel — visa requests, an occupancy calendar, team tasks and the price list.", "Отель": "Hotel", "Админка": "Admin", "Личный повар за пару вопросов": "A personal chef in a couple of questions", "Кулинарный сервис в Telegram: подбор личного повара за пару вопросов, ИИ-помощник «Ишка», книга рецептов, уровни и челлендж недели. Живой кейс — бот работает и принимает заказы.": "A culinary service in Telegram: a personal chef matched in a couple of questions, the AI helper “Ishka”, a recipe book, levels and a weekly challenge. A live case — the bot runs and takes orders.", "ИИ-помощник": "AI helper", "Презентация ЖК, которую пересылают в чат": "A residential complex pitch people forward in chats", "Презентация жилого комплекса: форматы квартир, 3D-планировка с доходностью, инфраструктура, ход стройки, инвест-условия и заявка на просмотр. Двуязычная версия — русская и английская.": "A residential complex presentation: apartment formats, a 3D layout with yield, infrastructure, construction progress, investment terms and a viewing request. Bilingual — Russian and English.", "Инвестиции": "Investment", "2 языка": "2 languages", "CarRent: премиум-аренда авто с неон-витриной": "CarRent: premium car rental with a neon showroom", "Аренда авто в Батуми: неоновая витрина с Porsche-вайбом, перки Street King, бронь с таймером обратного отсчёта. Дорогой продукт — дорогая подача.": "Car rentals in Batumi: a neon storefront with Porsche vibes, Street King perks, booking with a countdown timer. A premium product — premium presentation.", "Batumi Neon": "Batumi Neon", "Авто": "Auto", "Аренда": "Rental", "Premium": "Premium", "AI": "AI", "E-com": "E-com", "Жилой дом: платежи, заявки, голосования": "A residential building: payments, requests, votes", "Приложение жилого дома на 217 соседей: взносы и платежи, заявки в управляющую компанию, голосования, чат дома по темам и ИИ-консьерж Альма. Прототип городского слоя экосистемы — дом как отдельное Mini App.": "An app for a residential building with 217 neighbors: fees and payments, requests to the management company, votes, a topic-based building chat and the AI concierge Alma. A prototype of the ecosystem's city layer — the building as its own Mini App.", "Сервис дома": "Home service", "ИИ-консьерж": "AI concierge", "Визитка с работами, ценами и контактами за минуты": "A page with your work, prices and contacts in minutes", "Конструктор визиток внутри Telegram: имя, работы, цены и контакты собираются в одну ссылку по короткой анкете. Есть темы оформления, редактор QR-кода и публикация за Stars. Собственный продукт студии. На экранах демо-визитки вымышленных людей и компаний.": "A page builder inside Telegram: a short form turns your name, work, prices and contacts into one link. It has themes, a QR code editor and publishing for Stars. The studio’s own product. The screens show demo pages of fictional people and companies.", "Продукт студии": "Studio product", "Stars": "Stars", "Furniturum": "Furniturum", "Hotelito": "Hotelito"});
 
-  var LANG = 'ru';
-  try{ LANG = localStorage.getItem('roch_lang') || 'ru'; }catch(e){}
-  /* язык из ссылки главнее сохранённого: /?lang=en */
-  try{ var lq = new URLSearchParams(location.search).get('lang'); if(lq === 'en' || lq === 'ru'){ LANG = lq; localStorage.setItem('roch_lang', lq); } }catch(e){}
-  if(LANG !== 'en') LANG = 'ru';
+  /* язык страницы — это её адрес; выбор и переход между / и /en делает скрипт в <head> */
+  var LANG = document.documentElement.lang === 'en' ? 'en' : 'ru', PAGE_LANG = LANG;
+  /* в en.html текст уже английский — для поиска и мгновенного показа. Перед работой возвращаем русские исходники в узлы:
+     дальше обе страницы живут одним кодом, а переключатель работает в обе стороны без перезагрузки */
+  (function(){
+    var el = document.getElementById('ruSrc'); if(!el) return;
+    var src = JSON.parse(el.textContent), i = 0, k = 0, n, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    while(k < src.t.length && (n = w.nextNode())){
+      if(/^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(n.parentNode.nodeName) || !n.nodeValue.trim()) continue;
+      if(src.t[k][0] === i) n.nodeValue = src.t[k++][1];
+      i++;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ru]'), function(e){
+      var a = JSON.parse(e.getAttribute('data-ru')); for(var at in a) e.setAttribute(at, a[at]); e.removeAttribute('data-ru');
+    });
+  })();
   function t(ru){ return (LANG === 'en' && I18N_EN[ru] !== undefined) ? I18N_EN[ru] : ru; }
   /* ===== ЦЕНЫ И СРОКИ: один источник — JSON #rochOffers наверху страницы. P('proto') → «$1 500» / «$1,500» ===== */
   var OFFERS = JSON.parse(document.getElementById('rochOffers').textContent);
@@ -3300,6 +3691,34 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       test: ['Сравнить долю начатых и завершённых тренировок при самостоятельном выборе программы и при готовом плане.', 'Compare started and completed workouts when people choose a program themselves and when the plan is ready for them.'] }
   };
   /* строка на карточке: у трёх историй — задача клиента; «Есть продукт» показывает, где человеку сложно */
+  /* ═══ Иконки приложений. В покое — одна картинка, движение собирается из слоёв того же знака, играет секунду и уходит ═══ */
+  var APX = {peonia:['radial-gradient(100% 80% at 50% 0%,#FF7FB6 0%,rgba(255,127,182,0) 78%),linear-gradient(170deg,#B01A62,#3A0426)','m'],
+    anzhtma:['radial-gradient(100% 80% at 50% 0%,#36E0AC 0%,rgba(54,224,172,0) 75%),linear-gradient(170deg,#12A37C,#03392E)','m'],
+    kingfit:['radial-gradient(62% 56% at 50% 56%,#1FA36C 0%,rgba(31,163,108,0) 100%),linear-gradient(170deg,#0F5C40,#021710)','hclr'],
+    epoch:['radial-gradient(100% 80% at 50% 0%,#C3E07C 0%,rgba(195,224,124,0) 75%),linear-gradient(170deg,#86A84A,#33491C)','m'],
+    butyfly:['radial-gradient(100% 80% at 50% 0%,#FFC2B0 0%,rgba(255,194,176,0) 75%),linear-gradient(170deg,#FF8E7C,#DB3563)','lrb'],
+    babyland:['radial-gradient(100% 80% at 50% 0%,#FFC6E2 0%,rgba(255,198,226,0) 75%),linear-gradient(165deg,#FF7DB8,#FFC05A)','hfe'],
+    hotelito:['radial-gradient(100% 80% at 50% 0%,#FFE9A8 0%,rgba(255,233,168,0) 75%),linear-gradient(170deg,#F6B840,#A85B12)','mw'],
+    furniturum:['radial-gradient(100% 80% at 50% 0%,#D98A52 0%,rgba(217,138,82,0) 75%),linear-gradient(170deg,#A5552A,#35160A)','abc'],
+    paratravel:['linear-gradient(170deg,#FFFFFF,#CFE4FF)','m'],
+    drhilling:['radial-gradient(100% 80% at 50% 0%,#8AE0FF 0%,rgba(138,224,255,0) 75%),linear-gradient(170deg,#22A6F5,#0A3FA8)','m'],
+    dine:['radial-gradient(100% 80% at 50% 0%,#F4FFB0 0%,rgba(244,255,176,0) 75%),linear-gradient(170deg,#CFF542,#6DB512)','m'],
+    alliance:['radial-gradient(100% 80% at 50% 0%,#9CC0FF 0%,rgba(156,192,255,0) 75%),linear-gradient(170deg,#3E74FF,#0A1F9C)','ac'],
+    neon:['linear-gradient(180deg,#2A0A6E,#A31CB0 48%,#FF4F9A 70%)','sf'],
+    almare:['radial-gradient(100% 80% at 50% 0%,#A8F4FF 0%,rgba(168,244,255,0) 75%),linear-gradient(170deg,#22C3F0,#0453A8)','m'],
+    linkos:['radial-gradient(100% 80% at 50% 0%,#C7B6FF 0%,rgba(199,182,255,0) 75%),linear-gradient(170deg,#7F62FF,#2A12A0)','m']};
+  function apx(p){
+    var k = (p.logo || '').replace(/^.*\/|\.webp.*$/g, '');
+    return '<span class="apx"' + (APX[k] ? ' data-k="' + k + '"' : '') + '><img class="apx-b" alt="" width="54" height="54" decoding="async" draggable="false" src="' + escAttr(p.logo || p.icon) + '"></span>';
+  }
+  function apxGo(el){
+    var a = el && APX[el.getAttribute('data-k')]; if(!a || el.__t || window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var k = el.getAttribute('data-k'), play = function(){ el.__t = 1; el.classList.add('go'); setTimeout(function(){ el.classList.remove('go'); el.__t = 0; }, 1450); };
+    if(el.__f) return play();
+    var f = document.createElement('i'), left = a[1].length; f.className = 'apx-f'; f.style.background = a[0]; el.__t = 1;
+    a[1].split('').forEach(function(n){ var m = new Image(); m.alt = ''; m.className = 'x' + n; m.onload = function(){ if(--left) return; el.__f = 1; play(); }; m.src = 'assets/ic/' + k + '-' + n + '.webp'; f.appendChild(m); });
+    el.appendChild(f);
+  }
   function cardLine(p){
     var c = CASES[p.name]; if(!c) return t(p.s);
     return VIEW.mode === 'product' ? (LANG === 'en' ? '“' + c.pair[0][1] + '”' : '«' + c.pair[0][0] + '»') : L10(c.title);
@@ -3313,7 +3732,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     'Ресторан': [['не дозвонился, чтобы занять стол', 'забываю карту с бонусами', 'не знаю, принят ли мой заказ'], ['I can’t get through to book a table', 'I forget my loyalty card', 'I can’t tell if my order went in']],
     'Загородный отель': [['по фото не понять, какой номер', 'не вижу, когда свободна баня', 'не знаю, что с моей визой'], ['photos don’t show what the room is like', 'I can’t see when the sauna is free', 'I don’t know my visa status']],
     'Новостройка': [['не могу представить квартиру', 'не понимаю, какой будет доход', 'не вижу, как идёт стройка'], ['I can’t picture the apartment', 'I don’t understand the return', 'I can’t see construction progress']],
-    'Частный офис': [['забываю, кому обещал написать', 'контакты лежат в пяти местах', 'не знаю, кто может познакомить'], ['I forget who I promised to write to', 'my contacts live in five places', 'I don’t know who can introduce me']],
     'Мебель и производство': [['не знаю, как описать свою кухню', 'не понимаю, подойдёт ли она мне', 'не знаю, что с моим заказом'], ['I can’t describe the kitchen I want', 'I can’t tell if it will suit my room', 'I don’t know my order status']],
     'Аренда авто': [['все объявления одинаковые', 'не вижу, зачем возвращаться', 'слишком долго бронировать'], ['every listing looks the same', 'I see no reason to come back', 'booking takes too long']],
     'Жилой дом': [['забываю про квитанции', 'некому задать вопрос вечером', 'не знаю своих соседей'], ['I forget about my bills', 'there’s no one to ask in the evening', 'I don’t know my neighbors']],
@@ -3370,6 +3788,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     Array.prototype.forEach.call(document.querySelectorAll('#langTog .lt-o'), function(o){
       o.classList.toggle('on', o.getAttribute('data-lang') === LANG);
     });
+    var home = document.querySelector('.logo-link'); if(home) home.setAttribute('href', LANG === 'en' ? '/en' : '/');
   }
 
   /* ===== Лента: дублируем для бесшовного цикла ===== */
@@ -3930,7 +4349,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   }
 
   /* ===== КЕЙСЫ: данные — из index.html (опубликованные) + портфолио-бот (свежие) ===== */
-  var PROJECTS = [{"name": "PEONIA", "c": "#FF4F8B", "icon": "assets/covers/peonia.jpg", "raw": true, "cat": "sales", "s": "Цветочный магазин, где букет подбирают словами", "d": "«Маме, нежное, до $50» — и ИИ-флорист за 10 секунд предлагает три букета из того, что есть сегодня. Свой букет из поштучных цветов, фото перед отправкой, курьер на карте и каждый 6-й букет в подарок. Флорист ведёт заказы в канбане — клиент сразу видит статус.", "tags": ["Цветы", "ИИ-букет", "Доставка за 60 мин"], "shots": ["peonia-1.webp?v=3", "peonia-3.webp?v=3", "peonia-2.webp?v=3", "peonia-4.webp?v=3", "peonia-5.webp?v=3", "peonia-6.webp?v=3"], "url": "https://peonia-batumi.vercel.app", "pos": "20%", "logo": "assets/logos/peonia.webp?v=2", "reel": "assets/reels/peonia-ru.mp4?v=3", "reelEn": "assets/reels/peonia-en.mp4?v=3", "poster": "assets/reels/peonia-poster.webp?v=3"}, {"name": "ANZH Beauty", "reel": "assets/reels/anzh-ru.mp4?v=3", "reelEn": "assets/reels/anzh-en.mp4?v=3", "poster": "assets/reels/anzh-poster.webp?v=3", "c": "#12C088", "icon": "assets/covers/anzhtma.jpg", "raw": true, "s": "Кабинет косметолога: процедуры, запись, лояльность", "d": "Telegram Mini App косметолога Анжелики: каталог процедур с ценами, онлайн-запись с выбором времени и мастера, паспорт кожи, клуб лояльности с баллами, магазин домашнего ухода ANZH.store и AI-ассистент. Petrol-luxe — изумруд и золото на глубоком тёмном.", "tags": ["Beauty", "TMA", "Лояльность"], "shots": ["anzhtma-1.jpg", "anzhtma-2.jpg?v=3", "anzhtma-4.jpg", "anzhtma-5.jpg", "anzhtma-6.jpg", "anzhtma-7.jpg"], "url": "https://beauty-tma-prototype.vercel.app", "cat": "book", "logo": "assets/logos/anzhtma.webp"}, {"name": "KING Fit", "c": "#E3C58A", "icon": "assets/covers/kingfit.jpg", "raw": true, "cat": "book", "s": "Фитнес: ИИ-тренер ведёт план дня, тренировки и питание", "d": "Приложение для зала и тренера: ИИ-тренер собирает план дня, ведёт тренировку по подходам, считает питание и держит серию. Клиент возвращается, потому что видит свой прогресс каждый день.", "tags": ["Фитнес", "ИИ-тренер", "Удержание"], "shots": ["kingfit-n1.webp", "kingfit-n3.webp", "kingfit-n2.webp", "kingfit-n4.webp", "kingfit-n5.webp", "kingfit-n6.webp"], "url": "https://king-fit.vercel.app", "logo": "assets/logos/kingfit.webp", "reel": "assets/reels/kingfit-ru.mp4?v=2", "reelEn": "assets/reels/kingfit-en.mp4?v=2", "poster": "assets/reels/kingfit-poster.webp", "shotsEn": ["kingfit-e1.webp", "kingfit-e3.webp", "kingfit-e2.webp", "kingfit-e4.webp", "kingfit-e5.webp", "kingfit-e6.webp"]}, {"name": "EPOCH", "c": "#FF6B9D", "icon": "assets/covers/epoch.jpg", "raw": true, "cat": "leisure", "s": "Ресторан: меню, бронь стола и выручка владельцу", "d": "Ресторан в Батуми: меню с фото и корзиной, бронь стола на плане зала с QR на входе, три языка. Плюс панель управления: KPI смены в реальном времени, выручка за день, неделю и месяц, заказы по залу, подтверждение броней и редактор меню на 319 блюд.", "tags": ["HoReCa", "Бронь", "Админка"], "shots": ["epoch-1.webp?v=3", "epoch-2.webp?v=3", "epoch-hall.webp", "epoch-5.webp?v=3", "epoch-3.webp?v=3", "epoch-8.webp?v=3"], "url": "https://epoch-client-lovat.vercel.app/?cur=usd", "logo": "assets/logos/epoch.webp", "reel": "assets/reels/epoch-ru.mp4?v=3", "reelEn": "assets/reels/epoch-en.mp4?v=3", "poster": "assets/reels/epoch-poster.webp?v=3"}, {"name": "Butyfly", "reel": "assets/reels/butyfly-ru.mp4?v=3", "reelEn": "assets/reels/butyfly-en.mp4?v=3", "poster": "assets/reels/butyfly-poster.webp?v=2", "c": "#00E0C7", "icon": "assets/covers/butyfly.jpg", "raw": true, "cat": "book", "s": "Клиника: прайс, запись к врачу, кабинет клиники", "d": "Клиника антивозрастной медицины: прайс на сотни позиций, запись с выбором врача и времени, 11 специалистов, результаты «до и после». Внутри — и приложение пациента, и кабинет клиники: выручка, средний чек, база пациентов с LTV, автоподтверждение записи.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["butyfly-1.webp", "butyfly-3.webp", "butyfly-5.webp", "butyfly-4.webp", "butyfly-7.webp", "butyfly-6.webp"], "url": "https://butyfly-v9k3.vercel.app", "logo": "assets/logos/butyfly.webp"}, {"name": "BabyLand", "c": "#FFB547", "icon": "assets/covers/babyland.jpg", "raw": true, "cat": "leisure", "s": "Детский праздник за три минуты", "d": "Детский праздник за три минуты: десятки программ и героев, банкетный стол и смета, которая пересчитывается на лету. Родитель собирает праздник сам и сразу видит цену.", "tags": ["Детям", "Конструктор", "Смета"], "shots": ["babyland-1.webp?v=3", "babyland-4.webp?v=3", "babyland-3.webp?v=3", "babyland-6.webp?v=3", "babyland-7.webp?v=3", "babyland-5.webp?v=3"], "url": "https://babyland-c3x7.vercel.app", "reel": "assets/reels/babyland-ru.mp4?v=3", "reelEn": "assets/reels/babyland-en.mp4?v=3", "poster": "assets/reels/babyland-poster.webp?v=3", "logo": "assets/logos/babyland.webp"}, {"name": "Hotelito", "c": "#8B6BFF", "icon": "assets/covers/hotelito.jpg", "raw": true, "cat": "leisure", "s": "Загородный гостевой дом: бронь, визы, загрузка", "d": "Загородный гостевой дом с ретро-атмосферой: номера и А-фреймы у воды, бани и чаны, визы гостей и история места. В хозяйской панели — заявки на визу, календарь занятости объектов, задачи команды и прайс.", "tags": ["Отель", "Бронь", "Админка"], "shots": ["hotelito-1.webp", "hotelito-3.webp", "hotelito-5.webp", "hotelito-8.webp", "hotelito-6.webp", "hotelito-2.webp"], "url": "https://hotelito-r4w8.vercel.app", "reel": "assets/reels/hotelito-ru.mp4?v=2", "reelEn": "assets/reels/hotelito-en.mp4?v=2", "poster": "assets/reels/hotelito-poster.webp", "logo": "assets/logos/hotelito.webp"}, {"name": "Furniturum", "c": "#FF6347", "icon": "assets/covers/furniturum.jpg", "raw": true, "cat": "sales", "s": "Мебель: своя кухня в комнате до замера", "d": "Мебельный центр: соберите кухню и увидьте её в своей комнате по фотографии. Магазин материалов, корзина, услуги собственного цеха. В админке — воронка заявок по этапам, очередь цеха раскроя и каталог с фото и ценами с выгрузкой с сайта.", "tags": ["Ритейл", "Конфигуратор", "Заявки"], "shots": ["furniturum-1.webp", "furniturum-4.webp", "furniturum-7.webp", "furniturum-8.webp", "furniturum-3.webp", "furniturum-5.webp"], "url": "https://furniturum-m5t1.vercel.app", "logo": "assets/logos/furniturum.webp"}, {"name": "Paratravel Club", "c": "#38BDF8", "icon": "assets/covers/paratravel.jpg", "raw": true, "cat": "leisure", "s": "Тур за четыре вопроса вместо переписки", "d": "Клуб путешествий: подбор тура за четыре вопроса, горящие направления, консьерж-сервис, бонусный счёт и уровни с кэшбэком, чек-лист поездки. В админке — ИИ-сводка по бизнесу, воронка сделок, задачи и календарь вылетов.", "tags": ["Туризм", "Лояльность", "ИИ"], "shots": ["paratravel-1.webp", "paratravel-quiz.webp", "paratravel-match.webp", "paratravel-5.webp", "paratravel-6.webp", "paratravel-7.webp"], "url": "https://paratravel-club.vercel.app", "logo": "assets/logos/paratravel.webp"}, {"name": "Dr. Hilling", "c": "#2E6BE6", "icon": "assets/covers/drhilling.jpg", "raw": true, "s": "Медцентр: онлайн-запись к врачу, 16 направлений", "d": "Приложение медцентра «Dr. Hilling»: онлайн-запись к врачу за минуту, 16 направлений с ценами, каталог из 25 врачей, детальные экраны направлений, личный кабинет пациента с медкартой и баллами, маскот «Хилли». Светлое navy + gold liquid glass.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["drhilling-1.jpg", "drhilling-2.jpg", "drhilling-doctor.webp", "drhilling-confirm.webp", "drhilling-7.jpg", "drhilling-6.jpg"], "url": "https://drhilling-q2n6.vercel.app", "cat": "book", "logo": "assets/logos/drhilling.webp"}, {"name": "Dine", "c": "#9fdc3f", "icon": "assets/covers/dine.jpg", "raw": true, "s": "Лояльность ресторана: меню, баллы, лиги гостей", "d": "Ресторанная система лояльности в Telegram: меню и заказ, баллы за визиты, лиги гостей (бронза → золото), награды и купоны. Гость возвращается — ресторан растит средний чек.", "tags": ["HoReCa", "Лояльность", "TMA"], "shots": ["dine-n1.webp", "dine-n2.webp?v=3", "dine-n4.webp?v=3", "dine-n5.webp", "dine-n6.webp", "dine-n3.webp?v=3"], "url": "https://dine-gilt-omega.vercel.app", "cat": "leisure", "logo": "assets/logos/dine.webp", "shotsEn": ["dine-e1.webp", "dine-e2.webp?v=3", "dine-e4.webp?v=3", "dine-e5.webp", "dine-e6.webp", "dine-e3.webp?v=3"]}, {"name": "Alliance Centropolis", "c": "#5B7CFF", "icon": "assets/covers/alliance.jpg", "raw": true, "cat": "sales", "s": "Презентация ЖК, которую пересылают в чат", "d": "Презентация жилого комплекса: форматы квартир, 3D-планировка с доходностью, инфраструктура, ход стройки, инвест-условия и заявка на просмотр. Двуязычная версия — русская и английская.", "tags": ["Недвижимость", "Инвестиции", "2 языка"], "shots": ["alliance-1.webp", "alliance-2.webp", "alliance-6.webp", "alliance-4.webp", "alliance-5.webp"], "url": "https://masteroch.github.io/alliance-centropolis/?v=5", "logo": "assets/logos/alliance.webp"}, {"name": "Batumi Neon", "c": "#FF006E", "icon": "assets/covers/neon.jpg", "raw": true, "s": "CarRent: премиум-аренда авто с неон-витриной", "d": "Аренда авто в Батуми: неоновая витрина с Porsche-вайбом, перки Street King, бронь с таймером обратного отсчёта. Дорогой продукт — дорогая подача.", "tags": ["Авто", "Аренда", "Premium"], "shots": ["neon-1.webp?v=3", "neon-2.webp?v=3", "neon-3.webp?v=3", "neon-4.webp?v=3", "neon-7.webp?v=3", "neon-6.webp?v=3"], "url": "https://batumi-neon-v2.vercel.app", "cat": "book", "logo": "assets/logos/neon.webp"}, {"name": "AL MARE Batumi", "c": "#00C2E0", "icon": "assets/covers/almare.jpg", "raw": true, "cat": "book", "s": "Жилой дом: платежи, заявки, голосования", "d": "Приложение жилого дома на 217 соседей: взносы и платежи, заявки в управляющую компанию, голосования, чат дома по темам и ИИ-консьерж Альма. Прототип городского слоя экосистемы — дом как отдельное Mini App.", "tags": ["Сервис дома", "ИИ-консьерж", "TMA"], "shots": ["almare-1.webp?v=3", "almare-2.webp?v=3", "almare-4.webp?v=3", "almare-5.webp?v=3", "almare-6.webp?v=3"], "url": "https://almare-batumi.vercel.app", "logo": "assets/logos/almare.webp"}, {"name": "AppHUB Link", "c": "#4DA3FF", "icon": "assets/covers/linkos.jpg", "raw": true, "cat": "sales", "s": "Визитка с работами, ценами и контактами за минуты", "d": "Конструктор визиток внутри Telegram: имя, работы, цены и контакты собираются в одну ссылку по короткой анкете. Есть темы оформления, редактор QR-кода и публикация за Stars. Собственный продукт студии. На экранах демо-визитки вымышленных людей и компаний.", "tags": ["Продукт студии", "Stars", "TMA"], "shots": ["link-1.webp", "link-2.webp", "link-3.webp", "link-4.webp", "link-5.webp"], "url": "https://apphub.studio/link/card.html?c=photo", "logo": "assets/logos/linkos.webp", "shotsEn": ["link-e1.webp", "link-e2.webp", "link-e3.webp", "link-e4.webp", "link-e5.webp"]}];
+  var PROJECTS = [{"name": "PEONIA", "c": "#FF4F8B", "icon": "assets/covers/peonia.jpg", "raw": true, "cat": "sales", "s": "Цветочный магазин, где букет подбирают словами", "d": "«Маме, нежное, до $50» — и ИИ-флорист за 10 секунд предлагает три букета из того, что есть сегодня. Свой букет из поштучных цветов, фото перед отправкой, курьер на карте и каждый 6-й букет в подарок. Флорист ведёт заказы в канбане — клиент сразу видит статус.", "tags": ["Цветы", "ИИ-букет", "Доставка за 60 мин"], "shots": ["peonia-1.webp?v=3", "peonia-3.webp?v=3", "peonia-2.webp?v=3", "peonia-4.webp?v=3", "peonia-5.webp?v=3", "peonia-6.webp?v=3"], "url": "https://peonia-batumi.vercel.app", "pos": "20%", "logo": "assets/ic/peonia.webp", "reel": "assets/reels/peonia-ru.mp4?v=3", "reelEn": "assets/reels/peonia-en.mp4?v=3", "poster": "assets/reels/peonia-poster.webp?v=3"}, {"name": "ANZH Beauty", "reel": "assets/reels/anzh-ru.mp4?v=3", "reelEn": "assets/reels/anzh-en.mp4?v=3", "poster": "assets/reels/anzh-poster.webp?v=3", "c": "#12C088", "icon": "assets/covers/anzhtma.jpg", "raw": true, "s": "Кабинет косметолога: процедуры, запись, лояльность", "d": "Telegram Mini App косметолога Анжелики: каталог процедур с ценами, онлайн-запись с выбором времени и мастера, паспорт кожи, клуб лояльности с баллами, магазин домашнего ухода ANZH.store и AI-ассистент. Petrol-luxe — изумруд и золото на глубоком тёмном.", "tags": ["Beauty", "TMA", "Лояльность"], "shots": ["anzhtma-1.jpg", "anzhtma-2.jpg?v=3", "anzhtma-4.jpg", "anzhtma-5.jpg", "anzhtma-6.jpg", "anzhtma-7.jpg"], "url": "https://beauty-tma-prototype.vercel.app", "cat": "book", "logo": "assets/ic/anzhtma.webp"}, {"name": "KING Fit", "c": "#E3C58A", "icon": "assets/covers/kingfit.jpg", "raw": true, "cat": "book", "s": "Фитнес: ИИ-тренер ведёт план дня, тренировки и питание", "d": "Приложение для зала и тренера: ИИ-тренер собирает план дня, ведёт тренировку по подходам, считает питание и держит серию. Клиент возвращается, потому что видит свой прогресс каждый день.", "tags": ["Фитнес", "ИИ-тренер", "Удержание"], "shots": ["kingfit-n1.webp", "kingfit-n3.webp", "kingfit-n2.webp", "kingfit-n4.webp", "kingfit-n5.webp", "kingfit-n6.webp"], "url": "https://king-fit.vercel.app", "logo": "assets/ic/kingfit.webp", "reel": "assets/reels/kingfit-ru.mp4?v=2", "reelEn": "assets/reels/kingfit-en.mp4?v=2", "poster": "assets/reels/kingfit-poster.webp", "shotsEn": ["kingfit-e1.webp", "kingfit-e3.webp", "kingfit-e2.webp", "kingfit-e4.webp", "kingfit-e5.webp", "kingfit-e6.webp"]}, {"name": "EPOCH", "c": "#FF6B9D", "icon": "assets/covers/epoch.jpg", "raw": true, "cat": "leisure", "s": "Ресторан: меню, бронь стола и выручка владельцу", "d": "Ресторан в Батуми: меню с фото и корзиной, бронь стола на плане зала с QR на входе, три языка. Плюс панель управления: KPI смены в реальном времени, выручка за день, неделю и месяц, заказы по залу, подтверждение броней и редактор меню на 319 блюд.", "tags": ["HoReCa", "Бронь", "Админка"], "shots": ["epoch-1.webp?v=3", "epoch-2.webp?v=3", "epoch-hall.webp", "epoch-5.webp?v=3", "epoch-3.webp?v=3", "epoch-8.webp?v=3"], "url": "https://epoch-client-lovat.vercel.app/?cur=usd", "logo": "assets/ic/epoch.webp", "reel": "assets/reels/epoch-ru.mp4?v=3", "reelEn": "assets/reels/epoch-en.mp4?v=3", "poster": "assets/reels/epoch-poster.webp?v=3"}, {"name": "Butyfly", "reel": "assets/reels/butyfly-ru.mp4?v=3", "reelEn": "assets/reels/butyfly-en.mp4?v=3", "poster": "assets/reels/butyfly-poster.webp?v=2", "c": "#00E0C7", "icon": "assets/covers/butyfly.jpg", "raw": true, "cat": "book", "s": "Клиника: прайс, запись к врачу, кабинет клиники", "d": "Клиника антивозрастной медицины: прайс на сотни позиций, запись с выбором врача и времени, 11 специалистов, результаты «до и после». Внутри — и приложение пациента, и кабинет клиники: выручка, средний чек, база пациентов с LTV, автоподтверждение записи.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["butyfly-1.webp", "butyfly-3.webp", "butyfly-5.webp", "butyfly-4.webp", "butyfly-7.webp", "butyfly-6.webp"], "url": "https://butyfly-v9k3.vercel.app", "logo": "assets/ic/butyfly.webp"}, {"name": "BabyLand", "c": "#FFB547", "icon": "assets/covers/babyland.jpg", "raw": true, "cat": "leisure", "s": "Детский праздник за три минуты", "d": "Детский праздник за три минуты: десятки программ и героев, банкетный стол и смета, которая пересчитывается на лету. Родитель собирает праздник сам и сразу видит цену.", "tags": ["Детям", "Конструктор", "Смета"], "shots": ["babyland-1.webp?v=3", "babyland-4.webp?v=3", "babyland-3.webp?v=3", "babyland-6.webp?v=3", "babyland-7.webp?v=3", "babyland-5.webp?v=3"], "url": "https://babyland-c3x7.vercel.app", "reel": "assets/reels/babyland-ru.mp4?v=3", "reelEn": "assets/reels/babyland-en.mp4?v=3", "poster": "assets/reels/babyland-poster.webp?v=3", "logo": "assets/ic/babyland.webp"}, {"name": "Hotelito", "c": "#8B6BFF", "icon": "assets/covers/hotelito.jpg", "raw": true, "cat": "leisure", "s": "Загородный гостевой дом: бронь, визы, загрузка", "d": "Загородный гостевой дом с ретро-атмосферой: номера и А-фреймы у воды, бани и чаны, визы гостей и история места. В хозяйской панели — заявки на визу, календарь занятости объектов, задачи команды и прайс.", "tags": ["Отель", "Бронь", "Админка"], "shots": ["hotelito-1.webp", "hotelito-3.webp", "hotelito-5.webp", "hotelito-8.webp", "hotelito-6.webp", "hotelito-2.webp"], "url": "https://hotelito-r4w8.vercel.app", "reel": "assets/reels/hotelito-ru.mp4?v=2", "reelEn": "assets/reels/hotelito-en.mp4?v=2", "poster": "assets/reels/hotelito-poster.webp", "logo": "assets/ic/hotelito.webp"}, {"name": "Furniturum", "c": "#FF6347", "icon": "assets/covers/furniturum.jpg", "raw": true, "cat": "sales", "s": "Мебель: своя кухня в комнате до замера", "d": "Мебельный центр: соберите кухню и увидьте её в своей комнате по фотографии. Магазин материалов, корзина, услуги собственного цеха. В админке — воронка заявок по этапам, очередь цеха раскроя и каталог с фото и ценами с выгрузкой с сайта.", "tags": ["Ритейл", "Конфигуратор", "Заявки"], "shots": ["furniturum-1.webp", "furniturum-4.webp", "furniturum-7.webp", "furniturum-8.webp", "furniturum-3.webp", "furniturum-5.webp"], "url": "https://furniturum-m5t1.vercel.app", "logo": "assets/ic/furniturum.webp"}, {"name": "Paratravel Club", "c": "#38BDF8", "icon": "assets/covers/paratravel.jpg", "raw": true, "cat": "leisure", "s": "Тур за четыре вопроса вместо переписки", "d": "Клуб путешествий: подбор тура за четыре вопроса, горящие направления, консьерж-сервис, бонусный счёт и уровни с кэшбэком, чек-лист поездки. В админке — ИИ-сводка по бизнесу, воронка сделок, задачи и календарь вылетов.", "tags": ["Туризм", "Лояльность", "ИИ"], "shots": ["paratravel-1.webp", "paratravel-quiz.webp", "paratravel-match.webp", "paratravel-5.webp", "paratravel-6.webp", "paratravel-7.webp"], "url": "https://paratravel-club.vercel.app", "logo": "assets/ic/paratravel.webp"}, {"name": "Dr. Hilling", "c": "#2E6BE6", "icon": "assets/covers/drhilling.jpg", "raw": true, "s": "Медцентр: онлайн-запись к врачу, 16 направлений", "d": "Приложение медцентра «Dr. Hilling»: онлайн-запись к врачу за минуту, 16 направлений с ценами, каталог из 25 врачей, детальные экраны направлений, личный кабинет пациента с медкартой и баллами, маскот «Хилли». Светлое navy + gold liquid glass.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["drhilling-1.jpg", "drhilling-2.jpg", "drhilling-doctor.webp", "drhilling-confirm.webp", "drhilling-7.jpg", "drhilling-6.jpg"], "url": "https://drhilling-q2n6.vercel.app", "cat": "book", "logo": "assets/ic/drhilling.webp"}, {"name": "Dine", "c": "#9fdc3f", "icon": "assets/covers/dine.jpg", "raw": true, "s": "Лояльность ресторана: меню, баллы, лиги гостей", "d": "Ресторанная система лояльности в Telegram: меню и заказ, баллы за визиты, лиги гостей (бронза → золото), награды и купоны. Гость возвращается — ресторан растит средний чек.", "tags": ["HoReCa", "Лояльность", "TMA"], "shots": ["dine-n1.webp", "dine-n2.webp?v=3", "dine-n4.webp?v=3", "dine-n5.webp", "dine-n6.webp", "dine-n3.webp?v=3"], "url": "https://dine-gilt-omega.vercel.app", "cat": "leisure", "logo": "assets/ic/dine.webp", "shotsEn": ["dine-e1.webp", "dine-e2.webp?v=3", "dine-e4.webp?v=3", "dine-e5.webp", "dine-e6.webp", "dine-e3.webp?v=3"]}, {"name": "Alliance Centropolis", "c": "#5B7CFF", "icon": "assets/covers/alliance.jpg", "raw": true, "cat": "sales", "s": "Презентация ЖК, которую пересылают в чат", "d": "Презентация жилого комплекса: форматы квартир, 3D-планировка с доходностью, инфраструктура, ход стройки, инвест-условия и заявка на просмотр. Двуязычная версия — русская и английская.", "tags": ["Недвижимость", "Инвестиции", "2 языка"], "shots": ["alliance-1.webp", "alliance-2.webp", "alliance-6.webp", "alliance-4.webp", "alliance-5.webp"], "url": "https://masteroch.github.io/alliance-centropolis/?v=5", "logo": "assets/ic/alliance.webp"}, {"name": "Batumi Neon", "c": "#FF006E", "icon": "assets/covers/neon.jpg", "raw": true, "s": "CarRent: премиум-аренда авто с неон-витриной", "d": "Аренда авто в Батуми: неоновая витрина с Porsche-вайбом, перки Street King, бронь с таймером обратного отсчёта. Дорогой продукт — дорогая подача.", "tags": ["Авто", "Аренда", "Premium"], "shots": ["neon-1.webp?v=3", "neon-2.webp?v=3", "neon-3.webp?v=3", "neon-4.webp?v=3", "neon-7.webp?v=3", "neon-6.webp?v=3"], "url": "https://batumi-neon-v2.vercel.app", "cat": "book", "logo": "assets/ic/neon.webp"}, {"name": "AL MARE Batumi", "c": "#00C2E0", "icon": "assets/covers/almare.jpg", "raw": true, "cat": "book", "s": "Жилой дом: платежи, заявки, голосования", "d": "Приложение жилого дома на 217 соседей: взносы и платежи, заявки в управляющую компанию, голосования, чат дома по темам и ИИ-консьерж Альма. Прототип городского слоя экосистемы — дом как отдельное Mini App.", "tags": ["Сервис дома", "ИИ-консьерж", "TMA"], "shots": ["almare-1.webp?v=3", "almare-2.webp?v=3", "almare-4.webp?v=3", "almare-5.webp?v=3", "almare-6.webp?v=3"], "url": "https://almare-batumi.vercel.app", "logo": "assets/ic/almare.webp"}, {"name": "AppHUB Link", "c": "#4DA3FF", "icon": "assets/covers/linkos.jpg", "raw": true, "cat": "sales", "s": "Визитка с работами, ценами и контактами за минуты", "d": "Конструктор визиток внутри Telegram: имя, работы, цены и контакты собираются в одну ссылку по короткой анкете. Есть темы оформления, редактор QR-кода и публикация за Stars. Собственный продукт студии. На экранах демо-визитки вымышленных людей и компаний.", "tags": ["Продукт студии", "Stars", "TMA"], "shots": ["link-1.webp", "link-2.webp", "link-3.webp", "link-4.webp", "link-5.webp"], "url": "https://apphub.studio/link/card.html?c=photo", "logo": "assets/ic/linkos.webp", "shotsEn": ["link-e1.webp", "link-e2.webp", "link-e3.webp", "link-e4.webp", "link-e5.webp"]}];
   /* что происходит на экране: подпись меняется вместе с кадром истории. Порядок = PROJECTS[].shots */
   var CAPS = {
     "PEONIA": [["Витрина показывает букеты, которые есть сегодня", "The storefront shows bouquets available today"], ["Покупатель пишет повод и бюджет, флорист предлагает три букета", "The buyer names the occasion and budget, the florist offers three bouquets"], ["Размер, открытка и ваза меняют цену сразу", "Size, card and vase update the price right away"], ["Свой букет собирают по одному цветку", "A custom bouquet is built flower by flower"], ["После оплаты видно, где курьер", "After payment the courier is on the map"], ["Флорист видит, какой заказ делать первым", "The florist sees which order comes first"]],
@@ -4003,10 +4422,17 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'hr-ava'; b.setAttribute('aria-label', p.name);
         b.style.setProperty('--pc', p.c || '#D4FF4F'); b.style.animationDelay = (0.9 + box.children.length * 0.06).toFixed(2) + 's';
-        b.innerHTML = '<img alt="" decoding="async" src="' + escAttr(p.logo || p.icon) + '">';
-        b.addEventListener('click', function(){ storyOpen(p); });
+        b.innerHTML = apx(p);
+        b.addEventListener('click', function(){ storyOpen(p); }); b.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') apxGo(b.firstChild); });
         box.appendChild(b);
       });
+      /* иконки оживают по очереди: одна играет, остальные ждут. Вне кадра и под окном — тишина, без касаний — втрое реже */
+      var at = 0, tick = 0, seen = false;
+      onSeen(box, function(v){ seen = v; }, .5);
+      setInterval(function(){
+        if(!seen || document.hidden || REST.held() || document.querySelector('.modal-back.open') || REST.on() && ++tick % 3) return;
+        var b = box.children[at++ % box.children.length]; if(!b) return; apxGo(b.firstChild); b.classList.add('lit'); setTimeout(function(){ b.classList.remove('lit'); }, 1150);
+      }, 1500);
     })();
 
     /* ---------------- история ---------------- */
@@ -4610,7 +5036,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     });
   })();
 
-  /* ===== Count-up (700M+ / 10+ / 24ч) ===== */
+  /* ===== Count-up (1 млрд+ / 10+ / 5) ===== */
   function statHtml(el, v){
     var suf = t(el.getAttribute('data-suffix') || '');
     return v + (el.getAttribute('data-small') ? '<small>' + suf + '</small>' : suf);
@@ -4625,6 +5051,9 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     LANG = (lang === 'en') ? 'en' : 'ru';
     try{ localStorage.setItem('roch_lang', LANG); }catch(e){}
     document.documentElement.setAttribute('lang', LANG);
+    /* адрес и имя вкладки идут за языком: ссылку копируют из строки браузера */
+    try{ var lu = new URL(location.href); if(/^\/(en\/?)?$/.test(lu.pathname)){ lu.pathname = LANG === 'en' ? '/en' : '/'; lu.searchParams.delete('lang'); history.replaceState(history.state, '', lu.pathname + lu.search + lu.hash); } }catch(e){}
+    document.title = LANG === 'en' ? 'ROCH — a prototype of your idea in 3 days and product reviews · Roman Chernyavsky' : 'ROCH — прототип вашей идеи за 3 дня и разбор продукта · Роман Чернявский';
     localizeTree(document.body); updateLangUI(); refreshTgLinks(); motionLang(); renderMode(false); if(mindMode) mindMode(false); if(planeLang) planeLang();
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(el){
       if(el._done) el.innerHTML = statHtml(el, parseInt(el.getAttribute('data-count'), 10));
@@ -4687,7 +5116,8 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 
   /* ===== HUD: активная секция + якоря ===== */
   var hudLinks = document.querySelectorAll('.hud-link');
-  var navSecs = ['cases', 'about', 'how', 'prices', 'faq'];
+  var navSecs = ['cases', 'about', 'how', 'prices', 'behind', 'faq'];
+  var navAs = { behind: 'about' }; /* «Изобретатель с детства» стоит после цен, но рассказывает, кто это */
   var secEls = navSecs.map(function(id){ return document.getElementById(id); }).filter(Boolean);
   var curActive = null;
   function updateActive(){
@@ -4696,6 +5126,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     for(var i = 0; i < secEls.length; i++){ if(pg.tops[i] <= line) active = secEls[i].id; }
     if(window.scrollY < 80) active = null;
     if(window.innerHeight + window.scrollY >= pg.h - 60) active = navSecs[navSecs.length - 1];
+    active = navAs[active] || active;
     if(active === curActive) return;
     curActive = active;
     Array.prototype.forEach.call(hudLinks, function(a){ a.classList.toggle('on', !!active && a.getAttribute('data-sec') === active); });
@@ -4931,7 +5362,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     }
     ['scroll', 'pointermove', 'pointerdown', 'touchmove', 'wheel'].forEach(function(n){ window.addEventListener(n, wake, { passive: true }); });
     window.addEventListener('keydown', wake); document.addEventListener('visibilitychange', wake); wake();
-    return { on: function(){ return on; }, wake: function(f){ subs.push(f); }, hold: function(v){ hold = v; clearTimeout(t); if(v) sleep(); else { on = true; wake(); } } }; /* hold: поверх открыта «Своя идея» — фон под ней не рисуется */
+    return { on: function(){ return on; }, held: function(){ return hold; }, wake: function(f){ subs.push(f); }, hold: function(v){ hold = v; clearTimeout(t); if(v) sleep(); else { on = true; wake(); } } }; /* hold: поверх открыта «Своя идея» — фон под ней не рисуется */
   })();
   /* ═══ РАБОТЫ: сцена «домашний экран». Док = все приложения сразу; тап по иконке — приложение вырастает из неё в телефон,
      свайп листает телефоны, тап по телефону открывает историю. Экраны внутри телефона листаются сами, только в кадре.
@@ -4984,13 +5415,13 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       world.appendChild(e); var im = e.querySelectorAll('img'), rm = e.querySelectorAll('.p3-r');
       ph.push({ el: e, bd: e.firstChild, rl: rm[0], rr: rm[1], gl: e.querySelector('.dk-gl i'), a: im[0], b: im[1], shot: 0, ld: false, sp: false, busy: false, d: 9 }); e.__i = i;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'dk-i'; b.setAttribute('aria-label', p.name);
-      b.innerHTML = '<img alt="" width="54" height="54" loading="lazy" decoding="async" src="' + escAttr(p.logo || p.icon) + '"><b aria-hidden="true">' + p.name + '</b>';
+      b.innerHTML = apx(p) + '<b aria-hidden="true">' + p.name + '</b>'; b.addEventListener('pointerenter', function(e){ if(e.pointerType === 'mouse') apxGo(b.firstChild); });
       b.addEventListener('click', function(){ if(moved) return; if(list.indexOf(i) < 0) setFilter('all', false); launch(i, b); track('project_view', 'dock:' + p.name); });
       dock.appendChild(b); ic.push(b);
     });
 
     /* заставка — у каждого видимого телефона, экраны — только у того, что стоит лицом */
-    var artOf = function(i){ return 'url("assets/splash/' + (PROJECTS[i].logo || '').replace(/^.*\/|\.webp.*$/g, '') + '.webp")'; };
+    var artOf = function(i){ return 'url("assets/splash/' + (PROJECTS[i].logo || '').replace(/^.*\/|\.webp.*$/g, '') + '.webp' + (/neon/.test(PROJECTS[i].logo) ? '?v=2' : '') + '")'; };
     function art(i){ var h = ph[i]; if(h.sp || !near) return; h.sp = true; h.el.style.setProperty('--sp', artOf(i)); }
     function load(i){
       var h = ph[i]; if(h.ld || !near) return; h.ld = true;
@@ -5002,10 +5433,63 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     function plan(ms){ clearTimeout(opT); opT = setTimeout(function(){
       if(cur < 0 || box.classList.contains('cold')) return;
       if(flyEl || drag || pos.live) return plan(140);
-      load(cur); if(ph[cur].a.classList.contains('rdy')){ ph[cur].el.classList.add('open'); /* соседи греются, пока человек смотрит на этот */ [1, -1].forEach(function(d){ var n = list.length, k = ((Math.round(pos.t) + d) % n + n) % n; if(n > 1) load(list[k]); }); }
+      load(cur); if(ph[cur].a.classList.contains('rdy')){ ph[cur].el.classList.add('open'); ph[cur].op = Date.now(); /* соседи греются, пока человек смотрит на этот */ [1, -1].forEach(function(d){ var n = list.length, k = ((Math.round(pos.t) + d) % n + n) % n; if(n > 1) load(list[k]); }); }
     }, ms); }
+    /* живые заставки: слои того же рисунка, что и постер. Грузятся по одной, когда сцена рядом; до загрузки стоит постер */
+    var LIVE = {peonia:[['base',0,0,412,896,''],['a',-94,148,600,600,'lwR 70s linear infinite'],['b',-26,216,464,464,'lwR 48s linear infinite reverse']],
+      anzhtma:[['base',0,0,412,896,''],['a',-20,-20,452,936,'lwX 5s ease-in-out infinite alternate;--x:3%;--y:.6%'],['b',-20,-20,452,936,'lwX 6.5s ease-in-out infinite alternate;--x:-3%;--y:-.6%'],['c',-20,-20,452,936,'lwX 4.2s ease-in-out infinite alternate;--x:2.8%;--y:-1.2%']],
+      kingfit:[['base',0,0,412,896,''],['a',-30,212,472,472,'lwR 16s linear infinite'],['b',-94,148,600,600,'lwR 24s linear infinite reverse']],
+      babyland:[['base',0,0,412,896,''],['b',-30,-30,472,956,'lwX 2.8s ease-in-out infinite alternate;--y:-2.6%'],['c',-30,-30,472,956,'lwX 3.6s ease-in-out infinite alternate;--y:2.4%']],
+      epoch:[['base',0,0,412,1016,'lwX 14s linear infinite;--y:-11.811%'],['o',0,0,412,896,'']],
+      drhilling:[['base',0,0,412,896,''],['a',0,0,412,896,'lwB 1.6s ease-in-out infinite;--x:1.03;--y:1.02'],['b',6,248,400,400,'lwB 1.6s ease-in-out infinite;--x:1.1;--y:1.06'],['o',0,0,412,896,'']],
+      butyfly:[['base',0,0,412,896,''],['a',-70,0,276,896,'lwS 1.5s ease-in-out infinite alternate;--x:.74;transform-origin:100% 50%']],
+      hotelito:[['base',0,0,412,896,''],['a',212,562,100,100,'lwR 12s linear infinite'],['b',-14,640,440,256,'lwX 2.6s ease-in-out infinite alternate;--x:3%']],
+      paratravel:[['base',0,0,412,896,''],['a',0,180,972,716,'lwX 46s linear infinite;--x:-57.613%'],['o',0,0,412,896,'']],
+      linkos:[['base',0,0,412,896,''],['a',0,0,412,896,'lwO 1.5s ease-in-out infinite alternate;--o:.12'],['b',0,0,412,896,'lwO 2.1s ease-in-out -1s infinite alternate;--o:.2']],
+      almare:[['base',0,0,412,896,''],['a',-120,320,652,270,'lwX 6s linear infinite;--x:-18.405%'],['b',-120,490,652,280,'lwX 8s linear infinite reverse;--x:-18.405%'],['c',-120,670,652,226,'lwX 10s linear infinite;--x:-18.405%']],
+      neon:[['base',0,0,412,896,''],['a',0,558,412,338,'lwS .9s linear infinite;--y:1.3889;transform-origin:50% 0']],
+      dine:[['base',0,0,412,896,''],['a',-36,-20,212,212,'lwR 22s linear infinite'],['b',250,698,244,244,'lwR 28s linear infinite reverse']]}, DOORS = [[206, 0, 206, 199.2, 0], [103, 498, 206, 199.2, -2.4], [0, 298.8, 103, 298.8, -4.6], [309, 498, 103, 298.8, -6.2]];
+    var saver = navigator.connection && navigator.connection.saveData;
+    function live(i){
+      var h = ph[i], k = (PROJECTS[i].logo || '').replace(/^.*\/|\.webp.*$/g, ''), L = LIVE[k], box2 = document.createElement('div'), left = 0; h.lv = true;
+      var poster = 'assets/splash/' + k + '.webp' + (k === 'neon' ? '?v=2' : ''), at = function(e, x, y, w, hh){ e.style.left = x / 4.12 + '%'; e.style.top = y / 8.96 + '%'; e.style.width = w / 4.12 + '%'; e.style.height = hh / 8.96 + '%'; return e; };
+      var add = function(src, x, y, w, hh, st, to){ var m = new Image(); left++; m.alt = ''; m.onload = function(){ if(!--left) box2.classList.add('in'); }; if(st) m.style.cssText = 'animation:' + st; at(m, x, y, w, hh); m.src = src; (to || box2).appendChild(m); return m; };
+      box2.className = 'dk-live';
+      if(k === 'alliance'){ var z = at(document.createElement('i'), 0, 0, 412, 896); z.style.cssText += ';transform-origin:47.6% 33.5%;animation:lwS 9s ease-in-out infinite alternate;--x:1.14;--y:1.14'; box2.appendChild(z); add(poster, 0, 0, 412, 896, '', z); add('assets/live/alliance-a.webp', 0, 0, 412, 896, 'lwO 1.3s ease-in-out infinite alternate;--o:.1', z); }
+      else if(k === 'furniturum'){ add(poster, 0, 0, 412, 896, ''); DOORS.forEach(function(d){ var b = at(document.createElement('i'), d[0] + 3, d[1] + 3, d[2] - 6, d[3] - 6), f = at(document.createElement('i'), d[0], d[1], d[2], d[3]); b.style.background = 'radial-gradient(90% 60% at 50% 0%,#FFC978,#7A3F16 55%,#1A0D06)'; b.style.borderRadius = '4px';
+        f.style.cssText += ';background:url("' + poster + '") ' + d[0] / (412 - d[2]) * 100 + '% ' + d[1] / (896 - d[3]) * 100 + '%/' + 41200 / d[2] + '% ' + 89600 / d[3] + '%;transform-origin:0 50%;animation:lwD 8s ease-in-out ' + d[4] + 's infinite'; box2.appendChild(b); box2.appendChild(f); }); }
+      else if(L){
+        L.forEach(function(l){ add('assets/live/' + k + '-' + l[0] + '.webp', l[1], l[2], l[3], l[4], l[5]); });
+        if(k === 'butyfly'){ var r = at(document.createElement('i'), 206, 0, 276, 896); r.style.transform = 'scaleX(-1)'; box2.appendChild(r); var w = add('assets/live/butyfly-a.webp', 0, 0, 412, 896, L[1][5], r); }
+        if(k === 'babyland'){ var c = at(document.createElement('i'), 0, -896, 412, 1792); c.style.cssText += ';background:url("assets/live/babyland-a.webp") 0 0/100% 50%;animation:lwX 18s linear infinite;--y:50%'; box2.insertBefore(c, box2.children[1]); }
+      } else return;
+      h.el.querySelector('.dk-s').insertBefore(box2, h.el.querySelector('.dk-v'));
+    }
+    var lastIn = Date.now(), tourAt = 0, over = false, shown = 0;
+    ['scroll', 'pointermove', 'pointerdown', 'touchmove', 'wheel', 'keydown'].forEach(function(n){ window.addEventListener(n, function(){ lastIn = Date.now(); }, { passive: true }); });
+    var mine = function(){ tourAt = Date.now() + 14000; shown = 0; };
+    box.addEventListener('pointerdown', mine); box.addEventListener('keydown', mine); box.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) > Math.abs(e.deltaY)) mine(); }, { passive: true });
+    if(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) [stage, dock, q('.dk-cta')].forEach(function(e){ if(!e) return; e.addEventListener('pointerenter', function(){ over = true; }); e.addEventListener('pointerleave', function(){ over = false; }); });
+    /* кому сейчас двигаться: только видимым телефонам и только пока сцена в кадре. Полторы минуты без касаний — всё встаёт */
+    function breathe(){
+      var nap = reduced || !vis || document.hidden || Date.now() - lastIn > 90000 || REST.held() || (storyOn && storyOn()) || !!document.querySelector('.modal-back.open'), fed = false;
+      for(var k = 0; k < list.length; k++){
+        var h = ph[list[k]], on = h.on === 1 && Math.abs(h.d) < 2.2; if(!on && !h.w) continue;
+        if(on && !h.lv && !nap && !fed && !saver && !pos.live && !drag){ fed = true; live(list[k]); }
+        h.w = on; h.el.classList.toggle('fl', on && !nap && !drag); h.el.classList.toggle('run', on && !nap && !drag && !(h.el.classList.contains('open') && h.op && Date.now() - h.op > 700));
+      }
+      return nap;
+    }
     var wrap = function(d, n){ return n < 4 ? d : ((d + n / 2) % n + n) % n - n / 2; };
+    /* лента иконок едет за телефонами: место каждой — её расстояние до середины */
+    var strip = function(x){
+      if(desk){ if(dock.__s){ dock.__s = false; ic.forEach(function(b){ b.style.transform = b.style.opacity = b.style.visibility = ''; }); } return; }
+      dock.__s = true; var n = list.length, half = window.innerWidth / 2 + 30;
+      for(var k = 0; k < n; k++){ var b = ic[list[k]], d = wrap(k - x, n), a = Math.abs(d), u = Math.min(1, a), off = (d < 0 ? -1 : 1) * (u * 64 + Math.max(0, a - 1) * 53), hid = Math.abs(off) > half || n > 3 && a > n / 2 - .4;
+        b.style.visibility = hid ? 'hidden' : ''; if(!hid) b.style.transform = 'translate3d(' + off.toFixed(1) + 'px,0,0) scale(' + (1.3 - .42 * u).toFixed(3) + ')'; }
+    };
     var draw = function(x){
+      if(!flyEl) strip(x);
       var n = list.length, best = 0, bd = 9, k;
       for(k = 0; k < n; k++){
         var h = ph[list[k]], d = wrap(k - x, n), a = Math.abs(d), o = Math.max(0, Math.min(1, (Math.min(desk && d < 0 ? 1.5 : LIM, n < 4 ? LIM : n / 2) - a) * 3)); h.d = d;
@@ -5044,7 +5528,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       li[lightI].classList.remove('on'); lightI = 1 - lightI; li[lightI].style.setProperty('--lc', c); li[lightI].classList.add('on');
       clearTimeout(tT);
       if(!anim || reduced){ tx.classList.remove('sw'); fill(); } else { tx.classList.add('sw'); tT = setTimeout(function(){ fill(); tx.classList.remove('sw'); }, 120); }
-      cycT = 0; plan(reduced ? 0 : 420);
+      cycT = shown = 0; plan(reduced ? 0 : 420); if(anim) setTimeout(function(){ if(cur === i && !flyEl) apxGo(ic[i].firstChild); }, 380);
     }
     /* соседний проект — пружиной по кратчайшей дуге */
     function go(i){ var k = list.indexOf(i); if(k < 0) return; var c = Math.round(pos.t); pos.to(c + Math.round(wrap(k - c, list.length))); }
@@ -5060,13 +5544,13 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       h.el.classList.remove('open'); pos.x = pos.t = to; pos.v = 0; yaw = yawS.x = yawS.t = 0; yawS.v = 0; tilt = tiltS.x = tiltS.t = 0; tiltS.v = 0; draw(to); load(i);
       /* лицевая панель ближе к зрителю на полтолщины — экран на столько же крупнее */
       var fz = 1200 / (1200 - PW * .1217 / 2), SW = PW * .9262 * fz, SH = (PH - PW * .0738) * fz;
-      var A = from.querySelector('img').getBoundingClientRect(), B = box.getBoundingClientRect(), S = stage.getBoundingClientRect();
+      var A = from.querySelector('.apx').getBoundingClientRect(), B = box.getBoundingClientRect(), S = stage.getBoundingClientRect();
       var bx = S.left - B.left + world.offsetLeft, by = S.top - B.top + world.offsetTop + PH / 2, s0 = A.width / SW, ax = A.left - B.left + A.width / 2, ay = A.top - B.top + A.height / 2, R = PW * .1467 * fz;
       var f = document.createElement('div'); f.className = 'dk-fly'; f.style.setProperty('--sp', artOf(i)); f.style.width = SW + 'px'; f.style.height = SH + 'px';
       f.innerHTML = '<img alt="" src="' + escAttr(PROJECTS[i].logo || PROJECTS[i].icon) + '">';
       box.appendChild(f); h.el.classList.add('hush'); from.style.opacity = '0'; var lg = f.firstChild;
-      f.end = function(){ if(!f.parentNode) return; f.parentNode.removeChild(f); h.el.classList.remove('hush'); from.style.opacity = ''; flyEl = null; yawS.to(REST_Y); plan(300); };
-      flyEl = f;
+      f.end = function(){ if(!f.parentNode) return; f.parentNode.removeChild(f); h.el.classList.remove('hush'); from.style.opacity = ''; flyEl = null; yawS.to(REST_Y); plan(300); apxGo(from.firstChild); };
+      flyEl = f; if(!desk) MOT.spring(c, 150, 22, strip).to(to);
       var step = function(v){
         var z = s0 + (1 - s0) * v, w = Math.min(1, v), m = Math.max(0, (SH - SW) / 2 * (1 - w)), r = SW * .25 * (1 - w) + R * w;
         f.style.transform = 'translate(' + (ax + (bx - ax) * v - SW / 2).toFixed(1) + 'px,' + (ay + (by - ay) * v - SH / 2).toFixed(1) + 'px) scale(' + z.toFixed(4) + ')';
@@ -5081,8 +5565,10 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     /* экраны внутри телефона: следующий въезжает справа, как в самом приложении */
     var cycT = 0;
     setInterval(function(){
-      if(reduced || !vis || document.hidden || drag || flyEl || pos.live || REST.on() || box.classList.contains('cold') || (storyOn && storyOn()) || document.querySelector('.modal-back.open')) return;
+      if(breathe() || drag || flyEl || pos.live || box.classList.contains('cold')) return;
       if(++cycT < 3) return; cycT = 0;
+      /* три экрана показаны — карусель сама едет к следующей работе. Коснулись, навели курсор — ждёт */
+      if(++shown > 3 && Date.now() > tourAt && !over && list.length > 1 && !box.querySelector(':focus-visible')){ hop(1); return; }
       var h = ph[cur], p = PROJECTS[cur], n = Math.min(5, p.shots.length); if(n < 2 || h.busy || !h.el.classList.contains('open')) return;
       h.busy = true; var a = h.a, b = h.b, nx = (h.shot + 1) % n;
       b.onload = function(){
@@ -5140,7 +5626,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       desk = window.innerWidth >= 1024; var W = stage.clientWidth || 390, vh = window.innerHeight;
       PH = desk ? Math.max(440, Math.min(560, vh * .6)) : Math.max(380, Math.min(470, vh * .53)); PW = PH / 2.0862; var cap = W * (desk ? .42 : .6); if(PW > cap){ PW = cap; PH = PW * 2.0862; }
       PW = Math.round(PW); PH = Math.round(PH); box.style.setProperty('--pw', PW + 'px'); box.style.setProperty('--ph', PH + 'px');
-      X1 = PW + (desk ? 22 : 12); X2 = PW * .8; LIM = desk ? 2.6 : 1.7; draw(pos.x);
+      X1 = desk ? PW + 22 : PW * .93; /* на телефоне соседи видны наполовину: видно, что заставки живые */ X2 = PW * .8; LIM = desk ? 2.6 : 1.7; draw(pos.x);
     };
     deckBuild = function(){
       var keep = cur, was = list; list = []; PROJECTS.forEach(function(p, i){ if(curF === 'all' || p.cat === curF) list.push(i); });
@@ -5173,140 +5659,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     if(bgEl && heroEl) new IntersectionObserver(function(en){ bgEl.classList.toggle('bg-rest', !en[0].isIntersecting); }).observe(heroEl);
   })();
 
-  /* ---- aurora · шейдерное сияние за героем (bg.js). Шейдер — дословно из каталога ---- */
-  (function aurora(){
-    var hero = document.querySelector('.bz-hero'); if(!hero) return;
-    var cv = document.createElement('canvas'), gl = null;
-    cv.className = 'au-cv'; cv.setAttribute('aria-hidden', 'true');
-    try{ gl = cv.getContext('webgl', {antialias:false, alpha:false, depth:false, powerPreference:'low-power'}); }catch(e){}
-    if(!gl) return;
-    var FS = [
-      '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
-      'uniform vec2 R;uniform float T;uniform vec3 A,A2,AD,BG;uniform vec4 P;uniform vec4 Z;',
-      'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
-      'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y);}',
-      'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}',
-      'float calm(vec2 q){vec2 d=(q-Z.xy)/max(Z.zw,vec2(1.));return 1.-smoothstep(.65,1.4,length(d));}',
-      'uniform float K,GN;uniform vec2 PX;',
-      'vec2 curtain(vec2 uv,float fi,float t,vec2 pb,float ps){',
-      ' float x=uv.x;',
-      ' float w=sin(x*1.55+t*.21+fi*1.9)*.065+sin(x*3.6-t*.29+fi*4.1)*.03+(vn(vec2(x*1.25+fi*3.1,t*.11))-.5)*.11;',
-      ' float base=.53+fi*.1+w;',
-      ' float g=ps*exp(-(x-pb.x)*(x-pb.x)*9.);',
-      ' base=mix(base,pb.y-.03,g*.62);',
-      ' float h=uv.y-base;',
-      ' float low=smoothstep(-.03,.004,h);',
-      ' float up=exp(-max(h,0.)*(2.4+fi*.9));',
-      ' float r1=vn(vec2(x*20.+w*36.+fi*11.-g*6.,t*.33));',
-      ' float r2=vn(vec2(x*53.+fi*5.+w*20.,t*.55+3.));',
-      ' float ray=.5+.5*pow(r1*.68+r2*.32,2.2);',
-      ' float dw=cos(x*1.55+t*.21+fi*1.9)*.1+cos(x*3.6-t*.29+fi*4.1)*.108;',
-      ' float fold=.75+2.2*abs(dw);',
-      ' return vec2(low*up*ray*fold*(1.-fi*.22),h);',
-      '}',
-      'void main(){',
-      ' vec2 fc=gl_FragCoord.xy;vec2 uv=fc/R.y;float sy=uv.y;float px=1.5/R.y;',
-      ' vec2 pb=P.xy/R.y;',
-      ' vec3 col=mix(mix(BG,AD,.24),BG*.92,smoothstep(.12,1.,sy));',
-      ' vec2 su=uv*150.+PX*1.5;vec2 ci=floor(su);',
-      ' float st=step(.991,h21(ci))*smoothstep(.42,0.,length(fract(su)-.5))*(.35+.65*h21(ci+4.2));',
-      ' col+=vec3(st)*.22*smoothstep(.3,.62,sy);',
-      ' vec2 cu=uv+PX*vec2(.012,.006);',
-      ' vec3 au=vec3(0.);',
-      ' for(int i=0;i<3;i++){float fi=float(i);vec2 r=curtain(cu,fi,T,pb,P.z);',
-      '  float sg=1.+.9*exp(-(cu.x-K)*(cu.x-K)*10.);',
-      '  vec3 cc=mix(A2,A,smoothstep(0.,.14,r.y));cc=mix(cc,AD,smoothstep(.12,.42,r.y));',
-      '  au+=cc*r.x*sg;}',
-      ' au*=GN*(1.-.72*calm(fc));',
-      ' float am=max(max(au.r,au.g),max(au.b,1e-4));au*=(am>.6?.6+(am-.6)/(1.+(am-.6)*2.5):am)/am;',
-      ' col+=au*.92;',
-      ' float x1=uv.x+PX.x*.016;',
-      ' float r1=.27+.05*sin(x1*2.3+1.2)+.09*(fbm(vec2(x1*2.6,3.))-.5);',
-      ' float m1=smoothstep(r1+px,r1-px,sy);',
-      ' col=mix(col,mix(BG,AD,.2)+au*.1,m1);',
-      ' col+=A2*.4*exp(-abs(sy-r1)*R.y*.35)*(1.-m1)*GN;',
-      ' float x2=uv.x+PX.x*.034;',
-      ' float r2=.16+.035*sin(x2*3.1+4.)+.1*(fbm(vec2(x2*4.1+7.,1.))-.5);',
-      ' float m2=smoothstep(r2+px,r2-px,sy);',
-      ' col=mix(col,BG*.8,m2);',
-      ' vec2 v=fc/R-.5;col*=1.-.5*dot(v,v);',
-      ' col+=(h21(fc)-.5)/255.;',
-      ' gl_FragColor=vec4(col,1.);',
-      '}'].join('\n');
-    function sh(type, src){ var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-    var vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'), fs = sh(gl.FRAGMENT_SHADER, FS);
-    if(!vs || !fs) return;
-    var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-    if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
-    hero.insertBefore(cv, hero.firstChild);
-    gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
-    var U = {};
-    ['R', 'T', 'A', 'A2', 'AD', 'BG', 'P', 'Z', 'K', 'GN', 'PX'].forEach(function(n){ U[n] = gl.getUniformLocation(pr, n); });
-    /* палитра сайта: лайм, светлый лайм, тёмная зелень, почти-чёрный фон */
-    gl.uniform3f(U.A, 212 / 255, 1, 79 / 255); gl.uniform3f(U.A2, 240 / 255, 1, 176 / 255);
-    gl.uniform3f(U.AD, 15 / 255, 138 / 255, 87 / 255); gl.uniform3f(U.BG, 5 / 255, 7 / 255, 6 / 255);
-    gl.uniform1f(U.K, -3); gl.uniform1f(U.GN, .26);
-    /* автокачество каталога: ступени [1 .8 .64 .5 .4], EMA кадра; вниз при > 20 мс, вверх при < 12,5 мс 240 кадров */
-    var Q = [1, .8, .64, .5, .4], qi = TOUCH ? 2 : 1, sp = 1, bad = {}, ema = 16.7, slowN = 0, slowT = 0, fastN = 0;
-    var W = 2, H = 2, sc = 1, T = 14, live = false, seen = false, lastF = 0;
-    var F = { x:0, y:0, tx:0, ty:0, px:0, py:0 }, fs_ = MOT.spring(0, SP.snap[0], SP.snap[1]);
-    function fit(){
-      var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      sc = Math.max(.3, dpr * Q[qi] * .75);
-      W = Math.max(2, Math.round(r.width * sc)); H = Math.max(2, Math.round(r.height * sc));
-      if(cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; gl.viewport(0, 0, W, H); }
-      gl.uniform2f(U.R, W, H);
-      /* тихая зона: весь текстовый блок героя (заголовок + абзац), сияние там приглушено на 72 % — текст читается */
-      var h1 = document.getElementById('bzH1'), ld = document.querySelector('.bz-hero .lead');
-      if(h1){
-        var b = h1.getBoundingClientRect(), L = b.left, Tp = b.top, Rt = b.right, Bt = b.bottom;
-        if(ld && window.innerWidth >= 1024){ var c = ld.getBoundingClientRect(); L = Math.min(L, c.left); Tp = Math.min(Tp, c.top); Rt = Math.max(Rt, c.right); Bt = Math.max(Bt, c.bottom); }
-        gl.uniform4f(U.Z, ((L + Rt) / 2 - r.left) * sc, H - ((Tp + Bt) / 2 - r.top) * sc, (Rt - L) / 2 * 1.15 * sc, (Bt - Tp) / 2 * 1.15 * sc);
-      }
-    }
-    function draw(){
-      gl.uniform1f(U.T, T); gl.uniform4f(U.P, F.x * sc, H - F.y * sc, fs_.x, 0); gl.uniform2f(U.PX, F.px, F.py);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    function frame(dt, now){
-      if(!live) return false;
-      if(lastF && now - lastF < 1 / 31) return;
-      var fd = lastF ? Math.min(1 / 30, now - lastF) : 1 / 60; lastF = now;
-      /* покой: сияние за полторы секунды замедляется до нуля и цикл гаснет */
-      sp += ((REST.on() ? 0 : 1) - sp) * (1 - Math.exp(-2.6 * fd)); if(REST.on() && sp < .02){ live = false; return false; }
-      T += fd * sp;
-      /* размер холста — из ResizeObserver (refit): getBoundingClientRect каждый кадр заставлял пересчитывать вёрстку
-         всей страницы, пока рядом шла любая анимация, — 745 мс из 4 с на телефоне при превращение витрины */
-      var e6 = 1 - Math.exp(-6 * fd), e3 = 1 - Math.exp(-3 * fd);
-      F.x += (F.tx - F.x) * e6; F.y += (F.ty - F.y) * e6;
-      F.px += ((F.tx / Math.max(1, lw) * 2 - 1) * fs_.x - F.px) * e3;
-      F.py += ((F.ty / Math.max(1, lh) * 2 - 1) * fs_.x - F.py) * e3;
-      draw();
-      ema = ema * .9 + fd * 1000 * .1;
-      if(ema > 45){ slowN++; slowT += fd; if(slowN >= 5 && slowT >= .35 && qi < Q.length - 1){ bad[qi] = true; qi++; fit(); draw(); slowN = 0; slowT = 0; fastN = 0; } }
-      else { slowN = 0; slowT = 0; }
-      if(ema < 12.5){ if(++fastN >= 240 && qi > 1 && !bad[qi - 1] && !TOUCH){ qi--; fit(); draw(); fastN = 0; } } else fastN = 0;
-    }
-    function start(){ if(live || reduced || REST.on()) return; live = true; lastF = 0; MOT.tick(frame); }
-    REST.wake(function(){ if(seen && !document.hidden) start(); });
-    fit(); draw(); cv.classList.add('on');
-    onSeen(cv, function(v){ seen = v; if(v && !document.hidden) start(); else live = false; });
-    document.addEventListener('visibilitychange', function(){ if(document.hidden) live = false; else if(seen) start(); });
-    var lw = 0, lh = 0;
-    var refit = function(){ var r = cv.getBoundingClientRect(); if(Math.abs(r.width - lw) < 2 && Math.abs(r.height - lh) < 2) return; lw = r.width; lh = r.height; fit(); draw(); };
-    if('ResizeObserver' in window) new ResizeObserver(refit).observe(cv); else window.addEventListener('resize', refit);
-    /* палец толкает сияние; вертикальный свайп по-прежнему листает страницу */
-    var pt = function(e){ var r = cv.getBoundingClientRect(); F.tx = e.clientX - r.left; F.ty = e.clientY - r.top; };
-    hero.addEventListener('pointermove', function(e){ pt(e); if(e.pointerType === 'mouse' && fs_.t < .55) fs_.to(.55); }, {passive:true});
-    hero.addEventListener('pointerdown', function(e){ pt(e); fs_.to(1); }, {passive:true});
-    hero.addEventListener('pointerup', function(e){ fs_.to(e.pointerType === 'mouse' ? .55 : 0); }, {passive:true});
-    hero.addEventListener('pointercancel', function(){ fs_.to(0); }, {passive:true});
-    hero.addEventListener('pointerleave', function(){ fs_.to(0); }, {passive:true});
-    cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); live = false; cv.style.display = 'none'; });
-  })();
 
   /* ---- word-spring · слова заголовков выпрыгивают пружиной (type.js). Заголовок вне общего словаря: собирается из t() ---- */
   var WS = [];
@@ -5547,51 +5899,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   })();
 
 
-  /* ---- border-beam · свет бежит по рамке выделенного тарифа: круг за 5,4 с, хвост из наложенных отрезков (cards.js) ---- */
-  (function borderBeam(){
-    Array.prototype.forEach.call(document.querySelectorAll('.price.feat, .price.offer'), function(card){
-      var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
-      svg.setAttribute('class', 'bb-svg'); svg.setAttribute('aria-hidden', 'true'); card.appendChild(svg);
-      var P = 0, s = Math.random() * 400, paths = [], live = false;
-      function mk(col, w, op){ var p = document.createElementNS(NS, 'path'); p.setAttribute('stroke', col); p.setAttribute('stroke-width', w); p.setAttribute('opacity', op); svg.appendChild(p); return p; }
-      function build(){
-        while(svg.firstChild) svg.removeChild(svg.firstChild);
-        var w = card.offsetWidth, h = card.offsetHeight;
-        var r = Math.max(2, Math.min((parseFloat(getComputedStyle(card).borderTopLeftRadius) || 24) - 1, w / 2 - 2, h / 2 - 2));
-        var x0 = 1, y0 = 1, x1 = w - 1, y1 = h - 1, a = ' A' + r + ' ' + r + ' 0 0 1 ';
-        var d = 'M' + (x0 + r) + ' ' + y0 + ' H' + (x1 - r) + a + x1 + ' ' + (y0 + r) + ' V' + (y1 - r) + a + (x1 - r) + ' ' + y1 +
-                ' H' + (x0 + r) + a + x0 + ' ' + (y1 - r) + ' V' + (y0 + r) + a + (x0 + r) + ' ' + y0 + ' Z';
-        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-        P = 2 * (w - 2 - 2 * r) + 2 * (h - 2 - 2 * r) + 2 * Math.PI * r;
-        paths = [];
-        for(var i = 0; i < 3; i++) paths.push({p: mk('#D4FF4F', 6, .08), f: .85 * (i + 1) / 3});
-        for(var j = 0; j < 8; j++) paths.push({p: mk('#E9FF9E', 2.2, .17), f: (j + 1) / 8});
-        paths.push({p: mk('#ffffff', 2.4, 1), head: true});
-        paths.forEach(function(o){ o.p.setAttribute('d', d); });
-      }
-      function draw(){
-        var LT = P * .16, LH = P * .028;
-        paths.forEach(function(o){
-          var L = o.head ? LH : LT * o.f;
-          o.p.style.strokeDasharray = L.toFixed(1) + ' ' + Math.max(0, P - L).toFixed(1);
-          o.p.style.strokeDashoffset = (L - s).toFixed(1);
-        });
-      }
-      build(); draw();
-      /* луч засыпает, пока карточка позади в колоде (inert): холостой цикл давал 65 rAF/с без единого кадра; колода будит его */
-      card.__beam = function(){
-        if(live || reduced) return; live = true; var laps = 0, acc = 0;
-        MOT.tick(function(dt){ if(!live) return false; acc += dt; if(acc < 1 / 31) return; dt = acc; acc = 0; if(card.hasAttribute('inert')){ live = false; return false; } var s2 = s + P / 5.4 * dt; if(s2 >= P && (++laps >= 2 || REST.on())){ s = 0; draw(); live = false; return false; } s = s2 % P; draw(); });
-      };
-      onSeen(card, function(v){
-        /* нагрев: два круга луча на заход (5,4 с круг), дальше луч гаснет до следующего входа карточки в кадр */
-        if(v && !reduced && !live) card.__beam();
-        else if(!v) live = false;
-      });
-      if('ResizeObserver' in window) new ResizeObserver(function(){ build(); draw(); }).observe(card);
-    });
-  })();
-
   /* ---- «Маркер выделяет главное» ROCH Motion (marker, пак type) в «Чем отличается»: под каждым ответом ROCH 0→1 —
      неровный штрих (центр на 60 % строки, дрожь, три слоя чернил .62/.16/.10 высоты), рисуется слева направо .55 с,
      строки таблицы каскадом 220 мс, переносы — следом за своей строкой. Один раз при входе таблицы в кадр. ---- */
@@ -5639,7 +5946,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   })();
 
   /* ---- Кто: имя и текст проявляются по словам из размытия (как ответы FAQ: blur 10 px → 0, сдвиг 8 px, 0,8 с, шаг 45 мс),
-     затем маркер подчёркивает главное — «Роман Чернявский · ROCH» и «700M+ установок». Слова — временные спаны,
+     затем маркер подчёркивает главное — «Роман Чернявский · ROCH» и «1 млрд+ установок». Слова — временные спаны,
      после проявления возвращаются исходные текстовые узлы (на них держится перевод RU/EN). Один раз при входе в кадр. ---- */
   (function meReveal(){
     var me = document.querySelector('.me'), tw = me && me.querySelector('.me-t'); if(!tw) return;
@@ -6392,7 +6699,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       if(idea && MINE) list = [MINE].concat(list.filter(function(d){ return d; }));
       set = list.map(function(d){
         var s = {};
-        if(d === 0){ s.you = 1; s.c = '#D4FF4F'; s.n = el('mh-n', '<div class="mh-you"><img alt="" width="306" height="333" data-s="assets/hero/note-you-' + l + '.webp"></div>'); s.p = el('mh-p', '<div class="mh-ph em"><svg viewBox="0 0 44 66" aria-hidden="true"><path d="M8 19C10 5 34 1 37 15c3 13-15 15-17 30M18 60l.1.1"/></svg></div><b class="mh-tg"><span>' + ['Ваше приложение', 'Your app'][L] + '<small>' + ['через 3 секунды', 'in 3 seconds'][L] + '</small></span></b>'); }
+        if(d === 0){ s.you = 1; s.c = '#D4FF4F'; s.n = el('mh-n', '<div class="mh-you"><img alt="" width="306" height="333" data-s="assets/hero/note-you-' + l + '.webp"></div>'); s.p = el('mh-p', '<div class="mh-ph em"><span><svg viewBox="0 0 390 844" aria-hidden="true"><g class="bl">' + ['circle cx="62" cy="90" r="27"', 'path d="M112 78h124M112 104h70"', 'rect x="34" y="152" width="322" height="236" rx="38"', 'rect x="34" y="414" width="152" height="146" rx="34"', 'rect x="204" y="414" width="152" height="146" rx="34"', 'path d="M38 612h246M38 650h158"', 'rect x="34" y="712" width="322" height="88" rx="44"'].map(function(b, i){ return '<' + b + ' pathLength="1" style="--i:' + i + '"/>'; }).join('') + '</g><rect class="go" x="34" y="712" width="322" height="88" rx="44"/><path class="idea" d="M195 206c8 42 21 55 63 63-42 8-55 21-63 63-8-42-21-55-63-63 42-8 55-21 63-63z"/></svg></span></div><b class="mh-tg"><span>' + ['Ваше приложение', 'Your app'][L] + '<small>' + ['через 3 секунды', 'in 3 seconds'][L] + '</small></span></b>'); }
         else if(d.screen){ s.mine = 1; s.c = d.c; s.n = el('mh-n', ''); s.n.firstChild.appendChild(d.note()); s.p = el('mh-p', '<div class="mh-ph"><span></span></div><b class="mh-tg"><span>' + ['Ваш набросок', 'Your sketch'][L] + '<small>' + ['можно нажать', 'tap to open'][L] + '</small></span></b>'); s.p.querySelector('.mh-ph > span').appendChild(d.screen()); }
         else {
           s.c = d[3]; s.n = el('mh-n', idea ? '<img alt="" width="306" height="333" data-s="assets/hero/note-' + d[0] + '-' + l + '.webp">' : '<div class="mh-q"><span>' + d[0][L] + '</span></div>');
@@ -6401,7 +6708,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         }
         s.g = s.n.cloneNode(true); box.insertBefore(s.g, s.p);
         if(idea){ s.n.style.pointerEvents = 'auto'; s.n.style.cursor = 'pointer'; s.n.addEventListener('click', write); } s.p.style.setProperty('--pc', s.c);
-        s.rgb = [1, 3, 5].map(function(i){ return parseInt(s.c.substr(i, 2), 16) / 255; });
         return s;
       });
       wt.textContent = MINE ? ['Другая', 'Another'][L] : ['Своя идея', 'Your idea'][L]; wb.setAttribute('aria-label', MINE ? ['Другая идея', 'Another idea'][L] : ['Своя идея: написать и увидеть в телефоне', 'Your idea: write it and see it on a phone'][L]);
@@ -6422,22 +6728,26 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         pw = iw * .262; ix = room - pw - 30 - iw * HR; top = hr.top - by + parseFloat(getComputedStyle(h1).fontSize) * 1.04;
         nw = Math.min(iw * .2, Math.max(96, (top + 30) / nr));
       } else {
-        pw = Math.min((pad - (tab ? 60 : 38) + 17) / 2.164, W * (tab ? .27 : .262)); nw = Math.min(iw * .21, W * (tab ? .2 : .205));
+        /* телефон целиком между меню и переключателем: 10 px воздуха сверху, запас на наклон, корпус и покачивание, снизу подпись */
+        var lh = 0; set.forEach(function(s){ var g = s.p.querySelector('.mh-tg'); if(g) lh = Math.max(lh, g.offsetHeight); });
+        pw = Math.max(64, Math.min((box.parentNode.querySelector('.hr-mode').offsetTop - box.offsetTop - lh - (tab ? 24 : 40)) / 2.335, W * (tab ? .27 : .262))); nw = Math.min(iw * .21, W * (tab ? .2 : .205));
         /* поля и просветы поровну: записка, голова и телефон делят ширину экрана */
-        var gap = (W - nw - iw * (HR - HL) - pw) / 4; ix = Math.max(gap, 6) + nw + Math.max(gap, 0) * .9 - iw * HL; iy = -iw * .014;
+        var gap = (W - nw - iw * (HR - HL) - pw) / 4; ix = Math.max(gap, 6) + nw + Math.max(gap, 0) * .9 - iw * HL; iy = 5; /* волосы не упираются в меню */
       }
       box.style.setProperty('--ix', ix.toFixed(1) + 'px'); box.style.setProperty('--iy', iy.toFixed(1) + 'px');
       box.style.setProperty('--pw', pw.toFixed(1) + 'px'); box.style.setProperty('--nw', nw.toFixed(1) + 'px'); box.style.setProperty('--k', (pw / 390).toFixed(4));
       var ph = pw * 2.164, nh = nw * nr, hx = ix + iw * .56, hy = iy + iw * .27, hl = ix + iw * HL, hR = ix + iw * HR;
-      P1 = wide ? [hR + 30 + pw / 2, iy + iw * .385] : [hR + Math.max(4, (W - hR - pw) * .55) + pw / 2, ph / 2 + 9];
+      P1 = wide ? [hR + 30 + pw / 2, iy + iw * .385] : [hR + Math.max(4, (W - hR - pw) * .55) + pw / 2, ph / 2 + 16 + pw * .085];
+      if(!wide) P1[0] = Math.min(P1[0], W - pw / 2 - 12); /* корпус не режется краем экрана */
       N1 = wide ? [hl - 10 - nw / 2, Math.min(iy + iw * .2, top - nh / 2 - 4)] : [hl - Math.max(2, (hl - nw) * .42) - nw / 2, Math.max(nh / 2 + 14, iy + iw * .25)];
       P1.h = ph; N1.h = nh; P1.hx = hx; P1.hy = hy;
       /* кнопка «Напишите свою» держится за записку: на телефоне под ней, на широком экране над ней */
-      var bw = wb.offsetWidth, bh = wb.offsetHeight, id = box.parentNode.querySelector('.hr-id'), low = wide ? 0 : id.offsetTop - box.offsetTop - bh + 2;
-      wb.style.transform = 'translate(' + (wide ? Math.max(N1[0] + nw / 2 - bw, id.querySelector('.hr-x').getBoundingClientRect().right - box.getBoundingClientRect().left + 10) : Math.max(8, Math.min(N1[0] - bw / 2, W - bw - 10))).toFixed(1) + 'px,' + (wide ? N1[1] - nh / 2 - bh - 2 : Math.min(N1[1] + nh / 2 + 3, low)).toFixed(1) + 'px)';
+      var id = box.parentNode.querySelector('.hr-id'), hx2 = id.querySelector('.hr-x'); hx2.style.display = ''; if(wide && hx2.getBoundingClientRect().right > box.getBoundingClientRect().left + N1[0] - nw / 2 - 14) hx2.style.display = 'none';
+      var bw = wb.offsetWidth, bh = wb.offsetHeight, low = wide ? 0 : id.offsetTop - box.offsetTop - bh + 2;
+      wb.style.transform = 'translate(' + (wide ? N1[0] + nw / 2 - bw : Math.max(8, Math.min(N1[0] - bw / 2, W - bw - 10))).toFixed(1) + 'px,' + (wide ? N1[1] - nh / 2 - bh - 2 : Math.min(N1[1] + nh / 2 + 3, low)).toFixed(1) + 'px)';
       wo.style.cssText = 'width:' + pw.toFixed(0) + 'px;height:' + (ph + 34).toFixed(0) + 'px;transform:translate(' + (P1[0] - pw / 2).toFixed(1) + 'px,' + (P1[1] - ph / 2).toFixed(1) + 'px)';
       /* подпись под телефоном не выходит за край экрана */
-      if(!wide) set.forEach(function(s){ var g = s.p.querySelector('.mh-tg'); if(g) g.style.left = 'calc(50% - ' + Math.max(0, P1[0] + g.offsetWidth / 2 + 6 - W).toFixed(0) + 'px)'; });
+      if(!wide) set.forEach(function(s){ var g = s.p.querySelector('.mh-tg'); if(g) g.style.left = 'calc(50% - ' + Math.max(0, P1[0] + g.offsetWidth / 2 + 16 - W).toFixed(0) + 'px)'; });
       if(G) G.size(); paint();
     }
     function put(e, x, y, w, h, s, ry, rz, o, z){
@@ -6479,9 +6789,9 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       });
     }
     var seenOne = false;
-    function light(){ /* свет такта: волна по контуру идёт вслед за мыслью, потом лицо окрашивает экран */
+    function light(){ /* свет такта: волна по контуру идёт вслед за мыслью; лицо экран не красит */
       if(!G) return; var t = T < 0 ? 99 : T, s = set[Math.max(0, cur)], you = s && s.you, f = you ? 0 : ss(.75, 1.05, t) * (1 - ss(1.35, 2.2, t));
-      G.v.F = f; G.v.H = mix(.16, .92, ss(.7, 1.7, t)); G.v.S = cur < 0 || you ? 0 : ss(1.15, 1.75, t); if(s) G.v.C = s.rgb;
+      G.v.F = f; G.v.H = mix(.16, .92, ss(.7, 1.7, t));
       box.style.setProperty('--fl', f.toFixed(3));
     }
     function auto(){ return vis && !held && beats < 8 && !(MINE && VIEW.mode === 'idea'); }
@@ -6489,7 +6799,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       clearTimeout(timer); if(T >= 0 && T < DUR || held && !onLand) return;
       seenOne = cur >= 0; cur = MINE && VIEW.mode === 'idea' ? 0 : (cur + 1) % set.length; near(cur); near(cur + 1); T = 0; beats++; var k = ++run, s = set[cur], end = s.you ? 1.5 : DUR; s.eo = false;
       if(s.mine) seenOne = false;
-      box.classList.toggle('ask', !!s.you);
+      box.classList.toggle('want', !!s.you);
       MOT.tick(function(dt){
         if(k !== run) return false;
         T += Math.min(dt, .05);
@@ -6510,7 +6820,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     }
     mindMode = function(animate){
       clearTimeout(timer); run++; beats = 0; T = -1; seenOne = false;
-      box.classList.remove('ask'); build(); fit(); light(); if(G) G.draw();
+      box.classList.remove('want'); build(); fit(); light(); if(G) G.draw();
       if(!lit) return;
       if(reduced){ still(); return; }
       if(vis) timer = setTimeout(beat, 120);
@@ -6523,7 +6833,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       var sh = function(t, s){ var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
       var a = sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'), b = sh(gl.FRAGMENT_SHADER, [
         '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
-        'uniform sampler2D X,Y;uniform float I,F,H,S;uniform vec3 C;uniform vec3 M;uniform vec3 N;varying vec2 v;',
+        'uniform sampler2D X,Y;uniform float I,F,H;uniform vec3 M;uniform vec3 N;varying vec2 v;',
         'void main(){',
         ' vec4 t=texture2D(X,v);',
         ' /* глаза: кадр N.xy из атласа 8×4, N.z — насколько он виден; края растушёваны, под ними тот же снимок */',
@@ -6534,9 +6844,6 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
         ' float on=smoothstep(q-.01,q+.07,I*1.1),hot=exp(-pow((q-I)*13.,2.))*(1.-smoothstep(.9,1.,I)),wv=F*exp(-pow((q-H)*5.5,2.));',
         ' float face=smoothstep(.3,1.,I);vec3 bs=c*(1.-lim);float hi=max(bs.r,max(bs.g,bs.b));bs*=1.-.16*smoothstep(.55,1.,hi);',
         ' vec3 o=bs*face*(1.-.12*F)+c*lim*on*(1.+wv*1.5)+L*lim*(hot*.9+wv*.55);',
-        ' /* оттенок от экрана: только по дальнему краю лица и без прибавки яркости — лицо не светлее снимка */',
-        ' vec3 W=vec3(.3,.59,.11);float sp=smoothstep(.60,.80,v.x)*(1.-smoothstep(.52,.80,v.y))*S*.2;vec3 tn=bs*mix(vec3(1.),C/max(dot(C,W),.2),sp);tn*=min(1.,dot(bs,W)/max(dot(tn,W),.001));',
-        ' o+=(tn-bs)*face;',
         ' vec2 k=(v-M.xy)*vec2(1.,.92);float pm=M.z*exp(-dot(k,k)*16.);o+=(c*lim*1.3+bs*L*.18)*pm;',
         ' float al=t.a*smoothstep(0.,.25,I);gl_FragColor=vec4(min(o,vec3(1.))*al,max(al,min(1.,max(o.r,max(o.g,o.b))*al)));',
         '}'].join('\n'));
@@ -6546,14 +6853,14 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
       try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }catch(e){ return null; }
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      var U = {}; ['I', 'F', 'H', 'S', 'C', 'M', 'N'].forEach(function(n){ U[n] = gl.getUniformLocation(p, n); });
+      var U = {}; ['I', 'F', 'H', 'M', 'N'].forEach(function(n){ U[n] = gl.getUniformLocation(p, n); });
       gl.uniform1i(gl.getUniformLocation(p, 'Y'), 1);
-      var g = { v: { I: 0, F: 0, H: 0, S: 0, C: [0, 0, 0], M: [.5, .5, 0], N: [0, 0, 0] },
+      var g = { v: { I: 0, F: 0, H: 0, M: [.5, .5, 0], N: [0, 0, 0] },
         eyes: function(im){ gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
           try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); }catch(e){ return false; }
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return true; },
         size: function(){ var r = Math.min(wide ? 2 : 2.6, window.devicePixelRatio || 1), w = Math.round(iw * r), h = Math.round(iw * 1240 / 1344 * r); if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); g.draw(); } },
-        draw: function(){ var x = g.v; gl.uniform1f(U.I, x.I); gl.uniform1f(U.F, x.F); gl.uniform1f(U.H, x.H); gl.uniform1f(U.S, x.S); gl.uniform3f(U.C, x.C[0], x.C[1], x.C[2]); gl.uniform3f(U.M, x.M[0], x.M[1], x.M[2]); gl.uniform3f(U.N, x.N[0], x.N[1], x.N[2]); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
+        draw: function(){ var x = g.v; gl.uniform1f(U.I, x.I); gl.uniform1f(U.F, x.F); gl.uniform1f(U.H, x.H); gl.uniform3f(U.M, x.M[0], x.M[1], x.M[2]); gl.uniform3f(U.N, x.N[0], x.N[1], x.N[2]); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
       cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); G = null; box.classList.remove('gl'); cv.style.display = 'none'; });
       br.appendChild(cv); box.classList.add('gl'); return g;
     }
@@ -6615,10 +6922,10 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
           note: function(){ var r = rect(box); return { left: r.left + N1[0] - nw / 2, top: r.top + N1[1] - N1.h / 2, width: nw, height: N1.h }; },
           phone: function(){ var r = rect(box); return { left: r.left + P1[0] - pw / 2, top: r.top + P1[1] - P1.h / 2, width: pw, height: P1.h }; },
           away: function(v){ away = v; var s = set[0]; if(s && s.mine) s.p.firstChild.style.opacity = v ? 0 : ''; },
-          clear: function(){ run++; T = -1; clearTimeout(timer); box.classList.remove('ask'); set.forEach(function(s){ hide(s.n); hide(s.g); hide(s.p); }); },
+          clear: function(){ run++; T = -1; clearTimeout(timer); box.classList.remove('want'); set.forEach(function(s){ hide(s.n); hide(s.g); hide(s.p); }); },
           pause: function(v){ held = v; REST.hold(v); clearTimeout(timer); if(v){ onLand = null; } else if(T < 0 && auto() && !reduced) timer = setTimeout(beat, 900); },
           play: function(item, at, cb){
-            MINE = item; run++; T = -1; build(); fit(); box.classList.remove('ask');
+            MINE = item; run++; T = -1; build(); fit(); box.classList.remove('want');
             if(reduced){ still(); cb(); return; }
             onLand = cb; beat(); T = at; paint();
           }
@@ -6697,7 +7004,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     var key = VIEW.mode + LANG; if(h1.__k === key) return;
     var first = h1.__k === undefined; h1.__k = key;
     h1.setAttribute('aria-label', heroText());
-    if(first && key === 'idearu') return; /* эта версия уже в разметке — вход первого экрана не трогаем */
+    if(first && key === 'idea' + PAGE_LANG) return; /* эта версия уже в разметке — вход первого экрана не трогаем */
     var box = h1.querySelector('.h-main'), rows = HERO[VIEW.mode][LANG];
     box.className = 'h-main' + (animate ? ' sw' : '');
     box.innerHTML = rows.map(function(words, r){
@@ -6777,8 +7084,8 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   })();
 
   /* ═══ ОБСУДИТЬ ПРОЕКТ: быстрый запрос и бриф в три шага ═══
-     Ничего не отправляется само: собираем текст, человек читает его и сам открывает Telegram или почту.
-     Ответы живут только в памяти страницы — не в адресе, не в аналитике, не на сервере. */
+     Ничего не отправляется само: собираем текст, человек читает его, оставляет контакт и нажимает «Отправить» —
+     или сам открывает Telegram либо почту. До нажатия ответы живут только в памяти страницы. */
   var MAIL = 'rc@roch-art.com';
   var ASK = { from: '', kase: '', step: 1, pane: 'quick', sig: '', opener: null, pushed: false, begun: false, touchedSvc: false, touchedStage: false };
   var askBack = byId('askBack'), askBox = askBack.querySelector('.ask');
@@ -6870,12 +7177,12 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
   function syncOut(){ var m = val('akOut'); byId('akLong').hidden = !wire(byId('akOutTg'), byId('akOutMail'), m); }
   function pane(name, back){
     ASK.pane = name;
-    [['quick', 'akQuick'], ['form', 'akForm'], ['done', 'akDone']].forEach(function(p){ byId(p[1]).hidden = p[0] !== name; });
+    [['quick', 'akQuick'], ['form', 'akForm'], ['done', 'akDone'], ['sent', 'akSent']].forEach(function(p){ byId(p[1]).hidden = p[0] !== name; });
     var steps = askBack.querySelectorAll('.ak-step');
     Array.prototype.forEach.call(steps, function(s, i){ s.hidden = i !== ASK.step - 1; });
     byId('akPrev').hidden = ASK.step === 1;
     paintAsk(); note('');
-    var el = name === 'form' ? steps[ASK.step - 1] : byId(name === 'quick' ? 'akQuick' : 'akDone'), h = el.querySelector('h3');
+    var el = name === 'form' ? steps[ASK.step - 1] : byId({ quick: 'akQuick', done: 'akDone', sent: 'akSent' }[name]), h = el.querySelector('h3');
     el.classList.remove('ak-in', 'back'); void el.offsetWidth; el.classList.add('ak-in'); if(back) el.classList.add('back');
     askBox.setAttribute('aria-labelledby', (h.id = h.id || 'akH' + name + ASK.step));
     askBox.scrollTop = 0;
@@ -6895,6 +7202,14 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       if(ASK.pushed) history.replaceState({ ask: 1 }, '', u); else if(location.hash === '#brief' && brief) return; else { history.pushState({ ask: 1 }, '', u); ASK.pushed = true; }
     }catch(e){}
   }
+  document.addEventListener('keydown', function(e){
+    var m = e.key === 'Tab' && document.querySelector('.modal-back.open'); if(!m) return;
+    var f = Array.prototype.filter.call(m.querySelectorAll('a[href],button,input,textarea,select'), function(x){ return !x.disabled && x.tabIndex >= 0 && x.offsetParent; });
+    if(!f.length) return; var a = document.activeElement, i = f.indexOf(a);
+    /* из группы переключателей Tab выходит целиком: край — первый или последний её пункт */
+    function same(x, y){ return x === y || x.type === 'radio' && y.type === 'radio' && x.name === y.name; }
+    if(i < 0 || same(a, e.shiftKey ? f[0] : f[f.length - 1])){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
+  });
   function openAsk(s, from, kase){
     s = s === 'rec' ? recSvc() : s;
     if(kase) ASK.kase = kase;
@@ -6937,6 +7252,34 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     var ok = !!val(id), f = byId(id); byId(errId).textContent = ok ? '' : say(text);
     if(ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); f.focus(); }
     return ok;
+  }
+  /* ── отправка с сайта. Контакт общий для быстрого запроса и брифа; правила те же, что на сервере ── */
+  var SEND = { id: '', sig: '', busy: false };
+  function contactOk(v){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || /^(https?:\/\/)?(t\.me\/|telegram\.me\/|@)?[a-z][a-z0-9_]{3,31}\/?$/i.test(v)
+      || (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 8 && v.replace(/\D/g, '').length <= 15);
+  }
+  function sendErr(k, tx){ byId('ak' + k + 'CE').textContent = tx; byId(k === 'Q' ? 'akTg' : 'akOutTg').classList.toggle('ak-alt', !!tx && !SEND.fix); }
+  function sendMsg(k){
+    if(SEND.busy) return;
+    var f = byId('ak' + k + 'C'), c = f.value.trim(), b = byId('ak' + k + 'Send'), en = LANG === 'en';
+    var tx = k === 'Q' ? quickMsg(radio('akQ'), val('akText'), ASK.kase) : val('akOut');
+    SEND.fix = true; sendErr(k, '');
+    if(!contactOk(c)){ f.setAttribute('aria-invalid', 'true'); sendErr(k, c ? (en ? 'I can’t reply to this. Leave a @username, an email or a phone number.' : 'Сюда не получится ответить. Напишите @ник, почту или телефон.') : (en ? 'Leave a @username or an email so I can reply.' : 'Оставьте @ник или почту, чтобы я смог ответить.')); f.focus(); return; }
+    if(!tx){ sendErr(k, en ? 'The message is empty. Write a few words.' : 'Сообщение пустое. Напишите пару слов.'); byId('akOut').focus(); return; }
+    SEND.fix = false; f.removeAttribute('aria-invalid');
+    /* одно сообщение — один номер: повторное нажатие после обрыва не пришлёт его дважды */
+    if(SEND.sig !== tx + c){ SEND.sig = tx + c; SEND.id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); }
+    var lb = b.querySelector('.oc-txt'), was = lb.textContent; SEND.busy = true; b.setAttribute('aria-busy', 'true'); lb.textContent = en ? 'Sending…' : 'Отправляю…';
+    var ab = window.AbortController ? new AbortController() : null, tm = setTimeout(function(){ if(ab) ab.abort(); }, 15000);
+    var end = function(){ clearTimeout(tm); SEND.busy = false; b.removeAttribute('aria-busy'); lb.textContent = was; };
+    var fail = function(why){ end(); sendErr(k, why === 'capped' ? (en ? 'Too many messages in a row. Open Telegram: the text is ready there.' : 'Слишком много отправок подряд. Откройте Telegram, текст там уже готов.') : (en ? 'It didn’t go through. Your text is safe: try again or open it in Telegram.' : 'Не отправилось. Текст цел: попробуйте ещё раз или откройте его в Telegram.')); };
+    fetch(API_BASE + '/api/vibe-brief', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ab ? ab.signal : undefined,
+      body: JSON.stringify({ id: SEND.id, text: tx, contact: c, svc: radio(k === 'Q' ? 'akQ' : 'akS'), stage: k === 'Q' ? VIEW.mode : radio('akStage'), lang: LANG, src: SRC, site: byId('akSite').value })
+    }).then(function(r){ return r.json().catch(function(){ return {}; }); }).then(function(j){
+      if(!j.ok) return fail(j.reason);
+      end(); SEND.from = ASK.pane; byId('akSentTo').textContent = c; if(askOpen()) pane('sent');
+    }, function(){ fail(''); });
   }
   function sigOf(){ return LANG + '\u0001' + briefMsg(); }
   function nextStep(){
@@ -6988,6 +7331,14 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
       setRadio('akStage', VIEW.mode); setRadio('akS', recSvc()); setRadio('akWhen', 'flex'); pane('form', true);
     });
     byId('akOut').addEventListener('input', syncOut);
+    ['Q', 'O'].forEach(function(k){
+      var f = byId('ak' + k + 'C');
+      f.addEventListener('input', function(){ byId(k === 'Q' ? 'akOC' : 'akQC').value = f.value; f.removeAttribute('aria-invalid'); SEND.fix = true; sendErr(k, ''); });
+      f.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); sendMsg(k); } });
+      byId('ak' + k + 'Send').addEventListener('click', function(){ sendMsg(k); });
+    });
+    byId('akSentOk').addEventListener('click', function(){ closeAsk(); });
+    byId('akSentFix').addEventListener('click', function(){ var k = SEND.from === 'quick' ? 'Q' : 'O'; pane(SEND.from || 'done', true); setTimeout(function(){ byId('ak' + k + 'C').focus(); byId('ak' + k + 'C').select(); }, 90); });
     byId('akCopy').addEventListener('click', function(){ copyText(quickMsg(radio('akQ'), val('akText'), ASK.kase)); });
     byId('akOutCopy').addEventListener('click', function(){ copyText(val('akOut'), byId('akOut')); });
     [['akTg', function(){ return quickMsg(radio('akQ'), val('akText'), ASK.kase); }], ['akMail', function(){ return quickMsg(radio('akQ'), val('akText'), ASK.kase); }], ['akOutTg', function(){ return val('akOut'); }], ['akOutMail', function(){ return val('akOut'); }]].forEach(function(p){
@@ -7011,7 +7362,7 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
     });
     pullClose(askBox, closeAsk);
   })();
-  function askDirty(){ return ASK.pane !== 'quick' && !!(val('akDesc') || val('akTask')) || !!val('akText') && byId('akText').value !== ASK.mine; }
+  function askDirty(){ if(ASK.pane === 'sent') return false; return ASK.pane !== 'quick' && !!(val('akDesc') || val('akTask')) || !!val('akText') && byId('akText').value !== ASK.mine; }
   /* клавиатура телефона: лист поднимается над ней и ужимается по видимой высоте, поэтому поле и кнопка не прячутся */
   function fitKb(){
     var v = window.visualViewport; if(!v || !askOpen()) return;
