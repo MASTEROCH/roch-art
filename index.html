@@ -32,7 +32,8 @@
 {"@type":"Offer","name":"Запуск с AppHUB","priceSpecification":{"@type":"PriceSpecification","minPrice":"5500","priceCurrency":"USD"},"description":"Первая рабочая версия сервиса. От 2 недель по согласованному плану."}]}
 ]}
 </script>
-<script>(function(){var d=document,l='ru',m='sketch';try{l=localStorage.getItem('roch_lang')==='en'?'en':'ru'}catch(e){}if(/[?&]lang=en/.test(location.search))l='en';if(/[?&]lang=ru/.test(location.search))l='ru';if(/[?&]mode=product/.test(location.search))m='before';[m,'after'].forEach(function(k){var x=d.createElement('link');x.rel='preload';x.as='image';x.href='assets/hero/lens-'+k+'-'+l+'.webp?v=1';d.head.appendChild(x)})})();</script>
+<link rel="preload" as="image" href="assets/hero/roch-back-1120.webp" media="(max-width:1023.98px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/hero/roch-back-1344.webp" media="(min-width:1024px)" fetchpriority="high">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -127,6 +128,9 @@ h2{font-size:clamp(27px,7.4vw,38px);margin-bottom:12px}
 }
 /* перелив — 4 прохода (18 с) и покой: background-position перерисовывает текст каждый кадр, вечный перелив стоил
    ~3 % главного потока телефона у верха страницы; возврат в покой — тот же, что при каждом перезапуске цикла */
+.calm .orb,.calm .pcl,.calm .mh-br,.calm .mh-c > i,.calm .mh-you::after,.calm .hl em,.calm .grad{animation-play-state:paused!important}
+/* палец: три облака по 60 % экрана не ползут, движение даёт сияние */
+@media (pointer:coarse){ .orb{animation:none!important} }
 @keyframes shimmer{0%{background-position:0% 0}100%{background-position:250% 0}}
 section{padding:64px 0;position:relative;scroll-margin-top:80px}
 p.lead{color:var(--text2);font-size:17px;font-weight:500;max-width:46ch}
@@ -148,9 +152,10 @@ p.lead b{color:var(--text);font-weight:700}
 
 /* ============ EDGE SCRIM (низ) — контент не просвечивает под home-индикатором ============ */
 .edge-scrim{position:fixed;left:0;right:0;z-index:49;pointer-events:none}
+.edge-scrim.bot.on{opacity:1} /* нижняя тень нужна только под плашкой: на первом экране она гасила главную кнопку */
 /* мягкое затухание (Роч 29.10: «тень криво наложена полоской»): было 40 px с обрывом .96→.55→0 — читалось
    полосой с краем. Теперь выше и по кривой ease-out в десять точек: края не видно, глаз видит только, что низ темнеет. */
-.edge-scrim.bot{bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 110px);
+.edge-scrim.bot{opacity:0;transition:opacity .4s var(--ease);bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 110px);
   background:linear-gradient(0deg,
     rgba(5,7,6,.9) 0%, rgba(5,7,6,.86) 10%, rgba(5,7,6,.78) 20%, rgba(5,7,6,.66) 30%, rgba(5,7,6,.52) 40%,
     rgba(5,7,6,.38) 50%, rgba(5,7,6,.25) 60%, rgba(5,7,6,.14) 70%, rgba(5,7,6,.06) 82%, rgba(5,7,6,0) 100%)}
@@ -1133,18 +1138,7 @@ footer .eco-h{margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.
 .bz-cta .btn.sec{font-size:15px}
 .bz-cta .btn .ico{width:18px;height:18px}
 /* Первый экран — суть за три секунды (Роч 29.10): кому, что получите, сколько стоит, живые продукты.
-   Маршрут из трёх ступеней с ценами: первая горит — на неё ведёт главная кнопка. */
-.hr-route{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:520px}
-.hr-st{position:relative;display:flex;flex-direction:column;gap:1px;min-width:0;padding:10px 11px 11px;border-radius:16px;
-  background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.hr-st + .hr-st::before{content:'';position:absolute;left:-8px;top:50%;width:8px;height:1.5px;background:rgba(212,255,79,.4)}
-.hr-st small{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);white-space:nowrap}
-.hr-st b{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--text2)}
-.hr-st span{margin-top:3px;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
-.hr-st.on{background:rgba(212,255,79,.08);box-shadow:inset 0 0 0 1px rgba(212,255,79,.5),0 12px 30px -14px rgba(212,255,79,.45)}
-.hr-st.on b{color:var(--text)}
-.hr-st.on span{color:var(--lime)}
-@media (max-width:359px){ .hr-route{gap:6px} .hr-st{padding:9px 8px 10px} .hr-st + .hr-st::before{left:-6px;width:6px} .hr-st small{font-size:9.5px;letter-spacing:.04em} .hr-st b{font-size:13px} .hr-st span{font-size:17px} }
+   */
 /* Ролики проектов кольцами «сторис»: касание открывает тот же просмотрщик, что в «Работах» */
 .hr-reels{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px}
 .hr-avas{display:flex;padding-left:7px}
@@ -1163,19 +1157,12 @@ footer .eco-h{margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.
 /* кто это — лицо, имя и заслуги на первом экране (Роч 29.10: «делай понятнее, кто я такой»): строка-шифр
    «❯ ROCH 0→1 · креативный директор» человеку со стороны ничего не говорила */
 .hr-id{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.hr-face{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;
-  box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--lime),0 0 18px rgba(212,255,79,.35)}
 .hr-id b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--text)}
 .hr-id span{display:block;margin-top:3px;font-size:12.5px;font-weight:600;line-height:1.35;color:var(--text2)}
-.hr-st span{margin-top:auto;padding-top:4px} /* цены на одной линии, даже когда подпись в две строки */
-.hr-st em{font-style:normal;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--text3)}
-@media (max-width:359px){ .hr-id span{font-size:11.5px} .hr-st em{font-size:10.5px} }
+@media (max-width:359px){ .hr-id span{font-size:11.5px} }
 /* «Кто» → портфолио дизайнера (Роч 29.10): заметная кнопка под фактами, а не чип в ряду ссылок */
 .me-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;width:100%;max-width:440px;min-height:56px}
 .me-cta .ico{width:18px;height:18px}
-.bz-under{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:600;color:var(--text3)}
-.bz-under span{display:inline-flex;align-items:center;gap:7px}
-.bz-under span::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 7px rgba(212,255,79,.85)}
 
 /* ---- ДО/ПОСЛЕ: идея на словах → продукт (механика — из index) ---- */
 .morph-badge.b0{color:var(--text2);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
@@ -1546,13 +1533,11 @@ footer .eco-h{margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.
   .bz-hero{display:grid;grid-template-columns:1.12fr .88fr;column-gap:60px;align-items:center;padding:52px 0 20px;
     grid-template-areas:"top visual" "code visual" "head visual" "lead visual" "route visual" "cta visual" "reels visual" "under visual" "bot visual";
     grid-template-rows:1fr repeat(7,auto) 1fr}
-  .bz-hero .hr-route{grid-area:route;margin-top:22px}
   .bz-hero .hr-reels{grid-area:reels;margin-top:20px}
   .bz-hero .hr-id{grid-area:code;align-self:end;margin-bottom:6px}
   .bz-hero h1{grid-area:head;margin:0}
   .bz-hero .lead{grid-area:lead;max-width:600px;margin-top:18px}
   .bz-hero .bz-cta{grid-area:cta;margin-top:26px}
-  .bz-hero .bz-under{grid-area:under}
   .bz-hero .bz-morph{grid-area:visual;margin-top:0;align-self:center}
   .bz-morph .morph-stage{height:640px}
   .bz-morph .morph-nav{width:42px;height:42px;top:50%}
@@ -1643,7 +1628,7 @@ footer .eco-h{margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.
 .au-cv{position:absolute;z-index:-1;top:-120px;left:50%;width:100vw;height:min(calc(100svh + 120px),980px);
   transform:translateX(-50%);display:block;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease);
   -webkit-mask-image:linear-gradient(#000 22%,rgba(0,0,0,.4) 46%,transparent 70%);mask-image:linear-gradient(#000 22%,rgba(0,0,0,.4) 46%,transparent 70%)}
-.au-cv.on{opacity:1}
+.au-cv.on{opacity:.8}
 /* word-spring (type.js): слова заголовка выпрыгивают пружиной из-под маски, акцент — последним */
 .ws-m{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .08em .2em;margin:-.14em -.08em -.2em}
 .ws-w{display:inline-block;transform-origin:50% 100%}
@@ -1955,14 +1940,6 @@ html[lang="en"] .bz-hero h1{font-size:clamp(26px,8vw,50px)}
 .h-main.sw .w i{animation-duration:.72s}
 .bz-hero .h-main.sw .hl::before{animation-delay:.5s}
 .hr-micro{margin-top:12px;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--text2)}
-.hr-st{transition:background .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--spring)}
-.hr-st b,.hr-st span{transition:color .35s var(--ease)}
-.hr-hit{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hr-st:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){ .hr-st:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(212,255,79,.4)} }
-.hr-st span{font-size:19px}
-@media (max-width:400px){ .hr-st{padding-left:9px;padding-right:6px} .hr-st span{font-size:16.5px} .hr-st small{letter-spacing:.03em} }
-@media (max-width:359px){ .hr-st span{font-size:14.5px} .hr-st small{font-size:9px;letter-spacing:.01em} .hr-st em{font-size:10px} }
 @media (min-width:1024px){
   .bz-hero{grid-template-areas:"top visual" "code visual" "mode visual" "head visual" "lead visual" "cta visual" "micro visual" "route visual" "reels visual" "under visual" "bot visual";
     grid-template-rows:1fr repeat(9,auto) 1fr;padding-top:36px}
@@ -2004,7 +1981,7 @@ html[lang="en"] .bz-hero h1{font-size:clamp(26px,8vw,50px)}
 /* ---- Behind ROCH ---- */
 .bh{display:grid;gap:22px}
 .bh-stage{position:relative;height:330px;border-radius:28px;overflow:hidden;cursor:pointer;outline-offset:4px;-webkit-tap-highlight-color:transparent;
-  background:radial-gradient(70% 60% at 50% 58%,rgba(212,255,79,.09),transparent 70%),linear-gradient(180deg,#0A0F0C,#060908);
+  background:radial-gradient(62% 20% at 50% 84%,rgba(205,232,170,.20),transparent 100%),radial-gradient(75% 62% at 50% 44%,rgba(120,170,90,.20),transparent 74%),linear-gradient(180deg,#0B110D,#0A0F0C);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.4)}
 .bh-stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .bh-t .sec-head{margin-bottom:16px}
@@ -2125,93 +2102,105 @@ button.r-alt{padding:0;min-height:32px;border:0;background:none;font-family:var(
 }
 @media (max-width:359px){ .ak-tri{grid-template-columns:1fr 1fr} .ak-opt{padding:9px 12px} .ak-opt span{font-size:14px} .ak-opt b{font-size:15px} }
 
-/* ═══ ПЕРВЫЙ ЭКРАН «ПОСМОТРИТЕ МОИМИ ГЛАЗАМИ» ═══
-   Телефон стоит в объёме, по нему ходит линза — взгляд Романа. Снаружи набросок владельца или обычное приложение, внутри — готовое решение.
-   Едут только transform; clip-path работает лишь те полсекунды, пока линза раскрывается на весь экран. */
-.bz-hero{--h1:clamp(39px,12vw,56px)}
-.bz-hero h1{position:relative;z-index:3;font-size:var(--h1);line-height:1;letter-spacing:-.045em;pointer-events:none}
+/* ═══ ПЕРВЫЙ ЭКРАН «ИЗ ГОЛОВЫ — В ТЕЛЕФОН» ═══
+   Записка с идеей уходит за голову Романа и выходит с другой стороны готовым продуктом. Контур вспыхивает, взгляд провожает телефон,
+   цвет экрана ложится на лицо. Карточки едут только transform/opacity; свет на портрете — шейдер, он рисует лишь во время события. */
+.bz-hero{--h1:clamp(36px,11.6vw,56px);--hw:clamp(330px,calc((100svh - 474px)*1.77),480px)}
+.bz-hero h1{position:relative;z-index:3;font-size:var(--h1);line-height:1;letter-spacing:-.045em}
 html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
-.ln{position:relative;z-index:2;--pw:250px;height:clamp(286px,calc(100svh - 452px),432px);margin:-92px -20px 0;perspective:1300px;perspective-origin:50% 42%;
-  touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:crosshair;
-  -webkit-mask-image:linear-gradient(transparent,#000 52px,#000 calc(100% - 46px),transparent calc(100% - 12px));mask-image:linear-gradient(transparent,#000 52px,#000 calc(100% - 46px),transparent calc(100% - 12px))}
-.ln::before{content:'';position:absolute;right:-30px;top:4%;width:360px;height:360px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(212,255,79,.3),rgba(123,224,168,.12) 55%,transparent)}
-.ln-cam{position:absolute;right:30px;top:50px;width:var(--pw);aspect-ratio:390/844;transform-style:preserve-3d;will-change:transform}
-.ln-tilt,.ln-ph{position:absolute;inset:0;transform-style:preserve-3d}
-.ln-tilt{transform:rotateX(calc(7deg + var(--ty,0deg))) rotateY(calc(-17deg + var(--tx,0deg))) rotateZ(3deg)}
-.ln-ph{animation:lnFloat 6.5s ease-in-out infinite alternate}
-.ln:not(.vis) .ln-ph,.ln:not(.vis) .ln-mk::after{animation-play-state:paused}
-@keyframes lnFloat{from{transform:translate3d(0,-5px,0) rotateY(-1.6deg)}to{transform:translate3d(0,6px,0) rotateY(1.8deg)}}
-/* корпус: две пластины по глубине дают настоящий торец */
-.ln-ph::before,.ln-ph::after{content:'';position:absolute;inset:-8px;border-radius:calc(var(--pw)*.15)}
-.ln-ph::before{transform:translateZ(-15px);background:linear-gradient(100deg,#dfff7a,#5d7a1f 14%,#141b12 40%,#0a0f0b);box-shadow:-34px 60px 80px -10px rgba(0,0,0,.72),0 0 90px rgba(212,255,79,.2)}
-.ln-ph::after{transform:translateZ(-1px);background:#0a0f0b;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.24),inset 0 0 0 4px #000}
-.ln-scr{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:calc(var(--pw)*.118);background:#EDE8DC;transform:translateZ(0)}
-.ln-scr img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-html[data-mode="product"] .ln-scr{background:#eef0f1}
-.ln-b{opacity:0;transition:opacity .12s linear}
-.ln-b.on{opacity:1}
-.ln-top{clip-path:circle(0 at 50% 50%);visibility:hidden}
-.ln-sh{position:absolute;left:0;top:0;width:var(--ld);height:var(--ld);border-radius:50%;background:radial-gradient(closest-side,rgba(10,16,10,.5) 62%,transparent)}
-.ln-g{position:absolute;left:0;top:0;z-index:3;width:var(--ld);height:var(--ld);will-change:transform;pointer-events:none}
-.ln{--ld:166px}
-.ln-eye{position:absolute;inset:0;overflow:hidden;border-radius:50%;background:rgba(6,13,9,.62);transform:translateZ(0)}
-.ln-eye img{position:absolute;left:0;top:0;width:var(--pw);height:auto;max-width:none;transform-origin:0 0;border-radius:calc(var(--pw)*.118);box-shadow:0 0 0 7px #0a0f0b,0 0 0 8.5px rgba(255,255,255,.2);will-change:transform}
-.ln-rim{position:absolute;inset:-3px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--lime),inset 0 0 0 4.5px rgba(8,14,8,.6),inset 0 14px 30px -8px rgba(255,255,255,.42),inset 0 -18px 34px -10px rgba(0,0,0,.6),0 0 34px rgba(212,255,79,.5),0 26px 44px -8px rgba(0,0,0,.6)}
-.ln-rim::after{content:'';position:absolute;left:17%;top:8%;width:34%;height:17%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,0));transform:rotate(-28deg);filter:blur(1px)}
-.ln-g,.ln-sh{opacity:0}
-.ln.lit .ln-g,.ln.lit .ln-sh{opacity:1}
-.ln.open .ln-g,.ln.open .ln-sh{opacity:0;transition:opacity .22s linear}
-/* место, где клиент спотыкается: янтарь → лайм, когда линза его нашла */
-.ln-mk{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#FFB347;box-shadow:0 0 0 4px rgba(255,179,71,.28);opacity:0;transform:scale(.4);transition:opacity .3s,transform .45s var(--spring),background .3s,box-shadow .3s}
-.ln-mk::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px #FFB347;animation:lnPing 1.9s var(--ease) infinite}
-.ln-mk:nth-of-type(2)::after{animation-delay:.35s}.ln-mk:nth-of-type(3)::after{animation-delay:.7s}
-@keyframes lnPing{from{transform:scale(1);opacity:.9}to{transform:scale(2.7);opacity:0}}
-html[data-mode="product"] .ln-mk{opacity:1;transform:none}
-.ln-mk.ok{background:#3f8f3a;box-shadow:0 0 0 4px rgba(63,143,58,.22)}
-.ln-mk.ok::after{animation:none;box-shadow:none;border-radius:0;inset:auto;left:7px;top:4px;width:5px;height:9px;border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(42deg)}
-/* реплика Романа */
-.ln-note{position:absolute;z-index:5;left:20px;right:20px;bottom:46px;display:grid;grid-template-columns:36px 1fr auto;align-items:center;column-gap:11px;padding:10px 15px 10px 11px;border-radius:22px;pointer-events:none;
-  background:rgba(9,16,11,.93);box-shadow:inset 0 0 0 1px rgba(212,255,79,.36),0 18px 40px rgba(0,0,0,.5);opacity:0;transition:opacity .35s var(--ease)}
-.ln.lit .ln-note{opacity:1}
-.ln-note img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1.5px var(--lime)}
-.ln-note b{display:none}
-.ln-note i{display:grid;gap:4px}
-.ln-note i u{width:4px;height:9px;border-radius:9px;background:rgba(255,255,255,.2);transition:background .3s}
-.ln-note i u.on{background:var(--lime)}
-.ln-note span{display:block;min-height:2.56em;align-content:center;font-size:14.5px;font-weight:700;line-height:1.28;letter-spacing:-.01em;color:var(--text)}
-.ln-cap{position:absolute;z-index:5;left:20px;bottom:0;font-size:11.5px;font-weight:600;color:var(--text2);display:none}
+.mh{position:absolute;z-index:1;left:50%;top:0;width:100vw;margin-left:-50vw;height:calc(var(--hw)*.9);pointer-events:none;-webkit-user-select:none;user-select:none}
+.mh-hit{position:absolute;inset:0;pointer-events:auto;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mh-halo{position:absolute;left:calc(var(--ix,0px) + var(--hw)*.56);top:calc(var(--iy,0px) + var(--hw)*.33);width:calc(var(--hw)*1.36);height:calc(var(--hw)*1.36);margin:calc(var(--hw)*-.68) 0 0 calc(var(--hw)*-.68);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(176,232,52,.36),rgba(96,160,38,.19) 32%,rgba(28,74,38,.08) 62%,transparent);opacity:calc(.68 + var(--fl,0)*.26);transform:scale(calc(1 + var(--fl,0)*.07));transition:none}
+.mh-me{position:absolute;z-index:4;left:var(--ix,0px);top:var(--iy,0px);width:var(--hw);aspect-ratio:1344/1240;
+  -webkit-mask-image:linear-gradient(#000 56%,rgba(0,0,0,.5) 74%,transparent 92%);mask-image:linear-gradient(#000 56%,rgba(0,0,0,.5) 74%,transparent 92%)}
+.mh-br{position:absolute;inset:0;transform-origin:50% 90%;animation:mhBreath 5.6s ease-in-out infinite alternate}
+@keyframes mhBreath{from{transform:none}to{transform:translate3d(0,-2px,0) scale(1.008)}}
+.mh-br img,.mh-br canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.mh-br img{opacity:0;animation:mhIn .9s var(--ease) 1.1s forwards}
+.mh.gl .mh-br img{animation:none;visibility:hidden}
+@keyframes mhIn{to{opacity:1}}
+.mh:not(.vis) *{animation-play-state:paused}
+/* карточка: место задаёт скрипт, покачивание — внутри */
+.mh-c{position:absolute;left:0;top:0;will-change:transform,opacity;visibility:hidden}
+.mh-c > i{display:block;font-style:normal}.mh-c.on > i{animation:mhFloat 4.6s ease-in-out infinite alternate}
+@keyframes mhFloat{from{transform:translate3d(0,-3px,0) rotate(-.7deg)}to{transform:translate3d(0,4px,0) rotate(.9deg)}}
+.mh-n{width:var(--nw,92px)}
+.mh-n img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.mh-p{width:var(--pw,112px)}
+.mh-ph{position:relative;aspect-ratio:390/844;border-radius:calc(var(--pw)*.135);background:#070a08;
+  box-shadow:0 0 0 calc(var(--pw)*.022) #0a0e0b,0 0 0 calc(var(--pw)*.022 + 1.5px) #5b665d,0 0 0 calc(var(--pw)*.022 + 2.5px) #1a211c,0 0 60px -6px var(--pc,#D4FF4F),0 34px 50px -14px rgba(0,0,0,.9)}
+.mh-ph > span{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.mh-ph img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.mh-ph > span::after{content:'';position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.14),transparent 26%)}
+/* имя продукта или правка — под телефоном, экран ничего не закрывает */
+.mh-tg{position:absolute;left:50%;top:100%;margin-top:calc(var(--pw)*.075 + 3px);transform:translateX(-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;
+  font-size:12px;font-weight:800;letter-spacing:-.015em;line-height:1.15;color:#fff}
+.mh-tg::before{content:'';flex:none;width:7px;height:7px;border-radius:50%;background:var(--pc);box-shadow:0 0 10px var(--pc)}
+/* то место на экране, которое отвечает записке или вопросу */
+.mh-sp{position:absolute;border-radius:calc(var(--pw)*.07);opacity:0;transform:scale(1.25);transition:opacity .35s var(--ease),transform .6s var(--spring);
+  box-shadow:0 0 0 max(1.5px,calc(var(--pw)*.012)) var(--lime),0 0 0 calc(var(--pw)*.012 + 2.5px) rgba(6,12,6,.5),0 0 calc(var(--pw)*.13) calc(var(--pw)*.02) rgba(212,255,79,.75)}
+.mh-p.in .mh-sp{opacity:1;transform:none;transition-delay:.15s}
+.mh-tg{flex-wrap:nowrap}.mh-tg span{display:block}.mh-tg small{display:block;margin-top:2px;font-size:.86em;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.74)}.mh-tg::before{align-self:flex-start;margin-top:.3em}
+/* «Ваша идея?»: чистая записка и место под телефон. Человек пишет своё, и оно выходит из-за головы приложением — assets/js/mine.js */
+@font-face{font-family:RochHand;font-weight:400 700;font-display:swap;src:url(assets/fonts/caveat-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:RochHand;font-weight:400 700;font-display:swap;src:url(assets/fonts/caveat-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+.mh-you{position:relative}.mh-you::after{content:'';position:absolute;left:56%;top:38%;width:max(1.5px,calc(var(--nw)*.016));height:17%;border-radius:2px;background:#5c8a00}.mh-c.on .mh-you::after{animation:caretBlink 1.06s steps(1) infinite}
+.mh-ph.em{background:rgba(212,255,79,.05);box-shadow:none;border:max(1.5px,calc(var(--pw)*.013)) dashed rgba(212,255,79,.6);display:grid;place-items:center}
+.mh-ph.em svg{width:46%;height:auto;overflow:visible;fill:none;stroke:var(--lime);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.mh-pap{position:relative;width:var(--nw);height:calc(var(--nw)*1.088);filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.mh-pap::before{content:'';position:absolute;left:5.2%;right:5.9%;top:4.8%;bottom:3.9%;background:radial-gradient(120% 90% at 18% 0,rgba(255,255,255,.75),transparent 60%),linear-gradient(172deg,#fdfaf0,#f4edd9 62%,#e6dabb)}
+.mh-pap::after{content:'';position:absolute;left:33%;top:0;width:34%;height:11.5%;transform:rotate(1.8deg);background:rgba(205,247,72,.92)}
+.mh-pap span{position:absolute;left:12%;right:9%;top:17%;bottom:7%;display:flex;align-items:center;font-family:RochHand,"Segoe Print",cursive;font-weight:700;line-height:1.02;color:#1f2f4a;overflow-wrap:anywhere}
+.mh-w{position:absolute;z-index:8;pointer-events:auto;left:0;top:0;display:flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:#0B1409;font:800 12px/1 var(--font);letter-spacing:-.025em;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .5s var(--ease);-webkit-tap-highlight-color:transparent}
+.mh.lit .mh-w{opacity:1;visibility:visible}html[data-mode="product"] .mh-w{display:none}
+.mh-w span{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 8px;border-radius:99px;background:var(--lime);box-shadow:0 6px 16px -4px rgba(0,0,0,.6),0 0 18px -4px rgba(212,255,79,.7);transition:transform .3s var(--spring)}
+.mh-w svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mh-w:active span{transform:scale(.95)}.mh-w:focus-visible{outline:none}.mh-w:focus-visible span{outline:2px solid #fff;outline-offset:3px}
+.mh.ask .mh-w span{animation:mhAsk 1.5s ease-in-out 3}@keyframes mhAsk{50%{transform:scale(1.07);box-shadow:0 6px 16px -4px rgba(0,0,0,.6),0 0 0 7px rgba(212,255,79,.18),0 0 30px rgba(212,255,79,.8)}}
+.mh-o{position:absolute;z-index:8;pointer-events:auto;left:0;top:0;border:0;padding:0;background:none;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent}.mh-o[hidden]{display:none}.mh-o:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
+/* «Есть продукт»: слева вопрос, с которым клиент уходит, справа экран, где на него уже отвечено */
+.mh-q{position:relative;display:grid;align-items:center;min-height:calc(var(--nw)*.72);padding:calc(var(--nw)*.1) calc(var(--nw)*.11);border-radius:calc(var(--nw)*.17) calc(var(--nw)*.17) calc(var(--nw)*.17) calc(var(--nw)*.04);
+  font-size:calc(var(--nw)*.156);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:#131a10;background:linear-gradient(165deg,#fff,#e6ecdf);box-shadow:0 0 0 1px rgba(10,16,10,.3),0 14px 26px -8px rgba(0,0,0,.7)}
+.mh-q::after{content:'';position:absolute;right:calc(var(--nw)*-.05);top:calc(var(--nw)*-.05);width:calc(var(--nw)*.15);height:calc(var(--nw)*.15);border-radius:50%;background:#FFB347;box-shadow:0 0 0 3px #0b120d,0 0 14px rgba(255,179,71,.8)}
+/* строка имени лежит на пальто, под подбородком */
+.bz-hero .hr-id{position:relative;z-index:5;display:block;margin:0 0 9px;font-size:13px;font-weight:600;line-height:1.35;color:var(--text2);white-space:nowrap}
+.bz-hero .hr-id b{display:inline;font-size:inherit;font-weight:800;color:var(--text)}
+.bz-hero .hr-id span{display:inline;font:inherit;color:inherit}
+.bz-hero .hr-id b::after{content:' · ';font-weight:600;color:var(--text2)}
 @media (max-width:1023.98px){
-  .bz-hero{display:flex;flex-direction:column;padding-top:20px}
+  .bz-hero{display:flex;flex-direction:column;padding-top:calc(var(--hw)*.572 - 17px)}
+  .bz-hero .hr-id b,.bz-hero .hr-id span:not(.hr-x){display:block}.bz-hero .hr-id b::after{content:none}
   .bz-hero > *{flex:none}
-  .bz-hero .h-main{filter:drop-shadow(0 1px 9px rgba(4,9,6,.6))}
-  .bz-hero .hr-id{margin-bottom:12px}
-  .bz-hero .hr-face{width:40px;height:40px}
-  .bz-hero .hr-mode{max-width:none;margin-bottom:16px}
-  .bz-hero .bz-cta{order:1;position:relative;z-index:4;margin-top:-34px}
+  .mh-halo{opacity:calc(.5 + var(--fl,0)*.26)}
+  .bz-hero .hr-id .hr-x{display:none}
+  .bz-hero .hr-mode{position:relative;z-index:5;max-width:none;margin-bottom:13px;padding:3px;background:rgba(8,13,10,.82);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+  .bz-hero .hm-thumb{left:3px;top:3px;bottom:3px;width:calc(50% - 3px)}
+  .bz-hero .hm-b{min-height:44px}
+  .bz-hero .h-main{filter:drop-shadow(0 1px 10px rgba(4,8,6,.75))}
+  .bz-hero .bz-cta{position:relative;z-index:4;order:1;margin-top:16px}
   .bz-hero .lead{order:2;margin-top:22px}
   .bz-hero .hr-micro{order:3}
-  .bz-hero .hr-route{order:4}
-  .bz-hero .bz-under{order:5}
 }
-@media (max-width:359.98px){ html[lang="en"] .hr-st span{font-size:13px;letter-spacing:-.04em} html[lang="en"] .hr-st{padding-left:7px;padding-right:4px} }
-@media (max-width:374.98px){ .ln{--pw:212px;--ld:142px} .ln-note span{font-size:13.5px} }
-@media (min-width:600px) and (max-width:1023.98px){ .bz-hero{--h1:66px} .ln{--pw:268px;--ld:180px;height:520px;margin:-222px -104px 0 -20px} .ln-cam{right:26px} .ln-note{right:auto;width:330px} .ln-note span{font-size:16px} }
+/* низкий экран (iPhone SE, телефон с открытыми панелями браузера): сцена и заголовок меньше, чтобы кнопка осталась на виду */
+@media (max-width:599.98px) and (max-height:620px){ .bz-hero{--h1:clamp(31px,9.7vw,40px);--hw:clamp(238px,calc((100svh - 424px)*1.77),330px)} }
+@media (min-width:600px) and (max-width:1023.98px){ .bz-hero{--h1:66px;--hw:clamp(520px,calc((100svh - 480px)*1.5),700px)} .bz-hero .hr-mode{max-width:400px} .mh-tg{font-size:16px} }
 @media (min-width:1024px){
-  .bz-hero{--h1:clamp(58px,min(6vw,10vh),88px);grid-template-columns:1.08fr .92fr;column-gap:24px;padding:24px 0 10px;
+  .bz-hero{--h1:clamp(58px,min(6vw,10vh),88px);--hw:clamp(600px,calc((100svh - 176px)*1.084),860px);grid-template-columns:1.06fr .94fr;column-gap:24px;padding:24px 0 10px;
     grid-template-areas:"top visual" "code visual" "mode visual" "head visual" "lead visual" "cta visual" "micro visual" "route visual" "under visual" "bot visual";grid-template-rows:1fr repeat(8,auto) 1fr}
+  .bz-hero > :not(.au-cv):not(.mh):not(.sr){position:relative;z-index:3}
   .bz-hero .lead{max-width:540px}
-  .ln{grid-area:visual;align-self:center;--pw:clamp(262px,34vh,336px);--ld:calc(var(--pw)*.7);height:calc(var(--pw)*2.164 + 44px);margin:0 -40px 0 0;-webkit-mask-image:none;mask-image:none}
-  .ln::before{right:0;top:12%;width:560px;height:560px}
-  .ln-cam{right:74px;top:20px}
-  .ln-cap{display:block;left:auto;right:calc(74px + var(--pw) + 26px);bottom:auto;top:56px;width:112px;line-height:1.35;text-align:right}
-  .ln-note{left:0;right:auto;bottom:auto;top:0;width:236px;grid-template-columns:30px 1fr auto;column-gap:9px;row-gap:9px;padding:14px 16px 15px 14px;border-radius:22px 22px 6px 22px;will-change:transform}
-  .ln-note img{width:30px;height:30px}
-  .ln-note b{display:block;font-size:13px;font-weight:800;color:var(--lime)}
-  .ln-note i{display:flex}.ln-note i u{width:13px;height:3px}
-  .ln-note span{grid-column:1/-1;min-height:0;font-size:16.5px}
+  .bz-hero .hr-id,.bz-hero h1{pointer-events:none} /* записка и её кнопка стоят над текстовой колонкой */
+  .bz-hero .mh{grid-area:visual;align-self:start;margin-top:clamp(0px,4.6vh,56px)!important;position:relative;z-index:1;left:auto;top:auto;width:auto;margin:0;height:calc(var(--hw)*.9)}
+  .bz-hero .hr-id{margin-bottom:0;font-size:13.5px;line-height:1.5}
+  .bz-hero .hr-id b{display:block;font-size:17px}
+  .bz-hero .hr-id b::after{content:none}
+  .mh-tg{font-size:17px;gap:9px}
+  .mh-w{font-size:14.5px}.mh-w span{height:38px;padding:0 16px 0 13px;gap:7px}.mh-w svg{width:15px;height:15px}
+  .mh-w:hover span{transform:translateY(-2px) scale(1.03)}
 }
-@media (min-width:1024px) and (max-width:1279.98px){ .bz-hero .lead,.bz-hero .bz-cta{max-width:384px} .ln-note{width:186px} .ln-note span{font-size:15px} }
-@media (prefers-reduced-motion:reduce){ .ln-ph,.ln-mk::after{animation:none} .ln.open .ln-g{transition:none} }
+@media (min-width:1024px) and (max-width:1279.98px){ .bz-hero .lead,.bz-hero .bz-cta{max-width:430px} .bz-hero .hr-id .hr-x{display:none} .bz-hero .hr-mode{max-width:280px} }
+@media (prefers-reduced-motion:reduce){ .mh-br,.mh-c > i{animation:none} .mh-br img{animation:none;opacity:1} .mh.ask .mh-w span,.mh-you::after{animation:none} }
 
 /* ---- «Три строки → экраны»: прежний аттракцион первого экрана получил своё место ---- */
 #ideas{padding-top:40px}
@@ -2258,10 +2247,15 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
 <main>
 <!-- ============ HERO ============ -->
 <section class="hero bz-hero">
-  <div class="hr-id boot d2">
-    <img class="hr-face" src="assets/roch-ava.webp" width="384" height="384" alt="Роман Чернявский">
-    <div><b>Роман Чернявский · ROCH</b><span>Продуктовый стратег · Креативный директор&nbsp;· Сооснователь AppHUB</span></div>
+  <!-- из головы — в телефон: записка с идеей уходит за голову и выходит готовым продуктом. Логика — mind() в скрипте -->
+  <div class="mh" id="mind">
+    <i class="mh-halo" aria-hidden="true"></i>
+    <div class="mh-me"><div class="mh-br"><picture><source media="(min-width:1024px)" srcset="assets/hero/roch-back-1344.webp"><img id="mhImg" src="assets/hero/roch-back-1120.webp" width="1344" height="1240" fetchpriority="high" alt="Роман Чернявский, основатель ROCH"></picture></div></div>
+    <div class="mh-hit" aria-hidden="true"></div>
+    <button type="button" class="mh-w" id="mhW" aria-haspopup="dialog"><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.7-3.2 7.6-7.6a1.4 1.4 0 0 1 2 0l.5.5a1.4 1.4 0 0 1 0 2l-7.6 7.6z"/></svg><i id="mhWt" style="font-style:normal" data-noi18n>Своя идея</i></span></button>
+    <button type="button" class="mh-o" id="mhO" aria-haspopup="dialog" hidden data-noi18n></button>
   </div>
+  <p class="hr-id boot d2"><b>Роман Чернявский</b><span>Продуктовый стратег</span><span class="hr-x"> · Креативный директор · Сооснователь AppHUB</span></p>
   <!-- задача посетителя: одна развилка на всю страницу. Логика — setMode() в скрипте -->
   <div class="hr-mode boot d2" id="hrMode" role="group" aria-label="Что у вас есть">
     <i class="hm-thumb" aria-hidden="true"></i>
@@ -2272,17 +2266,6 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
   <h1 id="bzH1" aria-label="От идеи до прототипа за 3 дня.">
     <span class="h-main" aria-hidden="true"><span class="w"><i>От</i></span>&nbsp;<span class="w"><i>идеи</i></span><br><span class="w"><i>до</i></span>&nbsp;<span class="w"><i>прототипа</i></span><br><span class="w"><i><span class="hl"><em>за&nbsp;3&nbsp;дня.</em></span></i></span></span>
   </h1>
-  <!-- линза: снаружи набросок или обычное приложение, внутри — готовое решение. Логика — lens() в скрипте -->
-  <div class="ln boot d3" id="lens" role="img" aria-label="Набросок приложения для записи под линзой превращается в готовый экран">
-    <div class="ln-cam"><div class="ln-tilt"><div class="ln-ph">
-      <div class="ln-scr"><img class="ln-b" data-k="sketch" alt="" width="780" height="1688" decoding="async"><img class="ln-b" data-k="before" alt="" width="780" height="1688" decoding="async">
-        <i class="ln-mk" style="left:86%;top:41.4%"></i><i class="ln-mk" style="left:86%;top:58.6%"></i><i class="ln-mk" style="left:86%;top:82%"></i>
-        <div class="ln-sh"></div><img class="ln-top" alt="" width="780" height="1688" decoding="async"></div>
-      <div class="ln-g"><div class="ln-eye"><img alt="" width="780" height="1688" decoding="async"></div><div class="ln-rim"></div></div>
-    </div></div></div>
-    <div class="ln-note"><img src="assets/roch-ava.webp" width="384" height="384" alt=""><b>ROCH видит</b><span data-noi18n></span><i><u></u><u></u><u></u></i></div>
-    <p class="ln-cap">Учебный пример. Ведите линзу сами</p>
-  </div>
   <p class="lead boot d2" data-md="lead">Расскажите, что хотите запустить. Я помогу выбрать главный сценарий и соберу до пяти связанных экранов. Вы сможете показать их будущим клиентам на телефоне ещё до разработки.</p>
 
   <div class="bz-cta boot d3">
@@ -2290,12 +2273,6 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     <a class="btn sec" id="heroCat" href="#cases"><i class="ico i-grid"></i><span class="oc-txt" data-md="cta2">Смотреть демо</span></a>
   </div>
   <p class="hr-micro boot d3" data-md="micro">ТЗ не нужно. Достаточно голосового или пары предложений.</p>
-  <ol class="hr-route boot d4" aria-label="Три формата работы: разбор, прототип, запуск">
-    <li class="hr-st" data-svc="review"><small data-p="review.short">2 дня</small><b>Разбор</b><em>что исправить первым</em><span data-p="review">$490</span><button type="button" class="hr-hit" data-ask="review" data-from="route" aria-label="Обсудить разбор продукта"></button></li>
-    <li class="hr-st on" data-svc="proto"><small data-p="proto.short">3 дня</small><b>Прототип</b><em>показать клиентам</em><span data-p="proto">$1&nbsp;500</span><button type="button" class="hr-hit" data-ask="proto" data-from="route" aria-label="Обсудить живой прототип"></button></li>
-    <li class="hr-st" data-svc="launch"><small data-p="launch.short">от 2 недель</small><b>Запуск</b><em>первая версия</em><span data-p="launch">от&nbsp;$5&nbsp;500</span><button type="button" class="hr-hit" data-ask="launch" data-from="route" aria-label="Обсудить запуск с AppHUB"></button></li>
-  </ol>
-  <p class="bz-under boot d4"><span>NDA подписываю до первой встречи</span><span>Стоимость разбора зачту в прототип</span></p>
 </section>
 
 <!-- ============ ТРИ СТРОКИ → ЭКРАНЫ ============ -->
@@ -2466,7 +2443,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
      Каждая строка манифеста загорается вместе со своей фазой. Сцена — assets/js/plane.js, полная история — ROCH Journal. -->
 <section id="behind">
   <div class="bh reveal">
-    <div class="bh-stage" id="bhStage" role="button" tabindex="0" aria-label="Детали собираются в фанерный самолёт, а затем в экран приложения. Нажмите, чтобы повторить."><canvas aria-hidden="true"></canvas></div>
+    <div class="bh-stage" id="bhStage" role="button" tabindex="0" aria-label="Детали собираются в фанерный самолёт, кисть его красит, он взлетает и превращается в экран приложения. Нажмите, чтобы повторить."><canvas aria-hidden="true"></canvas></div>
     <div class="bh-t">
       <div class="sec-head">
         <div class="eyebrow">Behind ROCH</div>
@@ -3324,15 +3301,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     "Разбор":"Review",
     "Прототип":"Prototype",
     "Запуск":"Launch",
-    "что исправить первым":"what to fix first",
-    "показать клиентам":"show customers",
-    "первая версия":"first version",
-    "Обсудить разбор продукта":"Discuss a product review",
-    "Обсудить живой прототип":"Discuss an interactive prototype",
-    "Обсудить запуск с AppHUB":"Discuss a launch with AppHUB",
     "Живые примеры: ролик и демо по касанию":"Live examples: tap for a video and a demo",
-    "NDA подписываю до первой встречи":"NDA signed before we meet",
-    "Стоимость разбора зачту в прототип":"Your review fee counts toward a prototype",
     "Как я":"How I",
     "решаю задачи":"solve problems",
     "Выберите проект. Посмотрите, с какой задачи всё началось, что я предложил и как проверить эффект.":"Pick a project. See the challenge it started with, what I proposed and how to test the effect.",
@@ -3346,7 +3315,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     "В игре человек за первые секунды должен понять, что делать и зачем продолжать. С этого же вопроса я начинаю работу над вашим сервисом. Какое действие даст клиенту первый полезный результат?":"In a game, a person has to understand within seconds what to do and why to go on. I start working on your service with the same question. Which action will give your customer the first useful result?",
     "Разбор и прототип веду лично. Для разработки могу подключить AppHUB. С готовым прототипом вы также можете пойти к своей команде.":"I run the review and the prototype personally. For development, I can bring in AppHUB. You can also take the finished prototype to your own team.",
     "игровых студий":"game studios",
-    "Детали собираются в фанерный самолёт, а затем в экран приложения. Нажмите, чтобы повторить.":"Parts assemble into a plywood plane and then into an app screen. Press to replay.",
+    "Детали собираются в фанерный самолёт, кисть его красит, он взлетает и превращается в экран приложения. Нажмите, чтобы повторить.":"Parts assemble into a plywood plane, a brush paints it, it takes off and turns into an app screen. Press to replay.",
     "Изобретатель":"An inventor",
     "с детства.":"since childhood.",
     "В детстве я собирал из старых деталей, дерева и фанеры всё, что мог себе представить.":"As a child, I built everything I could imagine out of old parts, wood and plywood.",
@@ -3506,7 +3475,9 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     "Изменить ответы":"Edit answers",
     "Заполнить заново":"Start over",
     "Далее":"Next",
-    "Учебный пример. Ведите линзу сами":"A sample screen. Move the lens yourself",
+    "Продуктовый стратег":"Product Strategist",
+    "· Креативный директор · Сооснователь AppHUB":"· Creative Director · Co-⁠founder of AppHUB",
+    "Роман Чернявский, основатель ROCH":"Roman Chernyavsky, founder of ROCH",
     "Попробуйте на своей нише":"Try it on your niche",
     "Три строки владельца":"Three lines from the owner",
     "становятся экранами":"become screens",
@@ -5270,7 +5241,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     LANG = (lang === 'en') ? 'en' : 'ru';
     try{ localStorage.setItem('roch_lang', LANG); }catch(e){}
     document.documentElement.setAttribute('lang', LANG);
-    localizeTree(document.body); updateLangUI(); refreshTgLinks(); motionLang(); renderMode(false); if(lensMode) lensMode(false); if(planeLang) planeLang();
+    localizeTree(document.body); updateLangUI(); refreshTgLinks(); motionLang(); renderMode(false); if(mindMode) mindMode(false); if(planeLang) planeLang();
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(el){
       if(el._done) el.innerHTML = statHtml(el, parseInt(el.getAttribute('data-count'), 10));
     });
@@ -5358,7 +5329,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
   (function(){ var nv = hdr && hdr.querySelector('.nav'), hn = document.getElementById('hudNav'); if(!nv || !hn) return;
     var m = function(){ hdr.style.setProperty('--nh', (hn.offsetTop - nv.offsetTop) + 'px'); };
     m(); window.addEventListener('resize', m, { passive: true }); if(document.fonts && document.fonts.ready) document.fonts.ready.then(m); })();
-  var ctaBar = document.getElementById('ctaBar');
+  var ctaBar = document.getElementById('ctaBar'), botScrim = document.querySelector('.edge-scrim.bot');
   var orbsC = document.getElementById('orbs');
   var sxp = document.getElementById('sxp');
   var finalSec = document.getElementById('contact');
@@ -5421,7 +5392,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     /* плашка — когда hero-CTA ушли из кадра; прячется у финального CTA */
     if(ctaBar){
       var nearFinal = finalSec ? (pg.fin - y < window.innerHeight * 0.8) : false, barOn = y > 620 && !nearFinal && !ctaSeen;
-      if(barOn !== st.bar){ st.bar = barOn; ctaBar.classList.toggle('show', barOn); }
+      if(barOn !== st.bar){ st.bar = barOn; ctaBar.classList.toggle('show', barOn); if(botScrim) botScrim.classList.toggle('on', barOn); }
     }
     if(sxp){
       var max = pg.h - window.innerHeight;
@@ -5559,6 +5530,20 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
   Array.prototype.forEach.call(document.querySelectorAll('.btn:not(.sec)'), function(b){
     var sh = document.createElement('span'); sh.className = 'btn-sh'; sh.setAttribute('aria-hidden', 'true'); b.insertBefore(sh, b.firstChild);
   });
+  /* ═══ ПОКОЙ: человек читает и ничего не трогает — фон замирает, и страница не рисует ни кадра. Телефон не греется.
+     Прокрутка, касание, курсор или клавиша будят фон сразу. Взгляд портрета живёт отдельно: 0,4 с раз в несколько секунд ═══ */
+  var REST = (function(){
+    var on = false, t = 0, last = 0, subs = [], root = document.documentElement, hold = false;
+    function sleep(){ on = true; root.classList.add('calm'); }
+    function wake(){
+      var n = Date.now(); if(hold || !on && n - last < 400) return; last = n;
+      clearTimeout(t); t = setTimeout(sleep, TOUCH ? 7000 : 12000);
+      if(on){ on = false; root.classList.remove('calm'); subs.forEach(function(f){ f(); }); }
+    }
+    ['scroll', 'pointermove', 'pointerdown', 'touchmove', 'wheel'].forEach(function(n){ window.addEventListener(n, wake, { passive: true }); });
+    window.addEventListener('keydown', wake); document.addEventListener('visibilitychange', wake); wake();
+    return { on: function(){ return on; }, wake: function(f){ subs.push(f); }, hold: function(v){ hold = v; clearTimeout(t); if(v) sleep(); else { on = true; wake(); } } }; /* hold: поверх открыта «Своя идея» — фон под ней не рисуется */
+  })();
   /* непрерывные CSS-анимации секций за кадром — на паузе (класс .anim-off); нижняя панель и фон — не секции, их не трогаем */
   (function animOff(){
     if(!('IntersectionObserver' in window)) return;
@@ -5568,7 +5553,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
       e.target.classList.toggle('anim-off', !e.isIntersecting);
       /* украшения конечные: секция вошла в кадр — блик и дыхание её кнопок проходят заново; кнопка панели — не чаще 12 с */
       if(e.isIntersecting && !reduced){ restart(e.target); var now = Date.now(); if(bar && now - barT > 12000){ barT = now; restart(bar); } }
-    }); }, {rootMargin: '120px 0px'});
+    }); });
     Array.prototype.forEach.call(document.querySelectorAll('main > section, footer'), function(sec){ io.observe(sec); });
     /* облака и частицы фона плывут только у героя: ниже они держали видеокарту на 60 к/с в каждой точке страницы */
     var bgEl = document.querySelector('.bg'), heroEl = document.querySelector('main > section.hero');
@@ -5650,9 +5635,9 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     /* палитра сайта: лайм, светлый лайм, тёмная зелень, почти-чёрный фон */
     gl.uniform3f(U.A, 212 / 255, 1, 79 / 255); gl.uniform3f(U.A2, 240 / 255, 1, 176 / 255);
     gl.uniform3f(U.AD, 15 / 255, 138 / 255, 87 / 255); gl.uniform3f(U.BG, 5 / 255, 7 / 255, 6 / 255);
-    gl.uniform1f(U.K, -3); gl.uniform1f(U.GN, .7);
+    gl.uniform1f(U.K, -3); gl.uniform1f(U.GN, .26);
     /* автокачество каталога: ступени [1 .8 .64 .5 .4], EMA кадра; вниз при > 20 мс, вверх при < 12,5 мс 240 кадров */
-    var Q = [1, .8, .64, .5, .4], qi = 0, bad = {}, ema = 16.7, slowN = 0, slowT = 0, fastN = 0;
+    var Q = [1, .8, .64, .5, .4], qi = TOUCH ? 2 : 1, sp = 1, bad = {}, ema = 16.7, slowN = 0, slowT = 0, fastN = 0;
     var W = 2, H = 2, sc = 1, T = 14, live = false, seen = false, lastF = 0;
     var F = { x:0, y:0, tx:0, ty:0, px:0, py:0 }, fs_ = MOT.spring(0, SP.snap[0], SP.snap[1]);
     function fit(){
@@ -5675,9 +5660,11 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     }
     function frame(dt, now){
       if(!live) return false;
-      if(lastF && now - lastF < (TOUCH ? 1 / 31 : 1 / 62)) return;
+      if(lastF && now - lastF < 1 / 31) return;
       var fd = lastF ? Math.min(1 / 30, now - lastF) : 1 / 60; lastF = now;
-      T += fd;
+      /* покой: сияние за полторы секунды замедляется до нуля и цикл гаснет */
+      sp += ((REST.on() ? 0 : 1) - sp) * (1 - Math.exp(-2.6 * fd)); if(REST.on() && sp < .02){ live = false; return false; }
+      T += fd * sp;
       /* размер холста — из ResizeObserver (refit): getBoundingClientRect каждый кадр заставлял пересчитывать вёрстку
          всей страницы, пока рядом шла любая анимация, — 745 мс из 4 с на телефоне при превращение витрины */
       var e6 = 1 - Math.exp(-6 * fd), e3 = 1 - Math.exp(-3 * fd);
@@ -5686,11 +5673,12 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
       F.py += ((F.ty / Math.max(1, lh) * 2 - 1) * fs_.x - F.py) * e3;
       draw();
       ema = ema * .9 + fd * 1000 * .1;
-      if(ema > 20){ slowN++; slowT += fd; if(slowN >= 5 && slowT >= .35 && qi < Q.length - 1){ bad[qi] = true; qi++; fit(); draw(); slowN = 0; slowT = 0; fastN = 0; } }
+      if(ema > 45){ slowN++; slowT += fd; if(slowN >= 5 && slowT >= .35 && qi < Q.length - 1){ bad[qi] = true; qi++; fit(); draw(); slowN = 0; slowT = 0; fastN = 0; } }
       else { slowN = 0; slowT = 0; }
-      if(ema < 12.5){ if(++fastN >= 240 && qi > 0 && !bad[qi - 1] && !TOUCH){ qi--; fit(); draw(); fastN = 0; } } else fastN = 0;
+      if(ema < 12.5){ if(++fastN >= 240 && qi > 1 && !bad[qi - 1] && !TOUCH){ qi--; fit(); draw(); fastN = 0; } } else fastN = 0;
     }
-    function start(){ if(live || reduced) return; live = true; lastF = 0; MOT.tick(frame); }
+    function start(){ if(live || reduced || REST.on()) return; live = true; lastF = 0; MOT.tick(frame); }
+    REST.wake(function(){ if(seen && !document.hidden) start(); });
     fit(); draw(); cv.classList.add('on');
     onSeen(cv, function(v){ seen = v; if(v && !document.hidden) start(); else live = false; });
     document.addEventListener('visibilitychange', function(){ if(document.hidden) live = false; else if(seen) start(); });
@@ -6070,11 +6058,11 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
       build(); draw();
       /* луч засыпает, пока карточка позади в колоде (inert): холостой цикл давал 65 rAF/с без единого кадра; колода будит его */
       card.__beam = function(){
-        if(live || reduced) return; live = true; var laps = 0;
-        MOT.tick(function(dt){ if(!live) return false; if(card.hasAttribute('inert')){ live = false; return false; } var s2 = s + P / 5.4 * dt; if(s2 >= P && ++laps >= 3){ s = 0; draw(); live = false; return false; } s = s2 % P; draw(); });
+        if(live || reduced) return; live = true; var laps = 0, acc = 0;
+        MOT.tick(function(dt){ if(!live) return false; acc += dt; if(acc < 1 / 31) return; dt = acc; acc = 0; if(card.hasAttribute('inert')){ live = false; return false; } var s2 = s + P / 5.4 * dt; if(s2 >= P && (++laps >= 2 || REST.on())){ s = 0; draw(); live = false; return false; } s = s2 % P; draw(); });
       };
       onSeen(card, function(v){
-        /* нагрев: три круга луча на заход (5,4 с круг), дальше луч гаснет до следующего входа карточки в кадр */
+        /* нагрев: два круга луча на заход (5,4 с круг), дальше луч гаснет до следующего входа карточки в кадр */
         if(v && !reduced && !live) card.__beam();
         else if(!v) live = false;
       });
@@ -6380,13 +6368,14 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     var acc = 0;
     function frame(dt){
       if(!seen && !drag){ live = false; return false; }
+      if(!drag && REST.on() && Math.abs(vel) < 1){ live = false; return false; }
       acc += dt; if(TOUCH && !drag && acc < 1 / 31) return; dt = acc; acc = 0;
-      if(!drag){ vel += (BASE - vel) * (1 - Math.exp(-1.3 * dt)); pos += vel * dt; }
+      if(!drag){ vel += ((REST.on() ? 0 : BASE) - vel) * (1 - Math.exp(-1.3 * dt)); pos += vel * dt; }
       tr.style.transform = 'translate3d(' + (-(((pos % w) + w) % w)).toFixed(1) + 'px,0,0)';
     }
     function run(){ if(!live && !reduced){ live = true; MOT.tick(frame); } }
     measure(); window.addEventListener('resize', measure, {passive:true});
-    onSeen(box, function(v){ seen = v; if(v) run(); });
+    onSeen(box, function(v){ seen = v; if(v) run(); }); REST.wake(function(){ if(seen) run(); });
     box.addEventListener('pointerdown', function(e){
       drag = true; box.classList.add('drag'); lx = e.clientX; lt = performance.now(); vel = 0;
       try{ box.setPointerCapture(e.pointerId); }catch(err){}
@@ -6957,7 +6946,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
         wLast = ts; if(!wStart) wStart = ts;
         var t = ts / 1000;
         /* нагрев: 12 с речи на заход, затем волна затихает и цикл останавливается до следующего входа */
-        if(ts - wStart > 12000){ speaking = false; lvl.to(.2); if(Math.abs(lvl.x - .2) < .01){ paint(t); return; } }
+        if(ts - wStart > 12000 || REST.on()){ speaking = false; lvl.to(.2); if(Math.abs(lvl.x - .2) < .01){ paint(t); return; } }
         else
         if(t > nextT){ speaking = !speaking; lvl.to(speaking ? 1 : .2); nextT = t + (speaking ? 1.6 + Math.random() * 1.2 : .5 + Math.random() * .6); }
         paint(t); wraf = requestAnimationFrame(loop);
@@ -7133,7 +7122,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
   })();
 
   /* ---- Behind ROCH: сцена грузится отдельным файлом, когда блок близко (assets/js/plane.js). Фазы сцены зажигают строки
-     манифеста: детали на столе → самолёт → из тех же деталей экран приложения. Касание — сыграть ещё раз ---- */
+     манифеста: детали на столе → самолёт → покрашен и взлетел; потом из тех же деталей складывается экран приложения. Касание — сыграть ещё раз ---- */
   (function behind(){
     var st = byId('bhStage'), ul = byId('bhLines'); if(!st || !ul) return;
     var li = ul.children, api = null, asked = false;
@@ -7142,7 +7131,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     var word = function(){ return LANG === 'en' ? 'Launch' : 'Запустить'; };
     var load = function(){
       if(asked) return; asked = true;
-      var sc = document.createElement('script'); sc.src = '/assets/js/plane.js?v=1'; sc.async = true;
+      var sc = document.createElement('script'); sc.src = '/assets/js/plane.js?v=3'; sc.async = true;
       sc.onload = function(){ if(window.RochPlane) api = window.RochPlane.mount(st, { reduced: reduced, touch: TOUCH, label: word(), onPhase: lit }); };
       sc.onerror = function(){ lit(3); };
       document.head.appendChild(sc);
@@ -7209,98 +7198,295 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     });
   }
 
-  /* ═══ ЛИНЗА · «посмотрите моими глазами» ═══
-     Координаты — в точках макета экрана 390 × 844. Обход: три места, на каждом реплика Романа, затем линза раскрывается и показывает
-     решение целиком. Пользователь может вести линзу сам: мышью или пальцем вбок (вертикаль остаётся прокруткой страницы).
-     Кадры идут, только пока что-то движется; на остановках сцена стоит. Экран учебный, данные вымышлены */
-  var LENS_SAY = {
-    idea: [['«Сколько стоит?» Ответ уже на первом экране', '“How much?” The answer is already on the first screen'], ['«Без звонков» — значит, свободное время видно сразу', '“No calls” means open times are visible right away'], ['На экране одно главное действие', 'One main action on the screen'], ['Такой прототип уже можно показать клиентам', 'You can already show this prototype to customers']],
-    product: [['Цены не видно. Проще закрыть, чем спросить', 'No price in sight. Closing is easier than asking'], ['Время — только по звонку. Вечером не записаться', 'Times by phone only. No booking in the evening'], ['«Отправить заявку». И что будет дальше?', '“Submit request.” And then what?'], ['Три правки, и до записи один шаг', 'Three fixes, and booking is one step away']]
+  /* ═══ ПЕРВЫЙ ЭКРАН «ИЗ ГОЛОВЫ — В ТЕЛЕФОН» ═══
+     Такт: слева появляется записка → её копия уходит за голову → контур вспыхивает, взгляд провожает телефон → с другой стороны выходит продукт, его цвет ложится на лицо.
+     На паузе рядом всегда пара: идея и то, чем она стала. Между парами — чистая записка «Ваша идея?»: человек пишет своё и видит это в телефоне. Всё положение считается от времени такта, поэтому кадр одинаковый у всех и такт можно оборвать в любой момент. */
+  /* записка или вопрос → настоящий экран из работ. Поля: [записка | вопрос RU, EN] · экран · имя · цвет · место ответа (доли экрана) · чем отвечает RU, EN */
+  var MIND = {
+    idea: [
+      ['peonia', 'peonia-1', 'PEONIA', '#FF4F8B', [.036, .5, .928, .096], ['букет по словам', 'a bouquet from words']], 0,
+      ['epoch', 'epoch-2', 'EPOCH', '#9CB56A', [.036, .28, .928, .3], ['меню и бронь стола', 'menu and booking']],
+      ['anzh', 'anzhtma-1', 'ANZH Beauty', '#12C088', [.04, .716, .455, .06], ['запись без звонков', 'booking without calls']], 0,
+      ['hotelito', 'hotelito-1', 'Hotelito', '#E08A3C', null, ['отдых у воды', 'a stay by the water']],
+      ['babyland', 'babyland-4', 'BabyLand', '#FF6FB0', [.285, .222, .345, .052], ['герой на праздник', 'a hero for the party']], 0,
+      ['paratravel', 'paratravel-2', 'Paratravel', '#38BDF8', [.405, .885, .19, .1], ['тур за 4 вопроса', 'a trip in 4 questions']]
+    ],
+    /* «Есть продукт»: вопрос, с которым клиент уходит, и экран, где на него уже отвечено */
+    product: [
+      [['И сколько это будет?', 'So how much is it?'], 'babyland-6', 'BabyLand', '#FF6FB0', [.045, .575, .91, .078], ['цена сразу', 'price up front']],
+      [['А когда свободно?', 'When are you free?'], 'anzhtma-4', 'ANZH Beauty', '#12C088', [.03, .53, .94, .19], ['время на выбор', 'open times']],
+      [['Где мой заказ?', 'Where’s my order?'], 'peonia-5', 'PEONIA', '#FF4F8B', [.045, .245, .91, .088], ['виден весь путь', 'every step in view']],
+      [['А как это будет у меня?', 'How will it look at my place?'], 'furniturum-4', 'Furniturum', '#C9A65A', [.036, .134, .93, .326], ['кухня в комнате', 'the kitchen, in the room']],
+      [['Я у вас уже седьмой раз', 'It’s my seventh visit'], 'anzhtma-6', 'ANZH Beauty', '#12C088', [.045, .208, .91, .208], ['баллы за визиты', 'points for visits']],
+      [['Что мне подойдёт?', 'What suits me?'], 'paratravel-3', 'Paratravel', '#38BDF8', [.04, .286, .92, .084], ['три варианта', 'three options']]
+    ]
   };
-  var lensMode = null;
-  (function lens(){
-    var box = byId('lens'); if(!box) return;
-    var q = function(s){ return box.querySelector(s); }, cam = q('.ln-cam'), tilt = q('.ln-tilt'), g = q('.ln-g'), eye = q('.ln-eye img'), sh = q('.ln-sh'), top = q('.ln-top'), nt = q('.ln-note'), ntx = q('.ln-note span'), bars = box.querySelectorAll('.ln-note u'), mk = box.querySelectorAll('.ln-mk');
-    var AT = [[120, 328], [212, 492], [195, 694]], L = { x: 330, y: 120, vx: 0, vy: 0, tx: 120, ty: 328, m: 1.16, cy: 0, ny: 0 };
-    var pw = 0, nw = 0, r = 0, u = 1, sh_ = 0, cl = 0, wide = false, on = false, vis = false, held = false, idx = -1, loops = 0, run = 0, timers = [], R = 0, idle = 0, rect = null;
-    var later = function(ms, fn){ var k = run; timers.push(setTimeout(function(){ if(k === run) fn(); }, ms)); };
-    var clear = function(){ run++; timers.forEach(clearTimeout); timers = []; };
-    function fit(){ pw = cam.clientWidth; r = g.offsetWidth / 2; u = pw / 390; sh_ = box.clientHeight; wide = window.innerWidth >= 1024; nw = nt.offsetWidth; cl = cam.offsetLeft; rect = null; paint(); }
+  var mindMode = null;
+  (function mind(){
+    var box = byId('mind'); if(!box) return;
+    var img = byId('mhImg'), br = box.querySelector('.mh-br'), hit = box.querySelector('.mh-hit'), wb = byId('mhW'), wt = byId('mhWt'), wo = byId('mhO'), MINE = null, held = false, away = false, onLand = null;
+    var W = 0, H = 0, iw = 0, ix = 0, iy = 0, nw = 0, pw = 0, wide = false, set = [], cur = 0, T = -1, vis = false, lit = false, beats = 0, timer = 0, run = 0, P1, N1, G = null;
+    var cl = function(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }, mix = function(a, b, k){ return a + (b - a) * k; };
+    var ss = function(a, b, x){ x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+    var spr = function(t, w, z){ if(t <= 0) return 0; var d = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * t) * (Math.cos(d * t) + z * w / d * Math.sin(d * t)); };
+    var DUR = 2.6, HOLD = 1900;
+    function el(cls, html){ var e = document.createElement('div'); e.className = 'mh-c ' + cls; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i>' + html + '</i>'; box.insertBefore(e, hit); return e; }
+    function build(){
+      set.forEach(function(s){ [s.n, s.g, s.p].forEach(function(e){ box.removeChild(e); }); });
+      var L = LANG === 'en' ? 1 : 0, l = L ? 'en' : 'ru';
+      var idea = VIEW.mode === 'idea', list = MIND[VIEW.mode];
+      if(idea && MINE) list = [MINE].concat(list.filter(function(d){ return d; }));
+      set = list.map(function(d){
+        var s = {};
+        if(d === 0){ s.you = 1; s.c = '#D4FF4F'; s.n = el('mh-n', '<div class="mh-you"><img alt="" width="306" height="333" data-s="assets/hero/note-you-' + l + '.webp"></div>'); s.p = el('mh-p', '<div class="mh-ph em"><svg viewBox="0 0 44 66" aria-hidden="true"><path d="M8 19C10 5 34 1 37 15c3 13-15 15-17 30M18 60l.1.1"/></svg></div><b class="mh-tg"><span>' + ['Ваше приложение', 'Your app'][L] + '<small>' + ['через 3 секунды', 'in 3 seconds'][L] + '</small></span></b>'); }
+        else if(d.screen){ s.mine = 1; s.c = d.c; s.n = el('mh-n', ''); s.n.firstChild.appendChild(d.note()); s.p = el('mh-p', '<div class="mh-ph"><span></span></div><b class="mh-tg"><span>' + ['Ваш набросок', 'Your sketch'][L] + '<small>' + ['можно нажать', 'tap to open'][L] + '</small></span></b>'); s.p.querySelector('.mh-ph > span').appendChild(d.screen()); }
+        else {
+          s.c = d[3]; s.n = el('mh-n', idea ? '<img alt="" width="306" height="333" data-s="assets/hero/note-' + d[0] + '-' + l + '.webp">' : '<div class="mh-q"><span>' + d[0][L] + '</span></div>');
+          var b = d[4], pc = function(v){ return (v * 100).toFixed(1) + '%'; };
+          s.p = el('mh-p', '<div class="mh-ph"><span><img alt="" width="480" height="1040" data-s="assets/cases/m/' + d[1] + '.webp">' + (b ? '<u class="mh-sp" style="left:' + pc(b[0]) + ';top:' + pc(b[1]) + ';width:' + pc(b[2]) + ';height:' + pc(b[3]) + '"></u>' : '') + '</span></div><b class="mh-tg"><span>' + d[2] + '<small>' + d[5][L] + '</small></span></b>');
+        }
+        s.g = s.n.cloneNode(true); box.insertBefore(s.g, s.p);
+        if(idea){ s.n.style.pointerEvents = 'auto'; s.n.style.cursor = 'pointer'; s.n.addEventListener('click', write); } s.p.style.setProperty('--pc', s.c);
+        s.rgb = [1, 3, 5].map(function(i){ return parseInt(s.c.substr(i, 2), 16) / 255; });
+        return s;
+      });
+      wt.textContent = MINE ? ['Другая', 'Another'][L] : ['Своя идея', 'Your idea'][L]; wb.setAttribute('aria-label', MINE ? ['Другая идея', 'Another idea'][L] : ['Своя идея: написать и увидеть в телефоне', 'Your idea: write it and see it on a phone'][L]);
+      wo.hidden = !(idea && MINE); wo.setAttribute('aria-label', ['Открыть ваш набросок', 'Open your sketch'][L]);
+      cur = -1; T = -1; near(0); near(1);
+    }
+    function near(i){ var s = set[(i + set.length) % set.length]; [s.n, s.g, s.p].forEach(function(e){ Array.prototype.forEach.call(e.querySelectorAll('img[data-s]'), function(m){ m.decoding = 'async'; m.src = m.getAttribute('data-s'); m.removeAttribute('data-s'); }); }); }
+    function fit(){
+      var cs = getComputedStyle(box.parentNode), hw = 0, me = box.querySelector('.mh-me');
+      W = box.clientWidth; wide = window.innerWidth >= 1024; H = box.clientHeight; hw = me.offsetWidth; if(!W || !hw) return; iw = hw;
+      var tab = !wide && window.innerWidth >= 600, pad = parseFloat(getComputedStyle(box.parentNode).paddingTop) || 0;
+      /* голова: 35–77 % ширины снимка. На телефоне она чуть левее центра, справа место продукту */
+      /* правило сцены: записка стоит до затылка, телефон — после лица. Ничто не касается ни лица, ни заголовка */
+      var idea = VIEW.mode === 'idea', nr = idea ? 1.09 : .8, HL = .352, HR = .782, top = 0;
+      if(wide){
+        iy = 0;
+        var room = W + Math.max(0, Math.min(84, (window.innerWidth - box.parentNode.clientWidth) / 2 - 24)), h1 = byId('bzH1'), by = box.getBoundingClientRect().top, hr = h1.getBoundingClientRect();
+        pw = iw * .262; ix = room - pw - 30 - iw * HR; top = hr.top - by + parseFloat(getComputedStyle(h1).fontSize) * 1.04;
+        nw = Math.min(iw * .2, Math.max(96, (top + 30) / nr));
+      } else {
+        pw = Math.min((pad - (tab ? 60 : 38) + 17) / 2.164, W * (tab ? .27 : .262)); nw = Math.min(iw * .21, W * (tab ? .2 : .205));
+        /* поля и просветы поровну: записка, голова и телефон делят ширину экрана */
+        var gap = (W - nw - iw * (HR - HL) - pw) / 4; ix = Math.max(gap, 6) + nw + Math.max(gap, 0) * .9 - iw * HL; iy = -iw * .014;
+      }
+      box.style.setProperty('--ix', ix.toFixed(1) + 'px'); box.style.setProperty('--iy', iy.toFixed(1) + 'px');
+      box.style.setProperty('--pw', pw.toFixed(1) + 'px'); box.style.setProperty('--nw', nw.toFixed(1) + 'px'); box.style.setProperty('--k', (pw / 390).toFixed(4));
+      var ph = pw * 2.164, nh = nw * nr, hx = ix + iw * .56, hy = iy + iw * .27, hl = ix + iw * HL, hR = ix + iw * HR;
+      P1 = wide ? [hR + 30 + pw / 2, iy + iw * .385] : [hR + Math.max(4, (W - hR - pw) * .55) + pw / 2, ph / 2 + 9];
+      N1 = wide ? [hl - 10 - nw / 2, Math.min(iy + iw * .2, top - nh / 2 - 4)] : [hl - Math.max(2, (hl - nw) * .42) - nw / 2, Math.max(nh / 2 + 14, iy + iw * .25)];
+      P1.h = ph; N1.h = nh; P1.hx = hx; P1.hy = hy;
+      /* кнопка «Напишите свою» держится за записку: на телефоне под ней, на широком экране над ней */
+      var bw = wb.offsetWidth, bh = wb.offsetHeight, id = box.parentNode.querySelector('.hr-id'), low = wide ? 0 : id.offsetTop - box.offsetTop - bh + 2;
+      wb.style.transform = 'translate(' + (wide ? Math.max(N1[0] + nw / 2 - bw, id.querySelector('.hr-x').getBoundingClientRect().right - box.getBoundingClientRect().left + 10) : Math.max(8, Math.min(N1[0] - bw / 2, W - bw - 10))).toFixed(1) + 'px,' + (wide ? N1[1] - nh / 2 - bh - 2 : Math.min(N1[1] + nh / 2 + 3, low)).toFixed(1) + 'px)';
+      wo.style.cssText = 'width:' + pw.toFixed(0) + 'px;height:' + (ph + 34).toFixed(0) + 'px;transform:translate(' + (P1[0] - pw / 2).toFixed(1) + 'px,' + (P1[1] - ph / 2).toFixed(1) + 'px)';
+      /* подпись под телефоном не выходит за край экрана */
+      if(!wide) set.forEach(function(s){ var g = s.p.querySelector('.mh-tg'); if(g) g.style.left = 'calc(50% - ' + Math.max(0, P1[0] + g.offsetWidth / 2 + 6 - W).toFixed(0) + 'px)'; });
+      if(G) G.size(); paint();
+    }
+    function put(e, x, y, w, h, s, ry, rz, o, z){
+      if(o <= .01){ if(e.__v !== 0){ e.style.visibility = 'hidden'; e.classList.remove('on'); e.__v = 0; } return; }
+      if(e.__v !== 1){ e.style.visibility = 'visible'; e.classList.add('on'); e.__v = 1; }
+      if(e.__z !== z) e.style.zIndex = e.__z = z;
+      e.style.opacity = o.toFixed(3);
+      e.style.transform = 'translate3d(' + (x - w / 2).toFixed(1) + 'px,' + (y - h / 2).toFixed(1) + 'px,0) perspective(900px) rotateY(' + ry.toFixed(1) + 'deg) rotateZ(' + rz.toFixed(1) + 'deg) scale(' + s.toFixed(3) + ')';
+    }
+    /* записка: a — прилетела к затылку, b — её копия ушла за голову */
+    function note(e, a, b){
+      var x = mix(mix(N1[0] - nw * (wide ? .7 : 1.5), N1[0], a), P1.hx - iw * .04, b), y = mix(mix(N1[1] + iw * (wide ? -.3 : .1), N1[1], a), P1.hy, b) - Math.sin(b * Math.PI) * iw * .035;
+      put(e, x, y, nw, N1.h, mix(mix(.9, 1, a), .42, b), mix(mix(-40, 10, cl(a)), 62, b), mix(mix(-16, -4, cl(a)), 8, b), Math.min(1, a * 1.6) * (1 - ss(.86, 1, b)), b > 0 ? 2 : 1);
+    }
+    /* продукт: 0 (за головой) → 1 (перед зрителем) → 2 (мимо камеры) */
+    function phone(s, u){
+      var a = Math.max(0, Math.min(u, 1.12)), b = cl(u - 1), sw = Math.sin(cl(a) * Math.PI);
+      if(u > 1.0001 && b > 0) a = 1;
+      var inn = u > .9 && b < .3; if(s.p.__i !== inn){ s.p.__i = inn; s.p.classList.toggle('in', inn); }
+      put(s.p, mix(P1.hx + iw * .05, P1[0], a) + sw * iw * .07 + b * pw * .75, mix(P1.hy, P1[1], a) - sw * iw * .05 + b * P1.h * .16, pw, P1.h,
+        mix(.3, 1, a) + b * .42, mix(-74, -12, cl(a)) + b * 34, mix(-10, 2.4, cl(a)) + b * 9, ss(0, .16, a) * (1 - ss(.35, 1, b)), a < .5 ? 3 : 6);
+    }
+    /* «Ваша идея?»: телефона ещё нет, вместо него проступает пустое место */
+    function slot(s, o){ put(s.p, P1[0], P1[1], pw, P1.h, mix(.94, 1, o), -12, 2.4, o, 5); }
+    function hide(e){ put(e, 0, 0, 0, 0, 1, 0, 0, 0, 1); }
     function paint(){
-      var x = L.x * u, y = L.y * u;
-      g.style.transform = 'translate3d(' + (x - r).toFixed(2) + 'px,' + (y - r).toFixed(2) + 'px,34px)';
-      eye.style.transform = 'translate3d(' + (r - x * L.m).toFixed(2) + 'px,' + (r - y * L.m).toFixed(2) + 'px,0) scale(' + L.m + ')';
-      sh.style.transform = 'translate3d(' + (x - r + 14).toFixed(1) + 'px,' + (y - r + 26).toFixed(1) + 'px,0)';
-      /* телефон выше окна сцены — камера едет за линзой */
-      if(!wide){ var c = Math.max(Math.min(0, sh_ * .56 - pw * 2.164), Math.min(0, sh_ * .345 - y)); cam.style.transform = 'translate3d(0,' + c.toFixed(1) + 'px,0)'; nt.style.transform = ''; }
-      else { cam.style.transform = ''; nt.style.transform = 'translate3d(' + (cl + x - r - nw + 8).toFixed(1) + 'px,' + Math.max(40, Math.min(sh_ - 170, y + r * .1)).toFixed(1) + 'px,0)'; }
+      if(!P1 || !set.length) return;
+      var n = set.length, t = T < 0 ? 99 : T;
+      set.forEach(function(s, k){
+        var on = cur < 0 ? -1 : (k - cur + n) % n, u = cl((t - .72) / .5);
+        /* 0 — сейчас думаем о нём, n − 1 — прошлый уходит */
+        if(s.you && on === 0){ note(s.n, spr(t - .1, 6.5, .78), 0); hide(s.g); slot(s, ss(.5, 1.15, t)); }
+        else if(s.you && on === n - 1 && seenOne && t < .7){ note(s.n, 1 - ss(0, .34, t), 0); hide(s.g); slot(s, 1 - ss(0, .3, t)); }
+        else if(on === 0){ note(s.n, spr(t - .1, 6.5, .78), 0); if(u > 0 && u < 1) note(s.g, 1, u * u * (1.6 - .6 * u)); else hide(s.g); phone(s, t < 1.06 ? 0 : spr(t - 1.06, 5.4, .74)); }
+        else {
+          hide(s.g);
+          if(on === n - 1 && seenOne && t < .7){ note(s.n, 1 - ss(0, .34, t), 0); phone(s, 1.0002 + ss(0, .62, t) * .999); } else { hide(s.n); hide(s.p); }
+        }
+      });
     }
-    function step(dt){
-      var n = Math.ceil(dt / .004), h = dt / n, k = held ? 190 : 42, c = held ? 26 : 11.6;
-      for(var i = 0; i < n; i++){ L.vx += (-k * (L.x - L.tx) - c * L.vx) * h; L.vy += (-k * (L.y - L.ty) - c * L.vy) * h; L.x += L.vx * h; L.y += L.vy * h; }
-      paint();
-      if(Math.abs(L.x - L.tx) + Math.abs(L.y - L.ty) < .2 && Math.abs(L.vx) + Math.abs(L.vy) < .6){ L.x = L.tx; L.y = L.ty; paint(); on = false; return false; }
+    var seenOne = false;
+    function light(){ /* свет такта: волна по контуру идёт вслед за мыслью, потом лицо окрашивает экран */
+      if(!G) return; var t = T < 0 ? 99 : T, s = set[Math.max(0, cur)], you = s && s.you, f = you ? 0 : ss(.75, 1.05, t) * (1 - ss(1.35, 2.2, t));
+      G.v.F = f; G.v.H = mix(.16, .92, ss(.7, 1.7, t)); G.v.S = cur < 0 || you ? 0 : ss(1.15, 1.75, t); if(s) G.v.C = s.rgb;
+      box.style.setProperty('--fl', f.toFixed(3));
     }
-    function go(x, y){ L.tx = x; L.ty = y; if(reduced){ L.x = x; L.y = y; paint(); return; } if(!on){ on = true; MOT.tick(step); } }
-    function say_(i){
-      if(i === idx) return; idx = i;
-      ntx.textContent = LENS_SAY[VIEW.mode][i][LANG === 'en' ? 1 : 0];
-      if(!reduced){ ntx.classList.remove('md-in'); void ntx.offsetWidth; ntx.classList.add('md-in'); }
-      Array.prototype.forEach.call(bars, function(b, j){ b.classList.toggle('on', j <= i); });
-      if(mk[i]) mk[i].classList.add('ok');
+    function auto(){ return vis && !held && beats < 8 && !(MINE && VIEW.mode === 'idea'); }
+    function beat(){
+      clearTimeout(timer); if(T >= 0 && T < DUR || held && !onLand) return;
+      seenOne = cur >= 0; cur = MINE && VIEW.mode === 'idea' ? 0 : (cur + 1) % set.length; near(cur); near(cur + 1); T = 0; beats++; var k = ++run, s = set[cur], end = s.you ? 1.5 : DUR; s.eo = false;
+      if(s.mine) seenOne = false;
+      box.classList.toggle('ask', !!s.you);
+      MOT.tick(function(dt){
+        if(k !== run) return false;
+        T += Math.min(dt, .05);
+        if(!s.eo && T > (s.you ? .5 : 1.02)){ s.eo = true; if(!s.you && beats % 2) eyeOut(); else eyeBlink(); }
+        paint(); light(); if(G) G.draw();
+        if(onLand && T > 1.95){ var f = onLand; onLand = null; f(); }
+        if(T >= end){ T = -1; if(EY.side && !EY.hold) setTimeout(eyeBack, 700); if(auto()) timer = setTimeout(beat, s.you ? 4200 : HOLD); return false; }
+      });
     }
-    /* раскрытие: круг растёт из линзы до краёв телефона (и обратно) */
-    function iris(open, done){
-      var from = R, to = open ? 1 : 0, r0 = r / L.m, max = pw * 2.3, k = run;
-      if(from === to){ if(done) done(); return; }
-      top.style.visibility = 'visible';
-      if(open) box.classList.add('open');
-      tweenF(open ? 760 : 560, open ? function(p){ return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; } : outCubic, function(p){
-        if(k !== run) return; R = from + (to - from) * p;
-        top.style.clipPath = 'circle(' + (r0 + (max - r0) * R).toFixed(1) + 'px at ' + (L.x * u).toFixed(1) + 'px ' + (L.y * u).toFixed(1) + 'px)';
-      }, function(){ if(k !== run) return; R = to; if(!open){ box.classList.remove('open'); top.style.visibility = 'hidden'; } if(done) done(); });
+    function still(){ cur = 0; near(0); near(1); T = -1; paint(); light(); if(G){ G.v.I = 1; G.draw(); } box.classList.add('lit'); }
+    function intro(){ /* контур загорается от плеча к плечу, из темноты проступает лицо, прилетает первая записка */
+      var t = 0, k = ++run;
+      MOT.tick(function(dt){
+        if(k !== run) return false; t += Math.min(dt, .05);
+        if(G){ G.v.I = cl(t / 1.15); G.v.F = .5 * ss(.2, .8, t) * (1 - ss(1, 1.6, t)); G.v.H = cl(t / 1.15); G.draw(); }
+        if(t > 1.2){ if(G){ G.v.I = 1; G.draw(); } box.classList.add('lit'); beat(); if(window.requestIdleCallback) requestIdleCallback(eyeLoad, { timeout: 1500 }); else setTimeout(eyeLoad, 600); return false; }
+      });
     }
-    function tour(i){
-      if(!vis || held) return;
-      if(i < 3){ if(R > 0) iris(false); go(AT[i][0], AT[i][1]); later(i || loops ? 420 : 760, function(){ say_(i); }); later(3500, function(){ tour(i + 1); }); }
-      else { say_(3); go(wide ? 146 : 195, 440); later(260, function(){ iris(true); }); loops++; if(loops < 3) later(4400, function(){ idx = -1; Array.prototype.forEach.call(mk, function(m){ m.classList.remove('ok'); }); tour(0); }); }
-    }
-    function imgs(){
-      var l = LANG === 'en' ? 'en' : 'ru', p = VIEW.mode === 'product' ? 'before' : 'sketch', V = '.webp?v=1';
-      Array.prototype.forEach.call(box.querySelectorAll('.ln-b'), function(im){ var on_ = im.getAttribute('data-k') === p, s = 'assets/hero/lens-' + im.getAttribute('data-k') + '-' + l + V; if(on_ && im.getAttribute('src') !== s) im.src = s; im.classList.toggle('on', on_); });
-      [eye, top].forEach(function(im){ var s = 'assets/hero/lens-after-' + l + V; if(im.getAttribute('src') !== s) im.src = s; });
-      box.setAttribute('aria-label', VIEW.mode === 'product' ? (LANG === 'en' ? 'A sample booking app. The lens finds three places where a customer may leave and shows how to fix them' : 'Учебный пример приложения для записи. Линза находит три места, где клиент может уйти, и показывает, как их исправить')
-        : (LANG === 'en' ? 'A hand-drawn sketch of a booking app turns into a finished screen under the lens' : 'Набросок приложения для записи под линзой превращается в готовый экран'));
-    }
-    /* смена задачи: линза раскрывается на весь телефон, под ней меняется основа, затем снова собирается в круг */
-    lensMode = function(animate){
-      clear(); held = false; idx = -1; loops = 0; Array.prototype.forEach.call(mk, function(m){ m.classList.remove('ok'); });
-      if(!animate || reduced || !vis){ imgs(); R = 0; box.classList.remove('open'); top.style.visibility = 'hidden'; if(reduced){ go(AT[0][0], AT[0][1]); say_(0); } else if(vis) tour(0); return; }
-      iris(true, function(){ imgs(); later(240, function(){ tour(0); }); });
+    mindMode = function(animate){
+      clearTimeout(timer); run++; beats = 0; T = -1; seenOne = false;
+      box.classList.remove('ask'); build(); fit(); light(); if(G) G.draw();
+      if(!lit) return;
+      if(reduced){ still(); return; }
+      if(vis) timer = setTimeout(beat, 120);
     };
-    function point(e){
-      if(!rect) rect = q('.ln-scr').getBoundingClientRect();
-      var x = (e.clientX - rect.left) / rect.width * 390, y = (e.clientY - rect.top) / rect.height * 844;
-      if(!held){ clear(); held = true; if(R > 0){ iris(false); } }
-      x = Math.max(0, Math.min(390, x)); y = Math.max(60, Math.min(790, y)); go(x, y);
-      AT.forEach(function(a, i){ if(Math.hypot(a[0] - x, a[1] - y) < 118) say_(i); });
-      clearTimeout(idle); idle = setTimeout(function(){ held = false; loops = 0; if(vis) tour(idx > 2 || idx < 0 ? 0 : idx); }, 3800);
+    /* портрет в шейдере: лаймовый контур и лицо светятся отдельно, подпись на виске не светится: это стрижка. Нет WebGL — остаётся обычный снимок */
+    function glow(){
+      var cv = document.createElement('canvas'), gl = null; cv.setAttribute('aria-hidden', 'true');
+      try{ gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false }); }catch(e){}
+      if(!gl) return null;
+      var sh = function(t, s){ var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+      var a = sh(gl.VERTEX_SHADER, 'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'), b = sh(gl.FRAGMENT_SHADER, [
+        '#ifdef GL_FRAGMENT_PRECISION_HIGH', 'precision highp float;', '#else', 'precision mediump float;', '#endif',
+        'uniform sampler2D X,Y;uniform float I,F,H,S;uniform vec3 C;uniform vec3 M;uniform vec3 N;varying vec2 v;',
+        'void main(){',
+        ' vec4 t=texture2D(X,v);',
+        ' /* глаза: кадр N.xy из атласа 8×4, N.z — насколько он виден; края растушёваны, под ними тот же снимок */',
+        ' if(N.z>0.){vec2 g=(v-vec2(.53125,.272581))/vec2(.208333,.109677);if(g.x>0.&&g.x<1.&&g.y>0.&&g.y<1.){vec2 w=smoothstep(vec2(0.),vec2(.14,.16),g)*smoothstep(vec2(.055,0.),vec2(.085,.14),1.-g);float m=w.x*w.y*N.z;vec3 y=texture2D(Y,(clamp(g,vec2(.004),vec2(.996))+N.xy)/vec2(8.,4.)).rgb;float l0=clamp((t.g-max(t.r*.9,t.b))*4.2,0.,1.),b0=max(t.r,max(t.g,t.b)),b1=max(y.r,max(y.g,y.b));t.a*=mix(1.,clamp(b1*b1/max(b0*b0,.01),0.,1.),l0*m);t.rgb=mix(t.rgb,y,m);}}', /* погасла светящаяся ресница — гаснет и её прозрачность, тёмного пятна нет */
+        ' vec3 c=t.rgb,L=vec3(.83,1.,.31);',
+        ' float lim=clamp((c.g-max(c.r*.9,c.b))*4.2,0.,1.);',
+        ' vec2 d=v-vec2(.55,.40);d.y*=.92;float q=atan(d.x,-d.y)/6.2832+.5;',
+        ' float on=smoothstep(q-.01,q+.07,I*1.1),hot=exp(-pow((q-I)*13.,2.))*(1.-smoothstep(.9,1.,I)),wv=F*exp(-pow((q-H)*5.5,2.));',
+        ' float face=smoothstep(.3,1.,I);vec3 bs=c*(1.-lim);float hi=max(bs.r,max(bs.g,bs.b));bs*=1.-.16*smoothstep(.55,1.,hi);',
+        ' vec3 o=bs*face*(1.-.12*F)+c*lim*on*(1.+wv*1.5)+L*lim*(hot*.9+wv*.55);',
+        ' /* оттенок от экрана: только по дальнему краю лица и без прибавки яркости — лицо не светлее снимка */',
+        ' vec3 W=vec3(.3,.59,.11);float sp=smoothstep(.60,.80,v.x)*(1.-smoothstep(.52,.80,v.y))*S*.2;vec3 tn=bs*mix(vec3(1.),C/max(dot(C,W),.2),sp);tn*=min(1.,dot(bs,W)/max(dot(tn,W),.001));',
+        ' o+=(tn-bs)*face;',
+        ' vec2 k=(v-M.xy)*vec2(1.,.92);float pm=M.z*exp(-dot(k,k)*16.);o+=(c*lim*1.3+bs*L*.18)*pm;',
+        ' float al=t.a*smoothstep(0.,.25,I);gl_FragColor=vec4(min(o,vec3(1.))*al,max(al,min(1.,max(o.r,max(o.g,o.b))*al)));',
+        '}'].join('\n'));
+      if(!a || !b) return null; var p = gl.createProgram(); gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p); if(!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); }catch(e){ return null; }
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      var U = {}; ['I', 'F', 'H', 'S', 'C', 'M', 'N'].forEach(function(n){ U[n] = gl.getUniformLocation(p, n); });
+      gl.uniform1i(gl.getUniformLocation(p, 'Y'), 1);
+      var g = { v: { I: 0, F: 0, H: 0, S: 0, C: [0, 0, 0], M: [.5, .5, 0], N: [0, 0, 0] },
+        eyes: function(im){ gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+          try{ gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); }catch(e){ return false; }
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return true; },
+        size: function(){ var r = Math.min(wide ? 2 : 2.6, window.devicePixelRatio || 1), w = Math.round(iw * r), h = Math.round(iw * 1240 / 1344 * r); if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); g.draw(); } },
+        draw: function(){ var x = g.v; gl.uniform1f(U.I, x.I); gl.uniform1f(U.F, x.F); gl.uniform1f(U.H, x.H); gl.uniform1f(U.S, x.S); gl.uniform3f(U.C, x.C[0], x.C[1], x.C[2]); gl.uniform3f(U.M, x.M[0], x.M[1], x.M[2]); gl.uniform3f(U.N, x.N[0], x.N[1], x.N[2]); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
+      cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); G = null; box.classList.remove('gl'); cv.style.display = 'none'; });
+      br.appendChild(cv); box.classList.add('gl'); return g;
     }
-    box.addEventListener('pointerenter', function(){ rect = null; });
-    box.addEventListener('pointermove', function(e){ if(e.pointerType === 'mouse' || held) point(e); if(e.pointerType === 'mouse' && !reduced){ var w = box.getBoundingClientRect(); tx_.to((e.clientX - w.left) / w.width * 2 - 1); ty_.to((e.clientY - w.top) / w.height * 2 - 1); } });
-    box.addEventListener('pointerdown', function(e){ rect = null; point(e); });
-    box.addEventListener('pointerleave', function(){ tx_.to(0); ty_.to(0); });
-    var tx_ = MOT.spring(0, 60, 14, function(v){ tilt.style.setProperty('--tx', (v * 7).toFixed(2) + 'deg'); }), ty_ = MOT.spring(0, 60, 14, function(v){ tilt.style.setProperty('--ty', (-v * 4).toFixed(2) + 'deg'); });
-    window.addEventListener('scroll', function(){ rect = null; }, { passive: true });
+    /* живой взгляд: моргает, провожает глазами вышедший телефон и возвращается к зрителю. Кадры сняты с ролика по этому же снимку,
+       снимок под ними не меняется. Рисуем только в сам момент движения глаз (0,4 с), между ними портрет не стоит ни кадра */
+    var EY = { ok: false, side: 0, busy: false, t: 0 };
+    function eyePlay(from, n, side){
+      if(!EY.ok || EY.busy || !G || reduced) return; EY.busy = true; var k = -1, el = 0;
+      MOT.tick(function(dt){
+        if(!G || !vis){ EY.busy = false; EY.side = 0; if(G){ G.v.N[2] = 0; } return false; }
+        el += dt; var i = Math.floor(el * 24);
+        if(i >= n){ EY.busy = false; EY.side = side; G.v.N[2] = side; if(T < 0) G.draw(); return false; }
+        if(i !== k){ k = i; var f = from + i; G.v.N = [f % 8, Math.floor(f / 8), side || i < n - 3 ? 1 : (n - i) / 4]; if(T < 0) G.draw(); }
+      });
+    }
+    function eyeBlink(){ if(!EY.side) eyePlay(0, 10, 0); }
+    function eyeOut(){ if(!EY.side) eyePlay(10, 11, 1); }
+    function eyeBack(){ if(EY.side) eyePlay(21, 11, 0); }
+    function eyeLife(){ /* в покое моргает раз в 3–7 с, как обычный человек */
+      clearTimeout(EY.t); if(!vis || document.hidden || reduced) return;
+      EY.t = setTimeout(function(){ if(T < 0){ if(EY.side && !EY.hold) eyeBack(); else eyeBlink(); } eyeLife(); }, 3000 + Math.random() * 4000);
+    }
+    function eyeLoad(){ if(EY.im || !G || reduced) return; var im = EY.im = new Image(); im.decoding = 'async';
+      im.onload = function(){ var go = function(){ EY.ok = !!G && G.eyes(im); eyeLife(); }; if(im.decode) im.decode().then(go, go); else go(); };
+      im.src = 'assets/hero/roch-eyes.webp?v=1'; }
+    /* палец или курсор — фонарик: контур под ним разгорается. Касание — следующая идея */
+    var pm = MOT.spring(0, 70, 15, function(v){ if(G){ G.v.M[2] = v; if(T < 0) G.draw(); } });
+    function at(e){ if(!G) return; var r = br.getBoundingClientRect(); G.v.M[0] = (e.clientX - r.left) / r.width; G.v.M[1] = (e.clientY - r.top) / r.height; if(T < 0) G.draw();
+      /* мышь у телефона — смотрит на телефон, ушла — снова на зрителя */
+      if(e.pointerType === 'mouse' && T < 0 && P1){ var b = box.getBoundingClientRect(), on = Math.abs(e.clientX - b.left - P1[0]) < pw * .6 && Math.abs(e.clientY - b.top - P1[1]) < P1.h * .55; if(on !== !!EY.hold){ EY.hold = on; if(on) eyeOut(); else eyeBack(); } } }
+    hit.addEventListener('pointermove', function(e){ at(e); if(e.pointerType === 'mouse') pm.to(1); }, { passive: true });
+    hit.addEventListener('pointerdown', function(e){ at(e); pm.to(1.4); }, { passive: true });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(n){ hit.addEventListener(n, function(e){ pm.to(n === 'pointerup' && e.pointerType === 'mouse' ? 1 : 0); }, { passive: true }); });
+    hit.addEventListener('click', function(e){
+      if(!lit || !box.classList.contains('lit')) return;
+      /* касание пустого места под телефон — тоже «написать свою», как и касание записки */
+      var r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, s = set[Math.max(0, cur)], inP = Math.abs(x - P1[0]) < pw * .6 && Math.abs(y - P1[1]) < P1.h * .55;
+      if(s && s.you && inP){ write(); return; }
+      if(!reduced){ beats = 0; beat(); }
+    });
+    /* ═══ своя идея: assets/js/mine-app.js (экраны) и mine.js (записка, телефон) грузятся, когда страница свободна, или по нажатию ═══ */
+    var lib = 0, wait = [];
+    function need(fn){
+      if(window.RochMine && window.RochMine.open){ if(lib !== 2){ lib = 2; hook(); } if(fn) fn(); return; }
+      if(fn) wait.push(fn); if(lib) return; lib = 1;
+      ['mine-app', 'mine'].forEach(function(f, i){
+        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=3'; sc.async = false; /* по порядку: сначала экраны, потом записка */
+        if(i) sc.onload = function(){ if(!window.RochMine || !window.RochMine.open) return; need(); wait.splice(0).forEach(function(g){ g(); }); };
+        sc.onerror = function(){ lib = 0; var go = wait.length; wait = []; if(go) openAsk('proto', 'mine', ''); }; /* сеть упала — кнопка всё равно ведёт к разговору */
+        document.head.appendChild(sc);
+      });
+    }
+    function rect(e){ return e.getBoundingClientRect(); }
+    function hook(){
+      window.RochMine.init({
+        en: function(){ return LANG === 'en'; }, reduced: reduced, tween: tweenF, spring: MOT.spring, lock: lockScroll, track: function(m){ track('cta_click', m + '|' + LANG); },
+        cta: function(){ return tpl(MD.cta.idea[LANG === 'en' ? 1 : 0]); }, ask: askMine,
+        scene: {
+          note: function(){ var r = rect(box); return { left: r.left + N1[0] - nw / 2, top: r.top + N1[1] - N1.h / 2, width: nw, height: N1.h }; },
+          phone: function(){ var r = rect(box); return { left: r.left + P1[0] - pw / 2, top: r.top + P1[1] - P1.h / 2, width: pw, height: P1.h }; },
+          away: function(v){ away = v; var s = set[0]; if(s && s.mine) s.p.firstChild.style.opacity = v ? 0 : ''; },
+          clear: function(){ run++; T = -1; clearTimeout(timer); box.classList.remove('ask'); set.forEach(function(s){ hide(s.n); hide(s.g); hide(s.p); }); },
+          pause: function(v){ held = v; REST.hold(v); clearTimeout(timer); if(v){ onLand = null; } else if(T < 0 && auto() && !reduced) timer = setTimeout(beat, 900); },
+          play: function(item, at, cb){
+            MINE = item; run++; T = -1; build(); fit(); box.classList.remove('ask');
+            if(reduced){ still(); cb(); return; }
+            onLand = cb; beat(); T = at; paint();
+          }
+        }
+      });
+    }
+    function write(){ need(function(){ window.RochMine.open(); }); }
+    wb.addEventListener('pointerenter', function(){ if(document.fonts && document.fonts.load) document.fonts.load('700 36px RochHand', LANG === 'en' ? 'a' : 'аa'); }); /* почерк — только тому, кто потянулся к кнопке */
+    wb.addEventListener('click', write);
+    wo.addEventListener('click', function(){ need(function(){ window.RochMine.show(); }); });
     if(window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener('resize', fit);
-    fit(); imgs();
-    var start = function(){ box.classList.add('lit'); if(reduced){ go(AT[0][0], AT[0][1]); say_(0); return; } tour(0); }, lit = false;
+    build(); fit();
+    function start(){ if(lit) return; lit = true; setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(function(){ need(); }, { timeout: 3000 }); else need(); }, 2500); G = glow(); if(G) G.size(); if(reduced) still(); else intro(); }
+    var ready = function(){ if(img.decode) img.decode().then(start, start); else start(); };
     onSeen(box, function(v){
       vis = v; box.classList.toggle('vis', v);
-      if(!v){ clear(); return; }
-      if(!lit){ lit = true; setTimeout(start, reduced ? 0 : 1150); } else if(!held && box.classList.contains('lit') && !(loops >= 3 && R === 1)) tour(idx < 0 || idx > 2 ? 0 : idx);
+      if(!v){ clearTimeout(timer); clearTimeout(EY.t); return; }
+      if(EY.ok) eyeLife();
+      if(!lit){ if(img.complete && img.naturalWidth) ready(); else { img.addEventListener('load', ready, { once: true }); img.addEventListener('error', start, { once: true }); } }
+      else if(box.classList.contains('lit') && !reduced && T < 0 && auto()){ clearTimeout(timer); timer = setTimeout(beat, 500); }
     }, .15);
-    document.addEventListener('visibilitychange', function(){ if(document.hidden) clear(); else if(vis && lit && !held && R < 1) tour(idx < 0 || idx > 2 ? 0 : idx); });
+    document.addEventListener('visibilitychange', function(){ clearTimeout(timer); clearTimeout(EY.t); if(!document.hidden && EY.ok) eyeLife(); if(!document.hidden && box.classList.contains('lit') && !reduced && T < 0 && auto()) timer = setTimeout(beat, 700); });
   })();
 
   /* ═══ «ЕСТЬ ИДЕЯ / ЕСТЬ ПРОДУКТ»: одна развилка на всю страницу ═══
@@ -7397,7 +7583,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-only]'), function(el){ el.hidden = el.getAttribute('data-only') !== VIEW.mode; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ai]'), function(a){ a.setAttribute('href', product ? '/rochai' : '/rochai?intake=idea'); });
-    onSvc('.hr-st', 'on'); onSvc('.rung[data-svc]', 'here');
+    onSvc('.rung[data-svc]', 'here');
     setHead('how', HOW_H[VIEW.mode], move); setHead('ideas', IDEAS_H[VIEW.mode], move);
     /* цены: рекомендованный формат — на верхнем месте. Карточки стоят, меняется содержимое */
     var A = byId('slotA'), B = byId('slotB');
@@ -7423,7 +7609,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     var live = byId('tlOut'); if(live) live.setAttribute('aria-live', 'off');
     renderMode(user);
     if(morphMode) morphMode();
-    if(lensMode) lensMode(user);
+    if(mindMode) mindMode(user);
     if(user){
       byId('modeSay').textContent = (LANG === 'en' ? 'Page updated: ' : 'Страница обновлена: ') + heroText();
       try{
@@ -7569,6 +7755,12 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     setRadio('akQ', s); ASK.touchedSvc = false;
     askShow(from); markUrl(false); pane('quick'); track('cta_click', 'ask:' + meta(from));
   }
+  /* «Напишите свою» → заявка: идея уже в тексте, человек видит её и может поправить. Написанное руками не затираем */
+  function askMine(name){
+    var m = LANG === 'en' ? 'My idea: “' + name + '”.' : 'Моя идея: «' + name + '».', f = byId('akText');
+    if(!f.value.trim() || f.value === ASK.mine){ f.value = m; ASK.mine = m; }
+    ASK.pushed = !!(history.state && history.state.mine); openAsk('proto', 'mine', '');
+  }
   function defaults(){
     if(!ASK.touchedStage) setRadio('akStage', radio('akStage') === 'proto' ? 'proto' : VIEW.mode);
     if(!ASK.touchedSvc) setRadio('akS', recSvc());
@@ -7673,7 +7865,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     });
     pullClose(askBox, closeAsk);
   })();
-  function askDirty(){ return ASK.pane !== 'quick' && !!(val('akDesc') || val('akTask')) || !!val('akText'); }
+  function askDirty(){ return ASK.pane !== 'quick' && !!(val('akDesc') || val('akTask')) || !!val('akText') && byId('akText').value !== ASK.mine; }
   /* клавиатура телефона: лист поднимается над ней и ужимается по видимой высоте, поэтому поле и кнопка не прячутся */
   function fitKb(){
     var v = window.visualViewport; if(!v || !askOpen()) return;
@@ -7687,7 +7879,7 @@ html[data-mode="product"] .ln-mk{opacity:1;transform:none}
     var q = null; try{ q = new URLSearchParams(location.search); }catch(e){}
     var m = q && q.get('mode'), cn = byId('casesN'); if(cn) cn.textContent = '· ' + PROJECTS.length;
     VIEW.mode = m === 'product' ? 'product' : 'idea';
-    renderMode(false); if(morphMode && VIEW.mode === 'product') morphMode(); if(lensMode) lensMode(false);
+    renderMode(false); if(morphMode && VIEW.mode === 'product') morphMode(); if(mindMode) mindMode(false);
     if(location.hash === '#brief') openBriefFromUrl();
   })();
 

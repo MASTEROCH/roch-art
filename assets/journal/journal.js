@@ -19,9 +19,9 @@
   }
   all('.lt button').forEach(function(b){ b.addEventListener('click', function(){ lang(b.getAttribute('data-l'), true); }); });
   var rd = D.querySelector('.rd'), side = null, tick = false;
-  /* чтение ведёт сцену сбоку: вразброс → самолёт к середине → полёт → экран приложения к последним словам */
-  var MAP = [[0, .2], [.06, .8], [.42, 3], [.76, 5], [.94, 7.8], [1, 8.6]];
-  function at(p){ for(var i = 1; i < MAP.length; i++) if(p <= MAP[i][0]){ var a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 8.6; }
+  /* чтение ведёт сцену сбоку: вразброс → самолёт к трети → покраска → полёт → экран приложения к последним словам */
+  var MAP = [[0, .2], [.06, .8], [.32, 2.7], [.7, 7.1], [.8, 8.7], [.95, 11.2], [1, 12.4]];
+  function at(p){ for(var i = 1; i < MAP.length; i++) if(p <= MAP[i][0]){ var a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 12.4; }
   function read(){
     tick = false; var b = all('.body').filter(function(x){ return x.offsetParent !== null; })[0]; if(!b) return;
     var r = b.getBoundingClientRect(), p = Math.max(0, Math.min(1, (window.innerHeight * .62 - r.top) / Math.max(1, r.height)));
