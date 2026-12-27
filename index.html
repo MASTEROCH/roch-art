@@ -1958,7 +1958,7 @@ html[lang="en"] .bz-hero h1{font-size:clamp(26px,8vw,50px)}
 
 /* ---- Behind ROCH ---- */
 .bh{display:grid;gap:22px}
-.bh-stage{position:relative;height:330px;border-radius:28px;overflow:hidden;cursor:pointer;outline-offset:4px;-webkit-tap-highlight-color:transparent;
+.bh-stage{position:relative;height:440px;border-radius:28px;overflow:hidden;cursor:pointer;outline-offset:4px;-webkit-tap-highlight-color:transparent;
   background:radial-gradient(62% 20% at 50% 84%,rgba(205,232,170,.20),transparent 100%),radial-gradient(75% 62% at 50% 44%,rgba(120,170,90,.20),transparent 74%),linear-gradient(180deg,#0B110D,#0A0F0C);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 30px 80px rgba(0,0,0,.4)}
 .bh-stage canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1973,7 +1973,7 @@ html[lang="en"] .bz-hero h1{font-size:clamp(26px,8vw,50px)}
 .bh-cta{margin-top:24px;min-height:54px}
 @media (min-width:1024px){
   .bh{grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-  .bh-stage{height:540px}
+  .bh-stage{height:580px}
   .bh-cta{width:auto;padding-left:26px;padding-right:26px}
 }
 
@@ -6281,23 +6281,23 @@ html[lang="en"][data-mode="idea"] .bz-hero h1{font-size:calc(var(--h1)*.76)}
 
 
   /* ---- Behind ROCH: сцена грузится отдельным файлом, когда блок близко (assets/js/plane.js). Фазы сцены зажигают строки
-     манифеста: детали на столе → самолёт → покрашен и взлетел; потом из тех же деталей складывается экран приложения. Касание — сыграть ещё раз ---- */
+     манифеста: детали на коврике → самолёт → покрашен и взлетел; потом коврик становится телефоном, а детали — его экраном.
+     Касание телефона в конце запускает самолёт ещё раз, касание мимо — вся история сначала ---- */
   (function behind(){
     var st = byId('bhStage'), ul = byId('bhLines'); if(!st || !ul) return;
     var li = ul.children, api = null, asked = false;
     var lit = function(n){ for(var i = 0; i < li.length; i++) li[i].classList.toggle('lit', i < n); };
     if(reduced) lit(3);
-    var word = function(){ return LANG === 'en' ? 'Launch' : 'Запустить'; };
     var load = function(){
       if(asked) return; asked = true;
-      var sc = document.createElement('script'); sc.src = '/assets/js/plane.js?v=3'; sc.async = true;
-      sc.onload = function(){ if(window.RochPlane) api = window.RochPlane.mount(st, { reduced: reduced, touch: TOUCH, label: word(), onPhase: lit }); };
+      var sc = document.createElement('script'); sc.src = '/assets/js/plane.js?v=4'; sc.async = true;
+      sc.onload = function(){ if(window.RochPlane) api = window.RochPlane.mount(st, { reduced: reduced, touch: TOUCH, lang: LANG, onPhase: lit }); };
       sc.onerror = function(){ lit(3); };
       document.head.appendChild(sc);
     };
-    planeLang = function(){ if(api) api.label(word()); };
+    planeLang = function(){ if(api) api.lang(LANG); };
     if('IntersectionObserver' in window) new IntersectionObserver(function(en, o){ if(en[0].isIntersecting){ o.disconnect(); load(); } }, { rootMargin: '500px 0px' }).observe(st); else load();
-    st.addEventListener('click', function(){ if(api) api.replay(); });
+    st.addEventListener('click', function(e){ if(api) api.replay(e); });
     st.addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && api){ e.preventDefault(); api.replay(); } });
   })();
 

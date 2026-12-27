@@ -14,14 +14,14 @@
     D.title = H.getAttribute('data-title-' + x) || D.title;
     all('a[data-keep]').forEach(function(a){ a.href = a.getAttribute('data-keep') + (x === 'en' ? (a.getAttribute('data-keep').indexOf('?') < 0 ? '?lang=en' : '&lang=en') + (a.getAttribute('data-hash') || '') : (a.getAttribute('data-hash') || '')); });
     mount();
-    scenes.forEach(function(s){ s.label(x === 'en' ? 'Launch' : 'Запустить'); });
+    scenes.forEach(function(s){ s.lang(x); });
     read();
   }
   all('.lt button').forEach(function(b){ b.addEventListener('click', function(){ lang(b.getAttribute('data-l'), true); }); });
   var rd = D.querySelector('.rd'), side = null, tick = false;
-  /* чтение ведёт сцену сбоку: вразброс → самолёт к трети → покраска → полёт → экран приложения к последним словам */
-  var MAP = [[0, .2], [.06, .8], [.32, 2.7], [.7, 7.1], [.8, 8.7], [.95, 11.2], [1, 12.4]];
-  function at(p){ for(var i = 1; i < MAP.length; i++) if(p <= MAP[i][0]){ var a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 12.4; }
+  /* чтение ведёт сцену сбоку: набор на коврике → самолёт к трети → покраска → полёт → коврик становится телефоном → запуск на последних словах */
+  var MAP = [[0, .2], [.06, .9], [.16, 2], [.34, 3.75], [.7, 7.2], [.79, 8.7], [.93, 11.9], [1, 17.6]];
+  function at(p){ for(var i = 1; i < MAP.length; i++) if(p <= MAP[i][0]){ var a = MAP[i - 1], b = MAP[i]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); } return 17.6; }
   function read(){
     tick = false; var b = all('.body').filter(function(x){ return x.offsetParent !== null; })[0]; if(!b) return;
     var r = b.getBoundingClientRect(), p = Math.max(0, Math.min(1, (window.innerHeight * .62 - r.top) / Math.max(1, r.height)));
@@ -33,7 +33,7 @@
   /* сцена заводится, когда её версия языка видна: у скрытой нет размера */
   function mount(){ all('.stage[data-plane]').forEach(function(st){
     if(st.__on || st.offsetParent === null || !window.RochPlane) return; st.__on = true;
-    var kind = st.getAttribute('data-plane'), api = window.RochPlane.mount(st, { reduced: reduced, touch: touch, only: kind === 'cover' ? 'plane' : '', scrub: kind === 'read', label: l === 'en' ? 'Launch' : 'Запустить' });
+    var kind = st.getAttribute('data-plane'), api = window.RochPlane.mount(st, { reduced: reduced, touch: touch, only: kind === 'cover' ? 'plane' : '', scrub: kind === 'read', lang: l });
     scenes.push(api); if(kind === 'read') side = api;
   }); }
   lang(l, false);
