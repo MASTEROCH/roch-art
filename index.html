@@ -534,9 +534,9 @@ h1 .w i{animation-delay:var(--wd)}
 .bc-ava{width:20px;height:20px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--lime),0 0 10px rgba(212,255,79,.45)}
 .me-pic{position:relative;margin:0 0 12px;aspect-ratio:4/5;border-radius:var(--r-l);overflow:hidden;background:#040605;
   box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(212,255,79,.16)}
-.me-pic > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.07);
+.me-pic > img,.me-pic > canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.07);
   transition:transform 1.8s var(--ease-out)}
-.me-pic.in > img{transform:none}
+.me-pic.in > img,.me-pic.in > canvas{transform:none}
 .me-pic::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,6,5,0) 55%,rgba(4,6,5,.9) 100%)}
 .me-pic figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:2;display:flex;flex-direction:column;gap:4px}
 /* подпись на портрете — тот же жидкий металл, что в подвале: капли ртути собираются в знак, пока портрет въезжает в экран */
@@ -564,8 +564,9 @@ h1 .w i{animation-delay:var(--wd)}
      Роч 29.10: «лицо обрезано на фото на десктопе». Рамка сама выбирает: вертикальная — фото заполняет её (лицо целиком),
      широкая — фото вписано целиком, края растворяются в тёмной рамке. */
   #about .me-pic{container-type:size}
-  #about .me-pic > img{object-position:50% 22%;transform:none}
+  #about .me-pic > img,#about .me-pic > canvas{object-position:50% 22%;transform:none}
   @container (min-aspect-ratio:9/10){
+    #about .me-pic > canvas{object-fit:contain;object-position:50% 100%}
     #about .me-pic > img{object-fit:contain;object-position:50% 100%;
       -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);
               mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
@@ -1833,9 +1834,6 @@ html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 .pj-case dd{margin:0;font-size:var(--t-m);font-weight:500;line-height:var(--lh-t);color:var(--text2)}
 .proj-btns{flex-wrap:wrap}.proj-btns .btn{flex:1 1 160px;width:auto}
 
-/* ---- «Кто»: живой портрет ложится поверх снимка и проявляется, только когда готов ---- */
-.me-pic > img.me-live{opacity:0;transition:opacity 1.1s var(--ease),transform 1.8s var(--ease-out)}
-.me-pic > img.me-live.on{opacity:1}
 .me-t p + p{margin-top:10px}
 
 /* ---- Behind ROCH ---- */
@@ -2845,7 +2843,7 @@ html:not([data-mode="product"]) .mh-tg{font-size:var(--t-s)}
   </div>
   <div class="ab">
     <figure class="me-pic reveal">
-      <img src="assets/roch-chair.webp" width="1080" height="1440" alt="ROCH — Роман Чернявский" loading="lazy" decoding="async">
+      <img src="assets/roch-chair.webp" data-eyes="assets/roch-chair-eyes.webp?v=1" width="1080" height="1440" alt="ROCH — Роман Чернявский" loading="lazy" decoding="async">
       <figcaption><div class="foot-lm me-lm"><img class="foot-logo" src="assets/logo-foot.png" width="379" height="160" alt=""></div><span>Роман Чернявский</span></figcaption>
     </figure>
     <div class="me reveal">
@@ -6056,7 +6054,7 @@ html:not([data-mode="product"]) .mh-tg{font-size:var(--t-s)}
       gl.uniform1i(U.u_tex, 0); gl.uniform3f(U.u_a, 212 / 255, 1, 79 / 255);
       box.appendChild(cv);
       var vis = false, lost = false, raf = 0, t0 = performance.now(), lx = 0, ly = 0, tlx = 0, tly = 0, sh0 = -1, lastShine = -1e9, shown = false;
-      var TAU = Math.PI * 2, bw = 0, bh = 0, bTop = 0, fN = 0, lastDraw = 0, lastT = 0, lastInput = performance.now(), pv = -1, wasDone = false, drb = new Float32Array(NDR * 3);
+      var TAU = Math.PI * 2, bw = 0, bh = 0, bTop = 0, fN = 0, lastDraw = 0, lastT = 0, lastInput = performance.now(), pv = -1, wasDone = false, lastY = -1, still = 0, held = false, drb = new Float32Array(NDR * 3);
       if('ResizeObserver' in window) new ResizeObserver(function(){ bw = 0; }).observe(box);
       /* нагрев: без прокрутки и курсора 6 с, сборка закончена — металл засыпает; на телефоне 30 к/с */
       var wake = function(){ lastInput = performance.now(); if(vis && !raf && !lost) raf = requestAnimationFrame(frame); };
@@ -6087,6 +6085,10 @@ html:not([data-mode="product"]) .mh-tg{font-size:var(--t-s)}
         var yc = bTop - window.scrollY + bh / 2;
         /* прогресс сборки: знак въезжает снизу — 0, поднялся до 70 % экрана — 1; пружина 6/с */
         var p = Math.max(0, Math.min(1, (1 - yc / vh) / .3));
+        /* прокрутка встала на полпути — знак дособирается сам и держится целым, пока не уйдёт вниз за край: каплями его никто не должен застать */
+        if(window.scrollY !== lastY){ lastY = window.scrollY; still = now; }
+        if(p <= .02) held = false; else if(now - still > 380) held = true;
+        if(held) p = 1;
         if(pv < 0) pv = p; else pv += (p - pv) * Math.min(1, dt * 6);
         if(pv > .97 && !wasDone){ wasDone = true; if(now - lastShine > 8000){ lastShine = now; sh0 = now + 120; } }
         if(pv < .6) wasDone = false;
@@ -6360,18 +6362,30 @@ html:not([data-mode="product"]) .mh-tg{font-size:var(--t-s)}
     st.addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && api){ e.preventDefault(); api.replay(); } });
   })();
 
-  /* ---- живой портрет в «Кто»: петля накладывается на обычный снимок и проявляется, только когда загружена и раскодирована.
-     «Уменьшить движение», экономия трафика, 2G или ошибка — остаётся снимок. Анимированный WebP, а не видео: в режиме
-     энергосбережения iPhone останавливает любое видео и рисует на нём кнопку (#2281) ---- */
+  /* ---- живой портрет в «Кто»: моргает раз в 3–7 с, как обычный человек, и всегда смотрит на зрителя. Поверх снимка лежит прозрачный холст
+     с тем же кадрированием, на нём рисуется только полоска глаз (248×108). Между морганиями не работает ничего.
+     «Уменьшить движение», экономия трафика, 2G или ошибка — остаётся снимок ---- */
   (function livePortrait(){
-    var im = document.querySelector('.me-pic > img[data-live]'), c = navigator.connection; if(!im || reduced) return;
+    var im = document.querySelector('.me-pic > img[data-eyes]'), c = navigator.connection; if(!im || reduced || !('IntersectionObserver' in window)) return;
     if(c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
-    var go = function(){
-      var v = new Image(); v.className = 'me-live'; v.alt = ''; v.decoding = 'async'; v.setAttribute('aria-hidden', 'true');
-      v.onload = function(){ var add = function(){ im.parentNode.insertBefore(v, im.nextSibling); requestAnimationFrame(function(){ requestAnimationFrame(function(){ v.classList.add('on'); }); }); }; if(v.decode) v.decode().then(add, add); else add(); };
-      v.src = im.getAttribute('data-live');
-    };
-    if('IntersectionObserver' in window) new IntersectionObserver(function(en, o){ if(en[0].isIntersecting){ o.disconnect(); go(); } }, { rootMargin: '300px 0px' }).observe(im); else go();
+    var X = 364, Y = 346, W = 248, H = 108, N = 13, cv, g, at = null, vis = false, timer = 0, busy = false;
+    function wink(twice){
+      var t0 = 0, k = -1; busy = true;
+      requestAnimationFrame(function f(now){
+        if(!t0) t0 = now; var i = Math.floor((now - t0) / 41.7);
+        if(i >= N || !vis){ g.clearRect(X, Y, W, H); busy = false; if(vis && twice) timer = setTimeout(wink, 130); else plan(); return; }
+        if(i !== k){ k = i; g.clearRect(X, Y, W, H); g.drawImage(at, i % 5 * W, Math.floor(i / 5) * H, W, H, X, Y, W, H); }
+        requestAnimationFrame(f);
+      });
+    }
+    function plan(first){ clearTimeout(timer); if(!vis || !at || busy) return; timer = setTimeout(function(){ if(document.hidden) plan(); else wink(!first && Math.random() < .16); }, first ? 1300 : 3000 + Math.random() * 4000); }
+    function load(){
+      var m = new Image(); m.decoding = 'async';
+      m.onload = function(){ var go = function(){ cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1440; cv.setAttribute('aria-hidden', 'true'); g = cv.getContext('2d'); if(!g) return; im.parentNode.insertBefore(cv, im.nextSibling); at = m; plan(true); }; if(m.decode) m.decode().then(go, go); else go(); };
+      m.src = im.getAttribute('data-eyes');
+    }
+    new IntersectionObserver(function(en, o){ if(en[0].isIntersecting){ o.disconnect(); load(); } }, { rootMargin: '400px 0px' }).observe(im);
+    new IntersectionObserver(function(en){ var v = en[0].isIntersecting; if(v === vis) return; vis = v; if(v) plan(true); else clearTimeout(timer); }, { threshold: .35 }).observe(im);
   })();
 
   /* смена языка: заголовки и печати собираются заново из исходных строк */
