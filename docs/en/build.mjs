@@ -28,6 +28,7 @@ const EXTRA = { 'От идеи до прототипа за 24 часа.': HERO.
 /* те же правила, что money()/P()/tpl() на странице, для английского */
 const money = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const P = k => { const a = k.split('.'), o = OFFERS[a[0]]; if (k === 'rest') return money(OFFERS.proto.sum - OFFERS.review.sum); if (k === 'minus') return '−' + money(OFFERS.review.sum);
+  if (a[1] === 'half') return money(o.sum / 2);
   if (a[1] && a[1] !== 'sum') return o[a[1]][1].replace(/(\d) /g, '$1\u00a0'); return (o.from && !a[1] ? 'from\u00a0' : '') + money(o.sum); };
 const tpl = s => s.replace(/\{([a-z.]+)\}/g, (_, k) => P(k));
 
@@ -50,7 +51,7 @@ const HEAD = [
   ['<meta property="og:locale" content="ru_RU">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="ru_RU">'],
   ['"name":"Роман Чернявский","alternateName":["Roman Chernyavsky","ROCH"]', '"name":"Roman Chernyavsky","alternateName":["Роман Чернявский","ROCH"]'],
   ['"name":"Разбор продукта"', '"name":"Product Review"'], ['Видео о том, где вы теряете клиентов, три правки по приоритету и эскиз. 2 рабочих дня.', 'A video on where you lose customers, three prioritized fixes and a sketch. 2 business days.'],
-  ['"name":"Живой прототип"', '"name":"Interactive Prototype"'], ['Путь клиента от входа до заказа, до пяти экранов, идея на одной странице и вопросы для клиентов. Первая версия за 24 часа, с правками 3 рабочих дня.', 'The customer’s path from entry to order, up to five screens, your idea on one page and questions for customers. First version in 24 hours, 3 business days with edits.'],
+  ['"name":"Живой прототип"', '"name":"Interactive Prototype"'], ['Путь клиента от входа до заказа, идея на одной странице и вопросы для клиентов. Первая версия за 24 часа, с правками 3 рабочих дня.', 'The customer’s path from entry to order, your idea on one page and questions for customers. First version in 24 hours, 3 business days with edits.'],
   ['"name":"Запуск с AppHUB"', '"name":"MVP with AppHUB"'], ['Первая рабочая версия сервиса. От 2 недель по согласованному плану.', 'The first working version of the service. From 2 weeks, by an agreed plan.'],
 ];
 const iBody = S.indexOf('<body'), iData = S.indexOf('<!-- ============ ЕДИНЫЙ ИСТОЧНИК ЦЕН'); if (iBody < 0 || iData < 0) die('не нашёл начало тела или блок цен');
