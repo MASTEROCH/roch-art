@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дизайн-система roch-art.com</title><style id="ds"></style><style>
+@font-face{font-family:RochHand;src:url(/assets/fonts/caveat-cyrillic.woff2) format('woff2');font-weight:400 700}
+*{box-sizing:border-box;margin:0}body{background:radial-gradient(110vmax 56vmax at 50% -22vmax,rgba(206,216,224,.115),transparent 68%) var(--bg);color:var(--text);font:400 var(--t-l)/var(--lh-t) var(--font);-webkit-font-smoothing:antialiased;padding:72px 64px 96px;max-width:1500px;margin:auto}
+h1{font-size:var(--d-l);line-height:1;letter-spacing:var(--tr-num)}h1+p{margin-top:16px;max-width:36em;color:var(--text2);font-size:var(--lead)}
+section{margin-top:88px}h2{font-size:var(--h2);letter-spacing:var(--tr-num);line-height:var(--lh-d);margin-bottom:28px}
+.r{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:baseline;padding:14px 0;border-top:1px solid var(--stroke)}.r small,.c small{font-size:var(--t-s);color:var(--text3);font-variant-numeric:tabular-nums}.r b{font-weight:700;white-space:nowrap;overflow:hidden}
+.g{display:flex;flex-wrap:wrap;gap:20px}.c{display:grid;gap:10px}.rd i{display:block;width:132px;height:132px;background:var(--lq),rgba(20,22,24,.72);box-shadow:var(--lq-rim)}
+.cl i{display:block;width:176px;height:112px;border-radius:var(--r-m);box-shadow:inset 0 0 0 1px var(--stroke)}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 26px;border:0;border-radius:var(--r-full);font:600 var(--t-l)/1 var(--font);letter-spacing:var(--tr-t);cursor:pointer;transition:transform var(--m-m) var(--spring)}.btn:active{transform:scale(.96)}
+.b1{color:var(--ink);background:linear-gradient(180deg,#E3FF7E,#D0FB45 50%,#BFEC2B);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 14px 28px -14px rgba(180,230,40,.7)}.b2{color:#fff;background:var(--lq),rgba(20,22,24,.72);box-shadow:var(--lq-rim)}.b3{color:var(--paper);background:var(--paper-ink)}
+.mo{position:relative;height:44px;border-radius:var(--r-full);background:rgba(255,255,255,.05)}.mo i{position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;background:#fff}.mt:hover i,.mt.go i{left:calc(100% - 40px)}
+.pap{padding:44px;border-radius:var(--r-xl);background:var(--paper);color:var(--paper-ink)}.pap p{font:700 var(--t-4xl)/1.1 RochHand,cursive}
+.nest{display:grid;place-items:center;width:240px;height:180px;border-radius:var(--r-l);background:rgba(255,255,255,.08)}.nest div{width:224px;height:164px;border-radius:var(--r-m);background:rgba(255,255,255,.1);display:grid;place-items:center}.nest span{width:212px;height:152px;border-radius:var(--r-s);background:#fff}
+</style></head><body>
+<h1>Дизайн-система</h1><p>roch-art.com. Значения читаются из самого сайта, поэтому этот лист не устаревает. Правила и причины: README.md рядом.</p>
+<section><h2>Текст</h2><div id="tx"></div></section>
+<section><h2>Форма</h2><div class="g rd" id="rd"></div><div class="g" style="margin-top:36px;align-items:center"><div class="nest"><div><span></span></div></div><p style="max-width:22em;color:var(--text2)">Внутренний радиус равен внешнему минус отступ. 26 − 8 = 18, 18 − 6 = 12. Поэтому углы вложенных плашек идут параллельно.</p></div></section>
+<section><h2>Цвет</h2><div class="g cl" id="cl"></div></section>
+<section><h2>Кнопки</h2><div class="g" style="align-items:center"><button class="btn b1">Главное действие, одно на экран</button><button class="btn b2">Всё остальное</button></div><div class="pap" style="margin-top:28px"><p>На бумаге пишут от руки</p><button class="btn b3" style="margin-top:20px">Кнопка на бумаге</button></div></section>
+<section><h2>Движение</h2><p style="color:var(--text2);margin-bottom:20px">Наведите на строку: шарик проедет с этой скоростью и по этой кривой.</p><div id="mo"></div></section>
+<script>
+fetch('/index.html').then(function(r){ return r.text(); }).then(function(s){
+  var a = s.indexOf('/* ds:start'), b = s.indexOf('/* ds:end */'), css = s.slice(a, b), V = {}; document.getElementById('ds').textContent = css;
+  css.replace(/(--[\w-]+)\s*:\s*([^;]+);/g, function(m, k, v){ if(!(k in V)) V[k] = v.trim(); });
+  var $ = function(i){ return document.getElementById(i); }, T = [['--d-l','$1 500'],['--d-m','24 часа'],['--d-s','$490'],['--h2-xl','От идеи до прототипа'],['--h2','Сегодня идея. Завтра она в телефоне.'],['--h3','Покажу её в телефоне'],['--h4','Студии и игры, над которыми работал'],['--lead','Через сутки первая версия вашего приложения откроется в телефоне.'],['--t-4xl','Можно нажимать'],['--t-3xl','Можно нажимать'],['--t-2xl','Можно нажимать'],['--t-xl','Можно нажимать'],['--t-l','Основной текст. Его читают, поэтому он не мельче семнадцати.'],['--t-m','Подпись под кнопкой'],['--t-s','Подпись под снимком'],['--t-xs','Метка'],['--t-2xs','МЕТКА']];
+  $('tx').innerHTML = T.map(function(t){ var big = /^--(d|h)/.test(t[0]) || /4xl|3xl|2xl/.test(t[0]); return '<div class="r"><small>' + t[0] + '<br>' + V[t[0]] + '</small><b style="font-size:var(' + t[0] + ');line-height:1.12;letter-spacing:var(' + (/^--d|h2/.test(t[0]) ? '--tr-num' : big ? '--tr-d' : '--tr-t') + ');font-weight:' + (big ? 700 : 400) + '">' + t[1] + '</b></div>'; }).join('');
+  $('rd').innerHTML = ['--r-line','--r-xs','--r-s','--r-m','--r-l','--r-xl','--r-2xl','--r-icon','--r-full'].map(function(k){ return '<div class="c"><i style="border-radius:var(' + k + ')"></i><small>' + k + ' · ' + V[k] + '</small></div>'; }).join('');
+  $('cl').innerHTML = ['--bg','--card','--text','--text2','--text3','--lime','--ink','--paper','--paper-ink'].map(function(k){ return '<div class="c"><i style="background:var(' + k + ')"></i><small>' + k + '<br>' + V[k] + '</small></div>'; }).join('');
+  $('mo').innerHTML = [['--m-xs','--ease'],['--m-s','--ease'],['--m-m','--spring'],['--m-l','--ease-out'],['--m-xl','--ease-io'],['--m-xl','--ease-in']].map(function(m){ return '<div class="r mt"><small>' + m[0] + ' ' + V[m[0]] + '<br>' + m[1] + '</small><div class="mo"><i style="transition:left var(' + m[0] + ') var(' + m[1] + ')"></i></div></div>'; }).join('');
+});
+</script></body></html>

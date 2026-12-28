@@ -23,7 +23,7 @@ function literal(mark, from = 0) {
 const DICT = Object.assign(literal('var I18N_EN = {'), literal('})({', S.indexOf('I18N_EN[k] = sup[k]')).constructor === Object ? literal('({', S.indexOf('I18N_EN[k] = sup[k]')) : {});
 const MD = literal('var MD = {'), HERO = literal('var HERO = {').idea.en;
 const OFFERS = JSON.parse(/id="rochOffers">([\s\S]*?)<\/script>/.exec(S)[1]);
-const EXTRA = { 'Своя идея': 'Your idea', 'От идеи до прототипа за 3 дня.': HERO.map(l => l.join(' ')).join(' ').replace(/\u00a0/g, ' ') };
+const EXTRA = { 'От идеи до прототипа за 24 часа.': HERO.map(l => l.join(' ')).join(' ').replace(/\u00a0/g, ' ') };
 
 /* те же правила, что money()/P()/tpl() на странице, для английского */
 const money = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -40,23 +40,23 @@ const attr = (tag, n) => { const m = new RegExp('\\s' + n + '="([^"]*)"').exec(t
 /* ── шапка ── */
 const HEAD = [
   ['<html lang="ru">', '<html lang="en" data-mode="idea">'],
-  ['ROCH — прототип вашей идеи за 3 дня и разбор продукта · Роман Чернявский', 'ROCH — a prototype of your idea in 3 days and product reviews · Roman Chernyavsky'],
-  ['Роман Чернявский, продуктовый стратег и креативный директор. Живой прототип идеи за 3 рабочих дня — $1 500. Разбор работающего продукта за 2 рабочих дня — $490. Для запуска подключаю AppHUB.', 'Roman Chernyavsky, product strategist and creative director. An interactive prototype of your idea in 3 business days for ' + P('proto') + '. A review of a working product in 2 business days for ' + P('review') + '. AppHUB joins for the launch.'],
+  ['ROCH — прототип вашего приложения за 24 часа · Роман Чернявский', 'ROCH — a prototype of your app in 24 hours · Roman Chernyavsky'],
+  ['Придумываю и собираю приложения. Через сутки первая версия открывается в телефоне, за 3 рабочих дня готова с правками: $1 500. Уже есть продукт? Найду, где вы теряете клиентов: $490.', 'I design and build apps. In a day the first version opens on your phone, and in 3 business days it is ready with edits: $1,500. Already have a product? I’ll find where you lose customers: $490.'],
   ['<link rel="canonical" href="https://roch-art.com/">', '<link rel="canonical" href="https://roch-art.com/en">'],
   ['<meta property="og:url" content="https://roch-art.com/">', '<meta property="og:url" content="https://roch-art.com/en">'],
-  ['content="ROCH — от идеи до прототипа за 3 дня"', 'content="ROCH — from idea to prototype in 3 days"'],
-  ['Есть идея — соберу до пяти связанных экранов, которые можно показать клиентам. Есть продукт — найду, где вы теряете клиентов. Роман Чернявский, продуктовый стратег и креативный директор.', 'Have an idea? I’ll build up to five connected screens you can show to customers. Have a product? I’ll find where customers drop off. Roman Chernyavsky, product strategist and creative director.'],
-  ['ROCH — от идеи до прототипа за 3 дня. Роман Чернявский.', 'ROCH — from idea to prototype in 3 days. Roman Chernyavsky.'],
+  ['content="ROCH — от идеи до прототипа за 24 часа"', 'content="ROCH — from idea to prototype in 24 hours"'],
+  ['Расскажите идею, и завтра она откроется в телефоне. Кнопки нажимаются, можно показывать клиентам. Роман Чернявский, придумываю и собираю приложения.', 'Tell me your idea, and tomorrow it opens on your phone. The buttons work, so you can show it to customers. Roman Chernyavsky, I design and build apps.'],
+  ['ROCH — от идеи до прототипа за 24 часа. Роман Чернявский.', 'ROCH — from idea to prototype in 24 hours. Roman Chernyavsky.'],
   ['<meta property="og:locale" content="ru_RU">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="ru_RU">'],
   ['"name":"Роман Чернявский","alternateName":["Roman Chernyavsky","ROCH"]', '"name":"Roman Chernyavsky","alternateName":["Роман Чернявский","ROCH"]'],
-  ['"name":"Разбор продукта"', '"name":"Product Review"'], ['Видеоразбор одного пути клиента, три правки по приоритету и эскиз. 2 рабочих дня.', 'A video review of one customer journey, three prioritized fixes and a sketch. 2 business days.'],
-  ['"name":"Живой прототип"', '"name":"Interactive Prototype"'], ['До пяти связанных экранов одного сценария, паспорт идеи и вопросы для теста. 3 рабочих дня.', 'Up to five connected screens of one journey, an idea passport and questions for the test. 3 business days.'],
+  ['"name":"Разбор продукта"', '"name":"Product Review"'], ['Видео о том, где вы теряете клиентов, три правки по приоритету и эскиз. 2 рабочих дня.', 'A video on where you lose customers, three prioritized fixes and a sketch. 2 business days.'],
+  ['"name":"Живой прототип"', '"name":"Interactive Prototype"'], ['Путь клиента от входа до заказа, до пяти экранов, идея на одной странице и вопросы для клиентов. Первая версия за 24 часа, с правками 3 рабочих дня.', 'The customer’s path from entry to order, up to five screens, your idea on one page and questions for customers. First version in 24 hours, 3 business days with edits.'],
   ['"name":"Запуск с AppHUB"', '"name":"MVP with AppHUB"'], ['Первая рабочая версия сервиса. От 2 недель по согласованному плану.', 'The first working version of the service. From 2 weeks, by an agreed plan.'],
 ];
 const iBody = S.indexOf('<body'), iData = S.indexOf('<!-- ============ ЕДИНЫЙ ИСТОЧНИК ЦЕН'); if (iBody < 0 || iData < 0) die('не нашёл начало тела или блок цен');
 let head = S.slice(0, iBody);
 for (const [a, b] of HEAD) { if (!head.includes(a)) die('в шапке нет: ' + a.slice(0, 80)); head = head.split(a).join(b); }
-head = head.replace(/og-roch\.jpg\?v=1/g, 'og-roch-en.jpg?v=1');
+head = head.replace(/og-roch\.jpg\?v=2/g, 'og-roch-en.jpg?v=2');
 const visible = head.replace(/<style[\s\S]*?<\/style>|<!--[\s\S]*?-->|<script>[\s\S]*?<\/script>/g, '').replace('"Роман Чернявский"', '');
 if (CYR.test(visible)) die('в шапке осталась кириллица: ' + /.{0,40}[а-яё].{0,40}/i.exec(visible)[0]);
 

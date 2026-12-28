@@ -187,12 +187,12 @@ async function take(n) {
     } else if (s.do === 'scroll') {
       // value: dy in css px (or {dx,dy}); target: the element whose nearest scroll container moves (or the container itself)
       const v = typeof s.value === 'object' ? s.value : { dx: 0, dy: +s.value || 0 };
-      const r = await ev(`var e=__reel.pick(ARG[0]);if(!e)return null;var c=(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&/(auto|scroll)/.test(getComputedStyle(e).overflowY+getComputedStyle(e).overflowX)?e:__reel.sc(e);if(!c)return null;
+      const r = await ev(`var e=__reel.pick(ARG[0]);if(!e)return null;var c=(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&/(auto|scroll)/.test(getComputedStyle(e).overflowY+getComputedStyle(e).overflowX)?e:(__reel.sc(e)||document.scrollingElement);if(!c)return null;
         var r=c.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+Math.min(r.height/2,innerHeight*.55-r.top),ok:1}`, [s.target || 'body']);
       if (!r) throw new Error('nothing to scroll: ' + s.target);
       if (film && s.finger !== false) M.swipes.push({ t0: now(), t1: now() + (s.ms || 700) / 1000, x0: r.x + (v.dx ? 90 : 0), y0: r.y + (v.dy ? 120 : 0), x1: r.x - (v.dx ? 90 : 0), y1: r.y - (v.dy ? 120 : 0) });
       st.a = now();
-      await ev(`var e=__reel.pick(ARG[0]);var c=(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&/(auto|scroll)/.test(getComputedStyle(e).overflowY+getComputedStyle(e).overflowX)?e:__reel.sc(e);await __reel.smooth(c,ARG[1],ARG[2],ARG[3]);return 1`, [s.target || 'body', v.dx || 0, v.dy || 0, s.ms || 700]);
+      await ev(`var e=__reel.pick(ARG[0]);var c=(e.scrollHeight>e.clientHeight+2||e.scrollWidth>e.clientWidth+2)&&/(auto|scroll)/.test(getComputedStyle(e).overflowY+getComputedStyle(e).overflowX)?e:(__reel.sc(e)||document.scrollingElement);await __reel.smooth(c,ARG[1],ARG[2],ARG[3]);return 1`, [s.target || 'body', v.dx || 0, v.dy || 0, s.ms || 700]);
     } else if (s.do === 'eval') {
       st.a = now(); await ev(s.value);
     } else if (s.do !== 'wait') throw new Error('unknown step: ' + s.do);

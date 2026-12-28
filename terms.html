@@ -3,65 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Условия работы и оплаты — ROCH 0→1</title>
-<meta name="description" content="Как устроена работа с ROCH 0→1: разбор продукта за $490 и 2 рабочих дня, живой прототип за $1 500 и 3 рабочих дня, запуск с AppHUB от $5 500, оплата на счёт ИП или в USDT, права, правки и возврат.">
+<title>Условия работы и оплаты — ROCH</title>
+<meta name="description" content="Как устроена работа с ROCH: разбор продукта за $490 и 2 рабочих дня, живой прототип за $1 500 и 3 рабочих дня, запуск с AppHUB от $5 500, оплата на счёт ИП или в USDT, права, правки и возврат.">
 <link rel="canonical" href="https://roch-art.com/terms">
-<meta property="og:title" content="Условия работы и оплаты — ROCH 0→1">
+<meta property="og:title" content="Условия работы и оплаты — ROCH">
 <meta property="og:description" content="Разбор продукта $490 за 2 рабочих дня, живой прототип $1 500 за 3 рабочих дня, запуск с AppHUB от $5 500, оплата на счёт ИП или в USDT.">
 <meta property="og:image" content="https://roch-art.com/assets/og-roch.jpg?v=1">
 <meta name="theme-color" content="#050706">
 <link rel="icon" href="assets/favicon.png">
 <style>
 /* Условия — документ ROCH: тёмный фон, лайм только на главном, системный SF. Каждый пункт — полное предложение (скил ТЕКСТ) */
-:root{color-scheme:dark;--bg:#050706;--card:#0E1410;--text:rgba(255,255,255,.96);--text2:rgba(234,244,238,.74);--text3:rgba(234,244,238,.48);
-  --lime:#D4FF4F;--line:rgba(255,255,255,.1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",sans-serif}
+/* ds:start — один блок на все страницы сайта. Правила: docs/ds/README.md, сверка: node docs/ds/check.mjs */
+:root{
+  color-scheme:dark;
+  --bg:#050706; --text:rgba(255,255,255,.97); --lime:#D4FF4F; --lime-soft:rgba(212,255,79,.15);
+  --text2:rgba(236,238,241,.68); --text3:rgba(236,238,241,.52);
+  --card:rgba(17,18,20,.9); --stroke:rgba(255,255,255,.085);
+  --glass-hi:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.018) 46%,rgba(255,255,255,.03));
+  --shadow:0 2px 4px rgba(0,0,0,.3),0 18px 34px -18px rgba(0,0,0,.8),0 60px 90px -50px rgba(0,0,0,.9);
+  --lq:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.055) 52%,rgba(255,255,255,.1));
+  --lq-rim:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 .75px rgba(255,255,255,.16),inset 0 10px 12px -10px rgba(255,255,255,.2);
+  /* ─── Новых размеров не заводим: берём ближайший ───
+     кегль: шаг ×1,2 от 17 вверх, ниже — ступени Apple; роли в README */
+  --t-2xs:11px; --t-xs:12px; --t-s:13px; --t-m:15px; --t-l:17px; --t-xl:21px; --t-2xl:25px; --t-3xl:30px; --t-4xl:36px;
+  --d-s:52px; --d-m:60px; --d-l:88px;
+  --lead:clamp(17px,1.25vw,20px); --h4:clamp(21px,2.35vw,34px); --h3:clamp(28px,3.2vw,48px); --h2:clamp(34px,9.4vw,46px); --h2-xl:var(--h2); --mega:clamp(36px,12.3vw,178px);
+  --tr-num:-.055em; --tr-d:-.035em; --tr-h:-.02em; --tr-t:-.01em; --tr-w:.02em; --tr-caps:.08em;
+  --lh-d:1.05; --lh-h:1.2; --lh-m:1.3; --lh-t:1.45;
+  /* радиус: внутренний = внешний − отступ, поэтому шаг 6–8 */
+  --r-line:3px; --r-xs:6px; --r-s:12px; --r-m:18px; --r-l:26px; --r-xl:32px; --r-2xl:44px; --r-full:99px; --r-icon:22.37%;
+  /* движение: ответ, смена, появление, сцена */
+  --m-xs:.15s; --m-s:.25s; --m-m:.35s; --m-l:.5s; --m-xl:.8s;
+  --ease-out:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.45,0,.2,1); --ease-in:cubic-bezier(.55,0,1,.45);
+  /* чернила на лайме, бумага и чернила на ней */
+  --ink:#0B1409; --paper:#F3EEE2; --paper-ink:#1B1C1F;
+  --ease:cubic-bezier(.2,.7,.2,1); --spring:cubic-bezier(.34,1.45,.42,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",sans-serif;
+}
+@media (min-width:600px) and (max-width:1023.98px){ :root{--mega:84px} }
+@media (min-width:1024px){ :root{--h2:clamp(46px,4.3vw,58px);--h2-xl:clamp(52px,5.2vw,76px)} }
+/* ds:end */
+:root{--line:rgba(255,255,255,.1)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--t-l);line-height:var(--lh-t);-webkit-font-smoothing:antialiased;
   background-image:radial-gradient(70% 36% at 50% 0%,rgba(212,255,79,.08),transparent 70%)}
 a{color:var(--lime)}
 [hidden]{display:none!important}
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   background:rgba(5,7,6,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.bar .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:700;color:var(--lime);text-decoration:none}
-.lt{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
-.lt button{min-width:40px;min-height:32px;padding:0 10px;border:0;border-radius:99px;background:none;color:var(--text3);font:700 12px var(--font);letter-spacing:.06em;cursor:pointer}
-.lt button.on{color:#0B1409;background:var(--lime)}
+.bar .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:var(--t-m);font-weight:700;color:var(--text);text-decoration:none}
+.lt{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:var(--r-full);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.lt button{min-width:40px;min-height:32px;padding:0 10px;border:0;border-radius:var(--r-full);background:none;color:var(--text3);font:700 var(--t-xs) var(--font);letter-spacing:var(--tr-caps);cursor:pointer}
+.lt button.on{color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35)}
 main{max-width:720px;margin:0 auto;padding:28px 18px 64px}
-.eb{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--lime)}
-h1{margin-top:10px;font-size:clamp(30px,8vw,44px);line-height:1.08;font-weight:900;letter-spacing:-.035em}
-.lead{margin-top:12px;font-size:17px;color:var(--text2)}
+.eb{font:600 var(--t-xs) ui-monospace,Menlo,monospace;letter-spacing:var(--tr-caps);text-transform:uppercase;color:var(--lime)}
+h1{margin-top:10px;font-size:var(--h2);line-height:var(--lh-d);font-weight:800;letter-spacing:var(--tr-d)}
+.lead{margin-top:12px;font-size:var(--t-l);color:var(--text2)}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
-.sum div{padding:14px 12px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.sum b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}
+.sum div{padding:14px 12px;border-radius:var(--r-m);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.sum b{display:block;font-size:var(--t-xl);font-weight:800;letter-spacing:var(--tr-h)}
 .sum b.l{color:var(--lime)}
-.sum span{display:block;margin-top:2px;font-size:12.5px;color:var(--text3)}
+.sum span{display:block;margin-top:2px;font-size:var(--t-s);color:var(--text3)}
 /* «от $5 500» и «рабочих дней» не помещаются в три колонки узкого телефона — там строки: сумма слева, срок справа */
-@media (max-width:479px){ .sum{grid-template-columns:1fr} .sum div{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;padding:13px 16px} .sum b{white-space:nowrap} .sum span{margin-top:0;font-size:14px;line-height:1.35} }
+@media (max-width:479.98px){ .sum{grid-template-columns:1fr} .sum div{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:12px;padding:12px 16px} .sum b{white-space:nowrap} .sum span{margin-top:0;font-size:var(--t-m);line-height:var(--lh-m)} }
 section{margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
-h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:900}
+h2{font-size:var(--t-xl);font-weight:800;letter-spacing:var(--tr-h)}
+h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:800}
 ul{list-style:none;margin-top:12px;display:grid;gap:10px}
 li{position:relative;padding-left:20px;color:var(--text2)}
 li::before{content:'';position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--lime);opacity:.85}
 li b{color:var(--text);font-weight:700}
 p.t{margin-top:12px;color:var(--text2)}
 .pay{display:grid;gap:10px;margin-top:14px}
-.pay > div{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.pay .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--lime);background:rgba(212,255,79,.1);box-shadow:inset 0 0 0 1px rgba(212,255,79,.3);font-weight:900}
+.pay > div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:16px;border-radius:var(--r-m);background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pay .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-s);color:var(--lime);background:rgba(212,255,79,.1);box-shadow:inset 0 0 0 1px rgba(212,255,79,.3);font-weight:800}
 .pay .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pay b{display:block;font-size:16px}
-.pay span{display:block;font-size:14px;color:var(--text3)}
-.fin{margin-top:36px;padding:22px 18px;border-radius:24px;text-align:center;background:var(--card);box-shadow:inset 0 0 0 1px rgba(212,255,79,.2)}
-.fin p{font-size:18px;font-weight:800}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;padding:0 20px;border-radius:99px;font-weight:800;font-size:16px;
-  text-decoration:none;color:#0B1409;background:var(--lime);box-shadow:0 14px 40px -12px rgba(212,255,79,.5)}
-.foot{margin-top:24px;text-align:center;font-size:12.5px;color:var(--text3)}
+.pay b{display:block;font-size:var(--t-l)}
+.pay span{display:block;font-size:var(--t-m);color:var(--text3)}
+.fin{margin-top:36px;padding:22px 18px;border-radius:var(--r-l);text-align:center;background:var(--card);box-shadow:inset 0 0 0 1px rgba(212,255,79,.2)}
+.fin p{font-size:var(--t-l);font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;padding:0 20px;border-radius:var(--r-full);font-weight:800;font-size:var(--t-l);
+  text-decoration:none;color:var(--ink);background:var(--lime);box-shadow:0 14px 40px -12px rgba(212,255,79,.5)}
+.foot{margin-top:24px;text-align:center;font-size:var(--t-s);color:var(--text3)}
 @media (min-width:720px){ main{padding-top:44px} }
 </style>
 </head>
 <body>
 <header class="bar">
-  <a class="back" href="/"><span aria-hidden="true">←</span>ROCH 0→1</a>
+  <a class="back" href="/"><span aria-hidden="true">←</span>ROCH</a>
   <div class="lt" role="group" aria-label="Язык"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
 </header>
 
@@ -88,7 +117,7 @@ p.t{margin-top:12px;color:var(--text2)}
   <section>
     <h2><i>02</i>Живой прототип — $1 500</h2>
     <ul>
-      <li>Входит: до пяти связанных экранов одного сценария по ссылке для телефона, краткий паспорт идеи, вопросы для теста и предварительная оценка разработки. <a href="/passport">Пример паспорта идеи</a></li>
+      <li>Входит: до пяти связанных экранов одного сценария по ссылке для телефона, краткий паспорт идеи (одна страница: кто клиент, за что заплатит и почему вернётся), вопросы для теста и предварительная оценка разработки. <a href="/passport">Посмотреть пример</a></li>
       <li>Срок — <b>3 рабочих дня</b> с момента предоплаты.</li>
       <li>В цену входят <b>два круга правок</b> в рамках того же сценария. Новая идея или новый сценарий оцениваются отдельно и до начала работы.</li>
       <li>Бонус: если вы заказываете прототип в течение 48 часов после разбора, ROCH Motion Pro на 30 механик — в подарок.</li>
@@ -140,7 +169,7 @@ p.t{margin-top:12px;color:var(--text2)}
     <p>Остались вопросы? Спросите до оплаты.</p>
     <a class="btn" target="_blank" rel="noopener" href="https://t.me/broch?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%A0%D0%BE%D0%BC%D0%B0!%20%D0%95%D1%81%D1%82%D1%8C%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D0%BC%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%3A%20%E2%80%A6">Написать в Telegram</a>
   </div>
-  <p class="foot">ROCH 0→1 · Роман Чернявский · <a href="mailto:rc@roch-art.com">rc@roch-art.com</a></p>
+  <p class="foot">ROCH · Роман Чернявский · <a href="mailto:rc@roch-art.com">rc@roch-art.com</a></p>
 </main>
 
 <main lang="en" data-lang="en" hidden>
@@ -166,7 +195,7 @@ p.t{margin-top:12px;color:var(--text2)}
   <section>
     <h2><i>02</i>Interactive prototype — $1,500</h2>
     <ul>
-      <li>Included: up to five connected screens of one journey at a link for your phone, a short idea passport, questions for the test and a preliminary development estimate. <a href="/passport">Sample idea passport</a></li>
+      <li>Included: up to five connected screens of one journey at a link for your phone, a short idea passport (one page: who the customer is, what they pay for and why they come back), questions for the test and a preliminary development estimate. <a href="/passport">See a sample</a></li>
       <li>Timeline: <b>3 business days</b> from the prepayment.</li>
       <li>The price includes <b>two rounds of revisions</b> within the same journey. A new idea or a new journey is estimated separately, before work starts.</li>
       <li>Bonus: if you order a prototype within 48 hours after the review, ROCH Motion Pro with 30 mechanics is yours as a gift.</li>
@@ -218,7 +247,7 @@ p.t{margin-top:12px;color:var(--text2)}
     <p>Any questions? Ask before you pay.</p>
     <a class="btn" target="_blank" rel="noopener" href="https://t.me/broch?text=Hi%20Roma!%20I%20have%20a%20question%20about%20the%20terms%3A%20%E2%80%A6">Message on Telegram</a>
   </div>
-  <p class="foot">ROCH 0→1 · Roman Chernyavsky · <a href="mailto:rc@roch-art.com">rc@roch-art.com</a></p>
+  <p class="foot">ROCH · Roman Chernyavsky · <a href="mailto:rc@roch-art.com">rc@roch-art.com</a></p>
 </main>
 
 <script>
@@ -229,7 +258,7 @@ p.t{margin-top:12px;color:var(--text2)}
     l = x; document.documentElement.lang = x;
     [].forEach.call(document.querySelectorAll('main[data-lang]'), function(m){ m.hidden = m.getAttribute('data-lang') !== x; });
     [].forEach.call(document.querySelectorAll('.lt button'), function(b){ b.classList.toggle('on', b.getAttribute('data-l') === x); });
-    document.title = x === 'en' ? 'Terms and payment — ROCH 0→1' : 'Условия работы и оплаты — ROCH 0→1';
+    document.title = x === 'en' ? 'Terms and payment — ROCH' : 'Условия работы и оплаты — ROCH';
   };
   [].forEach.call(document.querySelectorAll('.lt button'), function(b){
     b.addEventListener('click', function(){ var x = b.getAttribute('data-l'); try{ localStorage.setItem(LS, x); }catch(e){} apply(x); });

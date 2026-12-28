@@ -1,0 +1,137 @@
+{
+ "slug": "natal",
+ "name": "Natal",
+ "color": "#5FE3C0",
+ "niche_ru": "Астропрогноз на каждый день, который отвечает на вопрос «а сегодня можно?»",
+ "niche_en": "A daily astro forecast that answers “is today a good day for it?”",
+ "credit_ru": "Дизайн и сборка <b>ROCH</b>",
+ "credit_en": "Designed and built by <b>ROCH</b>",
+ "url": "http://127.0.0.1:5621/",
+ "logo": "file:///Users/roch/code/roch-art-next/assets/ic/natal.webp",
+ "viewport": {
+  "w": 390,
+  "h": 844,
+  "dsf": 2
+ },
+ "prep": {
+  "localStorage": {
+   "nebo.seen": "true",
+   "nebo.profile": "{\"date\": \"1992-05-14\", \"time\": \"08:20\", \"city\": \"Батуми\", \"lat\": 41.64, \"lon\": 41.64, \"tz\": \"Asia/Tbilisi\", \"tzMin\": 240, \"since\": 1798400000000}"
+  },
+  "waitFor": "document.querySelector('#askIn')",
+  "settle_ms": 3500,
+  "eval": "var f=document.getElementById('askForm');f.addEventListener('submit',function(){var i=document.getElementById('askIn');if(/[a-z]/i.test(i.value))i.value='подписать договор во вторник'},true);return 1",
+  "css": "#askNat{display:none!important}"
+ },
+ "idea_ru": "А сегодня можно?",
+ "idea_en": "Is today a good day for it?",
+ "hook": {
+  "land": {
+   "x": 170,
+   "y": 474
+  }
+ },
+ "poster": {
+  "beat": 0,
+  "at": -0.6
+ },
+ "beats": [
+  {
+   "id": "sky",
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 500
+    },
+    {
+     "do": "tap",
+     "x": 195,
+     "y": 372,
+     "hold_ms": 2700
+    }
+   ],
+   "cap_ru": "Живое небо и *оценка дня*",
+   "cap_en": "A living sky and *a score for the day*",
+   "cam": {
+    "x": 195,
+    "y": 250,
+    "s": 1.06
+   }
+  },
+  {
+   "id": "ask",
+   "steps": [
+    {
+     "do": "type",
+     "target": "#askIn",
+     "value": "подписать договор во вторник",
+     "value_en": "sign a contract on Tuesday",
+     "ms": 45,
+     "speed": 1.5
+    },
+    {
+     "do": "tap",
+     "target": ".ask-go",
+     "hold_ms": 2700
+    }
+   ],
+   "cap_ru": "Спросите про дело, *придёт ответ и дата*",
+   "cap_en": "Ask about your plan, *get an answer and a date*",
+   "cam": {
+    "x": 195,
+    "y": 480,
+    "s": 1.08
+   }
+  },
+  {
+   "id": "cal",
+   "pre": [
+    {
+     "do": "eval",
+     "value": "[].slice.call(document.querySelectorAll('.xbtn')).filter(function(e){return e.getBoundingClientRect().height})[0].click();return 1",
+     "hold_ms": 700
+    },
+    {
+     "do": "tap",
+     "target": "[data-tab=cal]",
+     "hold_ms": 1200
+    }
+   ],
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 300
+    },
+    {
+     "do": "tap",
+     "target": "text:Сделки и договоры",
+     "hold_ms": 2800
+    }
+   ],
+   "cap_ru": "Календарь находит *лучшие дни для дела*",
+   "cap_en": "The calendar finds *the best days for it*",
+   "cam": {
+    "x": 195,
+    "y": 420,
+    "s": 1.06
+   }
+  },
+  {
+   "id": "year",
+   "steps": [
+    {
+     "do": "tap",
+     "target": "text:Год",
+     "hold_ms": 3000
+    }
+   ],
+   "cap_ru": "И весь год *на одном экране*",
+   "cap_en": "And the whole year *on one screen*",
+   "cam": {
+    "x": 195,
+    "y": 460,
+    "s": 1.06
+   }
+  }
+ ]
+}

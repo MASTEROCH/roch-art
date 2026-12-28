@@ -335,7 +335,7 @@ if LANG == 'ru' or not os.path.exists(PATH_P):
 SITE = os.path.join(OUTD, '%s-%s-site.mp4' % (SPEC['slug'], lang_tag)); LIMIT = 3_000_000
 kb = int(LIMIT * .94 * 8 / TOTAL / 1000)
 for attempt in range(4):
-    lg = os.path.join(WORK, 'x264-2pass')
+    lg = os.path.join(WORK, 'x264-2pass-' + lang_tag)   # own log per language: RU and EN may run side by side
     common = ['-vf', 'scale=720:1280:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '%dk' % kb, '-maxrate', '%dk' % int(kb * 1.5), '-bufsize', '%dk' % int(kb * 2),
               '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-an', '-passlogfile', lg]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MASTER] + common + ['-pass', '1', '-f', 'mp4', '/dev/null'], check=True)

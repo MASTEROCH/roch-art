@@ -1,0 +1,155 @@
+{
+ "slug": "event",
+ "name": "AppHUB Event",
+ "color": "#4AA8FF",
+ "niche_ru": "Форум целиком в телефоне гостя: программа, карта и новые знакомства",
+ "niche_en": "A whole forum in a guest’s phone: programme, map and new contacts",
+ "credit_ru": "Продукт AppHUB · дизайн <b>ROCH</b>",
+ "credit_en": "An AppHUB product · design by <b>ROCH</b>",
+ "url": "http://127.0.0.1:5620/",
+ "logo": "file:///Users/roch/code/roch-art-next/assets/ic/event.webp",
+ "viewport": {
+  "w": 390,
+  "h": 844,
+  "dsf": 2
+ },
+ "prep": {
+  "localStorage": {
+   "ahc26_lang": "\"ru\"",
+   "ahc26_me": "{\"name\": \"Alex Rivera\", \"h\": \"@alexrivera\", \"img\": \"\", \"role\": {\"en\": \"Exchange / BD\", \"ru\": \"Биржа / BD\"}, \"roleI\": 2, \"ints\": [\"Investors\", \"Listing\", \"TON\"], \"co\": \"Nordwave Labs\", \"ti\": \"Head of BD\", \"bio\": \"\", \"code\": \"udemo1\"}",
+   "ahc26_seen": "1"
+  },
+  "waitFor": "document.querySelector('nav [data-go=map]')",
+  "settle_ms": 2500,
+  "css": ".zi-ex{display:none!important}.lgp img{opacity:0!important}"
+ },
+ "prep_en": {
+  "localStorage": {
+   "ahc26_lang": "\"en\"",
+   "ahc26_me": "{\"name\": \"Alex Rivera\", \"h\": \"@alexrivera\", \"img\": \"\", \"role\": {\"en\": \"Exchange / BD\", \"ru\": \"Биржа / BD\"}, \"roleI\": 2, \"ints\": [\"Investors\", \"Listing\", \"TON\"], \"co\": \"Nordwave Labs\", \"ti\": \"Head of BD\", \"bio\": \"\", \"code\": \"udemo1\"}",
+   "ahc26_seen": "1"
+  }
+ },
+ "idea_ru": "Куда идти и с кем познакомиться?",
+ "idea_en": "Where do I go and who do I meet?",
+ "hook": {
+  "land": {
+   "x": 195,
+   "y": 804
+  }
+ },
+ "poster": {
+  "beat": 0,
+  "at": -0.6
+ },
+ "beats": [
+  {
+   "id": "map",
+   "pre": [
+    {
+     "do": "tap",
+     "target": "nav [data-go=map]",
+     "hold_ms": 2600
+    }
+   ],
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 500
+    },
+    {
+     "do": "tap",
+     "target": "text:Выставочный зал",
+     "target_en": "text:Exhibition Area",
+     "hold_ms": 2900
+    }
+   ],
+   "cap_ru": "Площадка в 3D: *где сцена и где стенд*",
+   "cap_en": "The venue in 3D: *stages and stands*",
+   "cam": {
+    "x": 195,
+    "y": 420,
+    "s": 1.08
+   }
+  },
+  {
+   "id": "city",
+   "steps": [
+    {
+     "do": "tap",
+     "target": "[data-mm=city]",
+     "hold_ms": 3500
+    }
+   ],
+   "cap_ru": "Вечером *весь город* на одной карте",
+   "cap_en": "In the evening, *the whole city* on one map",
+   "cam": {
+    "x": 195,
+    "y": 420,
+    "s": 1.08
+   }
+  },
+  {
+   "id": "qr",
+   "pre": [
+    {
+     "do": "tap",
+     "target": "nav [data-go=home]",
+     "hold_ms": 900
+    }
+   ],
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 250
+    },
+    {
+     "do": "tap",
+     "target": "[data-open=qr]",
+     "hold_ms": 3000
+    }
+   ],
+   "cap_ru": "Один QR вместо *стопки визиток*",
+   "cap_en": "One QR instead of *a stack of cards*",
+   "cam": {
+    "x": 195,
+    "y": 330,
+    "s": 1.12
+   }
+  },
+  {
+   "id": "pitch",
+   "pre": [
+    {
+     "do": "eval",
+     "value": "[].slice.call(document.querySelectorAll('[data-close]')).filter(function(e){return e.getBoundingClientRect().height})[0].click();return 1",
+     "hold_ms": 700
+    },
+    {
+     "do": "tap",
+     "target": "nav [data-go=board]",
+     "hold_ms": 1000
+    }
+   ],
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 300
+    },
+    {
+     "do": "scroll",
+     "value": 330,
+     "ms": 1000,
+     "hold_ms": 2000
+    }
+   ],
+   "cap_ru": "Проекты на витрине, *гости голосуют*",
+   "cap_en": "Projects on stage, *guests vote*",
+   "cam": {
+    "x": 195,
+    "y": 520,
+    "s": 1.08
+   }
+  }
+ ]
+}

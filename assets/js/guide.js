@@ -60,8 +60,11 @@
     ru: {
       cover: 'Привет, я Рома. Покажу вам свои лучшие работы, это займёт пару минут.',
       gamedev: 'Начинал я в играх 2D-художником и дорос до арт-директора, а наши игры скачали больше миллиарда раз.',
+      'MyGift': 'Это вишлист в Telegram: друзья видят, что подарить, а сюрприз остаётся сюрпризом.',
+      'AppHUB Event': 'Это целый форум в телефоне: 3D-карта площадки, встречи в городе и визитка с QR.',
       'PEONIA': 'Здесь букет можно описать словами, и приложение само его соберёт.',
       'KING Fit': 'Это тренер в телефоне: он ведёт человека через тренировки и питание весь день.',
+      'Natal': 'Спросите, удачен ли день для сделки или поездки, и приложение ответит.',
       'EPOCH': 'Гость выбирает стол прямо на плане зала и бронирует его без звонка.',
       'Butyfly': 'Потяните шторку, и вы увидите, как клиника показывает результат до и после.',
       'BabyLand': 'Родитель собирает детский праздник за три минуты и сразу видит цену.',
@@ -81,8 +84,11 @@
     en: {
       cover: "Hi, I'm Roman. I'll show you my best work, it takes a couple of minutes.",
       gamedev: 'I started in games as a 2D artist and grew into an art director, and our games were downloaded over a billion times.',
+      'MyGift': 'A wishlist in Telegram: friends know what to give, and it still comes as a surprise.',
+      'AppHUB Event': 'A whole forum in your phone: a 3D venue map, meetups in the city and a card with a QR.',
       'PEONIA': 'Here you describe a bouquet in words, and the app puts it together.',
       'KING Fit': "It's a coach in your phone that guides you through workouts and meals all day.",
+      'Natal': 'Ask if the day is good for a deal or a trip, and the app answers.',
       'EPOCH': 'Guests pick a table right on the floor plan and book it without a call.',
       'Butyfly': 'Drag the slider to see how the clinic shows before and after.',
       'BabyLand': "Parents put together a kids' party in three minutes and see the price right away.",
@@ -255,32 +261,32 @@
 
   /* ================= DOM ================= */
   var CSS = [
-    '.rg{position:fixed;left:0;top:0;z-index:45;width:72px;height:72px;pointer-events:none;transform:translate3d(-300px,-300px,0);will-change:transform;opacity:0;transition:opacity .35s ease}',
+    '.rg{position:fixed;left:0;top:0;z-index:45;width:72px;height:72px;pointer-events:none;transform:translate3d(-300px,-300px,0);will-change:transform;opacity:0;transition:opacity var(--m-m) ease}',
     '.rg.sm{width:56px;height:56px}',
     '.rg.on{opacity:1}.rg.fade,.rg.lbo,.rg.tiny{opacity:0}.rg.lbo *,.rg.tiny *{pointer-events:none!important}',
     '.rg-h{position:absolute;inset:0;margin:0;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;pointer-events:auto;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;transform-origin:50% 50%}',
-    '.rg-h:focus-visible{outline:2px solid #D4FF4F;outline-offset:4px}',
+    '.rg-h:focus-visible{outline:2px solid var(--lime);outline-offset:4px}',
     '.rg-fl,.rg-sq{position:absolute;inset:0;border-radius:50%}',
-    '.rg-sq{transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .35s ease}',
+    '.rg-sq{transition:transform var(--m-m) var(--ease-out),opacity var(--m-m) ease}',
     '.rg.park .rg-sq{transform:scale(.84);opacity:.55}.rg.park .rg-h{pointer-events:none}',
-    '.rg-gl{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(212,255,79,.28),rgba(212,255,79,.09) 42%,transparent 70%);transition:opacity .4s ease}',
+    '.rg-gl{position:absolute;inset:-16%;border-radius:50%;background:radial-gradient(circle,rgba(212,255,79,.28),rgba(212,255,79,.09) 42%,transparent 70%);transition:opacity var(--m-m) ease}',
     '.rg.mute .rg-gl{opacity:.25}',
     '.rg-s{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}',
-    '.rg-h canvas{position:absolute;left:11%;top:11%;width:78%;height:78%;pointer-events:none;filter:drop-shadow(0 0 1.5px rgba(230,255,210,.35));opacity:0;transition:opacity .45s ease}',
+    '.rg-h canvas{position:absolute;left:11%;top:11%;width:78%;height:78%;pointer-events:none;filter:drop-shadow(0 0 1.5px rgba(230,255,210,.35));opacity:0;transition:opacity var(--m-l) ease}',
     '.rg.lit .rg-h canvas{opacity:1}',
     '.rg-hl{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(52% 38% at 36% 20%,rgba(255,255,255,.1),transparent 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}',
     /* «×» и «тише» — крошечные, появляются на наведение, фокус или долгое касание */
-    '.rg-c{position:absolute;top:-5px;width:22px;height:22px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,12,.9);color:rgba(255,255,255,.82);display:grid;place-items:center;cursor:pointer;pointer-events:auto;visibility:hidden;opacity:0;transform:scale(.6);transition:opacity .2s ease .45s,transform .25s ease .45s,visibility 0s .7s;-webkit-tap-highlight-color:transparent}',
+    '.rg-c{position:absolute;top:-5px;width:22px;height:22px;margin:0;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,14,12,.9);color:rgba(255,255,255,.82);display:grid;place-items:center;cursor:pointer;pointer-events:auto;visibility:hidden;opacity:0;transform:scale(.6);transition:opacity var(--m-s) ease .45s,transform var(--m-s) ease .45s,visibility 0s .7s;-webkit-tap-highlight-color:transparent}',
     '.rg-x{right:-5px}.rg-m{left:-5px}.rg.dock .rg-x{right:10px;top:10px}.rg.dock .rg-m{left:10px;top:10px}.rg.dock .rg-ring{inset:13px}',
     '.rg-c svg{width:10px;height:10px;display:block}.rg-m svg{width:12px;height:12px}',
-    '.rg-m .mo{display:none}.rg.mute .rg-m .mo{display:inline}.rg.mute .rg-m{color:#D4FF4F;border-color:rgba(212,255,79,.45)}',
+    '.rg-m .mo{display:none}.rg.mute .rg-m .mo{display:inline}.rg.mute .rg-m{color:var(--lime);border-color:rgba(212,255,79,.45)}',
     '.rg-h:hover~.rg-c,.rg-c:hover,.rg-c:focus-visible,.rg-h:focus-visible~.rg-c,.rg.xon .rg-c{visibility:visible;opacity:1;transform:none;transition-delay:0s}',
-    '.rg-c:focus-visible{outline:2px solid #D4FF4F;outline-offset:2px}',
+    '.rg-c:focus-visible{outline:2px solid var(--lime);outline-offset:2px}',
     '.rg.park .rg-c,.rg.bye .rg-c{visibility:hidden;opacity:0}',
     /* перезагрузка: дрожь глитча, сон (сфера тускнеет, дыхание медленнее), темнота перед загрузкой */
     '.rg.glitchy .rg-sq{animation:rgJit .13s steps(2) 10}',
     '@keyframes rgJit{0%{transform:translate(1.6px,-.4px)}50%{transform:translate(-1.6px,.6px)}100%{transform:none}}',
-    '.rg-s{transition:filter .8s ease}.rg.sleep .rg-s{filter:drop-shadow(0 10px 20px rgba(0,0,0,.6)) brightness(.62)}',
+    '.rg-s{transition:filter var(--m-xl) ease}.rg.sleep .rg-s{filter:drop-shadow(0 10px 20px rgba(0,0,0,.6)) brightness(.62)}',
     '.rg.sleep .rg-gl{opacity:.12;animation:none}.rg.sleep .rg-fl{animation-duration:7.5s}',
     '.rg.dark .rg-h canvas{opacity:0;transition:none}',
     /* тело в фото: голова и кнопки спрятаны; выход из частиц — пружиной */
@@ -299,14 +305,14 @@
     'box-shadow:0 16px 36px -14px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:translate3d(0,-5px,0);transition:opacity .22s ease,transform .3s cubic-bezier(.22,1,.36,1)}',
     '.rg-b.on .rg-bi{opacity:1;transform:none}',
     '@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.rg-bi{background:rgba(10,14,12,.92)}}',
-    '.rg-bi.c-tl{border-top-left-radius:5px}.rg-bi.c-tr{border-top-right-radius:5px}.rg-bi.c-bl{border-bottom-left-radius:5px}.rg-bi.c-br{border-bottom-right-radius:5px}',
+    '.rg-bi.c-tl{border-top-left-radius:var(--r-xs)}.rg-bi.c-tr{border-top-right-radius:var(--r-xs)}.rg-bi.c-bl{border-bottom-left-radius:var(--r-xs)}.rg-bi.c-br{border-bottom-right-radius:var(--r-xs)}',
     '.rg-bi .off{color:transparent}',
     '.rg-ms{position:fixed;left:-9999px;top:0;visibility:hidden!important}',
     /* вход: тонкое лаймовое кольцо и искры в момент приземления */
     '.rg-ring{position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(212,255,79,.95);box-shadow:0 0 16px rgba(212,255,79,.5),inset 0 0 10px rgba(212,255,79,.25);opacity:0;pointer-events:none}',
     '.rg-sp{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}',
-    '.rg-sp b{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:#EEFFB0;box-shadow:0 0 6px #D4FF4F;opacity:0}',
-    '.rg.land .rg-ring{animation:rgRing .9s cubic-bezier(.2,.7,.2,1) forwards}',
+    '.rg-sp b{position:absolute;left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%;background:#EEFFB0;box-shadow:0 0 6px var(--lime);opacity:0}',
+    '.rg.land .rg-ring{animation:rgRing .9s var(--ease) forwards}',
     '.rg.land .rg-sp b{animation:rgSpark .8s cubic-bezier(.15,.8,.25,1) forwards;animation-delay:var(--dl,0s)}',
     '.rg.land .rg-sq{animation:rgSquash .5s cubic-bezier(.3,1.6,.5,1)}',
     '@keyframes rgRing{0%{opacity:.95;transform:scale(.82)}100%{opacity:0;transform:scale(2.15)}}',
@@ -317,14 +323,14 @@
     '.rg.mute .rg-gl{animation:none}',
     '@keyframes rgFloat{0%,100%{transform:translateY(0)}25%{transform:translateY(-5px)}50%{transform:translateY(0)}75%{transform:translateY(-2.5px)}}',
     '@keyframes rgGlow{0%,100%{opacity:.72}50%{opacity:1}}',
-    '.rg.bye{opacity:0;transition:opacity .6s ease .5s}.rg.bye .rg-sq{transform:scale(.6);transition:transform .7s cubic-bezier(.5,0,.75,0) .35s}',
+    '.rg.bye{opacity:0;transition:opacity var(--m-l) ease .5s}.rg.bye .rg-sq{transform:scale(.6);transition:transform var(--m-xl) cubic-bezier(.5,0,.75,0) .35s}',
     /* палец режиссёра: X и Y летят с разными кривыми — путь получается дугой */
-    '.rg-f{position:fixed;left:0;top:0;z-index:46;width:0;height:0;pointer-events:none;visibility:hidden;transition:transform .66s cubic-bezier(.25,.85,.3,1)}',
+    '.rg-f{position:fixed;left:0;top:0;z-index:46;width:0;height:0;pointer-events:none;visibility:hidden;transition:transform var(--m-xl) cubic-bezier(.25,.85,.3,1)}',
     '.rg-f.on{visibility:visible}',
-    '.rg-fy{position:absolute;left:0;top:0;transition:transform .66s cubic-bezier(.6,0,.3,1)}',
-    '.rg-fs{position:absolute;left:0;top:0;opacity:0;transform:scale(.3);transition:opacity .2s ease,transform .55s cubic-bezier(.34,1.45,.42,1)}',
+    '.rg-fy{position:absolute;left:0;top:0;transition:transform var(--m-xl) cubic-bezier(.6,0,.3,1)}',
+    '.rg-fs{position:absolute;left:0;top:0;opacity:0;transform:scale(.3);transition:opacity var(--m-s) ease,transform var(--m-l) var(--spring)}',
     '.rg-f.on .rg-fs{opacity:1;transform:none}',
-    '.rg-f.out .rg-fs{opacity:0;transform:scale(.85);transition:opacity .25s ease,transform .3s ease}',
+    '.rg-f.out .rg-fs{opacity:0;transform:scale(.85);transition:opacity var(--m-s) ease,transform var(--m-m) ease}',
     '.rg-fo{position:absolute;left:0;top:0}',
     '.rg-fo img{position:absolute;max-width:none;height:auto;transform-origin:13% 12%;transform:translate(8px,10px);filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));-webkit-user-drag:none;user-select:none}',
     '.rg-fr{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;border:2px solid rgba(212,255,79,.95);box-shadow:0 0 14px rgba(212,255,79,.5);opacity:0}',
@@ -334,7 +340,7 @@
     '@keyframes rgTap{0%,46%{transform:translate(8px,10px) scale(1)}62%{transform:translate(0,0) scale(.92)}76%,100%{transform:translate(8px,10px) scale(1)}}',
     '@keyframes rgRip{0%,58%{transform:scale(.25);opacity:0}63%{opacity:.95}92%,100%{transform:scale(1.65);opacity:0}}',
     '@media (prefers-reduced-motion:reduce){.rg,.rg *,.rg-f,.rg-f *{animation:none!important;transition-property:opacity,visibility!important}',
-    '.rg-h{transition:opacity .3s ease}.ava>img{transition:filter .3s ease}',
+    '.rg-h{transition:opacity var(--m-m) ease}.ava>img{transition:filter var(--m-m) ease}',
     '.rg-bi{transform:none}.rg-f.tap .rg-fo img{transform:translate(0,0)}.rg-f.tap .rg-fr{opacity:.8;transform:scale(1.15)}.rg-f.tap .rg-fr.r2{opacity:0}}'
   ].join('');
 
@@ -496,7 +502,7 @@
   }
 
   /* ================= остановки: смена, реакция, фраза ================= */
-  var actT = 0, reactT = 0, calmT = 0, typeT = 0, hideT = 0, idleT = 0, bubbleOn = false, sayKey = '', muted = lsGet(K_MUTE) === '1', off = false, lbOpen = false;
+  var actT = 0, reactT = 0, calmT = 0, typeT = 0, hideT = 0, idleT = 0, bubbleOn = false, sayKey = '', /* молчит, пока его не попросили говорить (Роч 27.12: «мешает своими разговорами») */ muted = lsGet(K_MUTE) !== '0', off = false, lbOpen = false;
   function activate(st) {
     if (st === cur && spot) return;
     cur = st; clearTimeout(reactT); hush(); hideFinger();
@@ -1012,7 +1018,7 @@
     });
   }
   function toggleMute() {
-    muted = !muted; lsSet(K_MUTE, muted ? '1' : null);
+    muted = !muted; lsSet(K_MUTE, muted ? '1' : '0');
     rg.classList.toggle('mute', muted); relabel();
     hideFinger();
     if (face && !rebooting) face.play('nod', baseE);

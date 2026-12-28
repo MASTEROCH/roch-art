@@ -1,0 +1,1323 @@
+{
+ "slug": "mygift",
+ "name": "MyGift",
+ "color": "#FF5C86",
+ "niche_ru": "Список желаний в Telegram: близкие видят, что подарить, а сюрприз остаётся сюрпризом",
+ "niche_en": "A wishlist in Telegram: your people know what to give, and it still comes as a surprise",
+ "credit_ru": "Продукт AppHUB · дизайн <b>ROCH</b>",
+ "credit_en": "An AppHUB product · design by <b>ROCH</b>",
+ "url": "http://127.0.0.1:5613/",
+ "logo": "file:///Users/roch/code/roch-art-next/assets/ic/mygift-m.webp",
+ "viewport": {
+  "w": 390,
+  "h": 844,
+  "dsf": 2
+ },
+ "prep": {
+  "localStorage": {
+   "gh.force": "light",
+   "gifthub.v3": {
+    "lang": "ru",
+    "me": {
+     "id": "demo",
+     "name": "Миша Подарков",
+     "username": "",
+     "photo": "",
+     "about": "",
+     "links": [],
+     "slug": "demo-me",
+     "premium": false,
+     "theme": "paper",
+     "gift": {
+      "box": "ruby",
+      "ribbon": "gold",
+      "pattern": "plain",
+      "fx": "confetti"
+     },
+     "owned": {},
+     "socials": {},
+     "fx": {}
+    },
+    "wishlist": [
+     {
+      "id": "dw0",
+      "title": "Кожаный блокнот",
+      "note": "в линейку, с закладкой",
+      "url": "",
+      "img": "img/demo/journal.webp",
+      "price": "$29",
+      "demo": true
+     },
+     {
+      "id": "dw1",
+      "title": "Керамические кружки",
+      "note": "светлая глазурь",
+      "url": "",
+      "img": "img/demo/mugs.webp",
+      "price": "$36",
+      "demo": true
+     },
+     {
+      "id": "dw2",
+      "title": "Набор тарелок",
+      "note": "синяя глазурь, шесть штук",
+      "url": "",
+      "img": "img/demo/plates.webp",
+      "price": "$84",
+      "demo": true
+     },
+     {
+      "id": "dw3",
+      "title": "Абонемент в кофейню",
+      "note": "десять чашек",
+      "url": "",
+      "img": "img/demo/latte.webp",
+      "price": "$31",
+      "demo": true
+     },
+     {
+      "id": "dw4",
+      "title": "Выходные в горах",
+      "note": "вдвоём, в мае",
+      "url": "",
+      "img": "img/demo/trip.webp",
+      "price": "$355",
+      "demo": true
+     }
+    ],
+    "friends": [
+     {
+      "id": "d_beauty",
+      "name": "Алина Морозова",
+      "username": "",
+      "photo": "img/people/beauty.webp",
+      "about": "Люблю цветы и красивую посуду",
+      "slug": "demo-beauty",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "rose",
+       "ribbon": "white",
+       "pattern": "hearts",
+       "fx": "hearts",
+       "finish": "matte",
+       "msg": "С наступающим! Здесь всё, о чём я мечтаю в этом году"
+      },
+      "hints": {
+       "surprise": true,
+       "free": true
+      },
+      "occasion": {
+       "kind": "bday",
+       "date": "01-06"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "Букет пионов",
+        "note": "розовые, штук пятнадцать",
+        "url": "",
+        "img": "img/demo/peonies.webp",
+        "price": "$47",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Ваза с сухоцветами",
+        "note": "терракота, на полку",
+        "url": "",
+        "img": "img/demo/vase.webp",
+        "price": "$38",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Чизкейк с ягодами",
+        "note": "целый, на день рождения",
+        "url": "",
+        "img": "img/demo/cheesecake.webp",
+        "price": "$32",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_creator",
+      "name": "Марк Левин",
+      "username": "",
+      "photo": "img/people/creator.webp",
+      "about": "Снимаю свадьбы и море",
+      "slug": "demo-creator",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "navy",
+       "ribbon": "white",
+       "pattern": "stars",
+       "fx": "stars",
+       "finish": "gloss",
+       "msg": "Не знаешь, что подарить? Вот шпаргалка"
+      },
+      "hints": {
+       "surprise": true
+      },
+      "occasion": {
+       "kind": "bday",
+       "date": "01-23"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "Камера с объективом",
+        "note": "второй корпус на съёмки",
+        "url": "",
+        "img": "img/demo/camera.webp",
+        "price": "$1 289",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Завтрак на двоих",
+        "note": "сертификат в кафе",
+        "url": "",
+        "img": "img/demo/breakfast.webp",
+        "price": "$42",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Кружка в коробке",
+        "note": "керамика ручной работы",
+        "url": "",
+        "img": "img/demo/giftmug.webp",
+        "price": "$24",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_expert",
+      "name": "Вера Соколова",
+      "username": "",
+      "photo": "img/people/expert.webp",
+      "about": "Чай, тишина и белые цветы",
+      "slug": "demo-expert",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "pearl",
+       "ribbon": "gold",
+       "pattern": "plain",
+       "fx": "gold",
+       "finish": "matte",
+       "msg": "Мне будет приятно любое из этого"
+      },
+      "hints": {
+       "attention": true,
+       "free": true
+      },
+      "occasion": {
+       "kind": "anniv",
+       "date": "02-13"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "Букет белых роз",
+        "note": "без упаковки, в вазу",
+        "url": "",
+        "img": "img/demo/roses.webp",
+        "price": "$56",
+        "demo": true
+       },
+       {
+        "id": "i1",
+        "title": "Чайный набор",
+        "note": "чайник и две чашки",
+        "url": "",
+        "img": "img/demo/teaset.webp",
+        "price": "$68",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i2",
+        "title": "Круассаны к кофе",
+        "note": "абонемент в пекарню",
+        "url": "",
+        "img": "img/demo/croissant.webp",
+        "price": "$26",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_fit",
+      "name": "Тимур Асанов",
+      "username": "",
+      "photo": "img/people/fit.webp",
+      "about": "Тренируюсь дома и в зале",
+      "slug": "demo-fit",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "pine",
+       "ribbon": "lime",
+       "pattern": "stripes",
+       "fx": "confetti",
+       "finish": "matte",
+       "msg": "Чтобы не гадать — выбирай отсюда"
+      },
+      "hints": {},
+      "occasion": null,
+      "items": [
+       {
+        "id": "i0",
+        "title": "Гиря 16 кг",
+        "note": "чугунная, для дома",
+        "url": "",
+        "img": "img/demo/kettlebell.webp",
+        "price": "$49",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Коврик для растяжки",
+        "note": "плотный, шесть миллиметров",
+        "url": "",
+        "img": "img/demo/yoga.webp",
+        "price": "$34",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Пиалы с глазурью",
+        "note": "три штуки, под боулы",
+        "url": "",
+        "img": "img/demo/bowls.webp",
+        "price": "$43",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_master",
+      "name": "Глеб Орлов",
+      "username": "",
+      "photo": "img/people/master.webp",
+      "about": "Делаю ремонты, дома хочу уюта",
+      "slug": "demo-master",
+      "count": 2,
+      "demo": true,
+      "gift": {
+       "box": "cocoa",
+       "ribbon": "gold",
+       "pattern": "check",
+       "fx": "salute",
+       "finish": "matte",
+       "msg": "Дом почти достроен, осталось уютное"
+      },
+      "hints": {
+       "attention": true
+      },
+      "occasion": null,
+      "items": [
+       {
+        "id": "i0",
+        "title": "Комод в гостиную",
+        "note": "дуб, полтора метра",
+        "url": "",
+        "img": "img/demo/sideboard.webp",
+        "price": "$645",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Керамические кувшины",
+        "note": "любой из серии",
+        "url": "",
+        "img": "img/demo/jugs.webp",
+        "price": "$58",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_music",
+      "name": "Ника Рей",
+      "username": "",
+      "photo": "img/people/music.webp",
+      "about": "Играю сеты по выходным",
+      "slug": "demo-music",
+      "count": 2,
+      "demo": true,
+      "gift": {
+       "box": "violet",
+       "ribbon": "rose",
+       "pattern": "zigzag",
+       "fx": "salute",
+       "finish": "matte",
+       "msg": "Громких праздников! Мои желания — внутри"
+      },
+      "hints": {
+       "surprise": true
+      },
+      "occasion": {
+       "kind": "bday",
+       "date": "03-11"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "DJ-контроллер",
+        "note": "на четыре деки",
+        "url": "",
+        "img": "img/demo/dj.webp",
+        "price": "$899",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Микшерный пульт",
+        "note": "для домашней студии",
+        "url": "",
+        "img": "img/demo/mixer.webp",
+        "price": "$418",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_blops",
+      "name": "Mr.Blops",
+      "username": "",
+      "photo": "img/people/blops.webp",
+      "about": "ИИ-персонаж AppHUB. Пробую приложения на себе",
+      "slug": "demo-blops",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "night",
+       "ribbon": "lime",
+       "pattern": "plain",
+       "fx": "confetti",
+       "finish": "gloss",
+       "msg": "Залетай в движ — дарим друг другу подарки"
+      },
+      "hints": {
+       "surprise": true
+      },
+      "occasion": null,
+      "community": {
+       "on": true,
+       "name": "BLOPS × MyGift",
+       "call": "santa"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "Камера с объективом",
+        "note": "для влогов",
+        "url": "",
+        "img": "img/demo/camera.webp",
+        "price": "$1 289",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "DJ-контроллер",
+        "note": "для стримов",
+        "url": "",
+        "img": "img/demo/dj.webp",
+        "price": "$899",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Абонемент в кофейню",
+        "note": "топливо для монтажа",
+        "url": "",
+        "img": "img/demo/latte.webp",
+        "price": "$31",
+        "demo": true
+       }
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "id": "fam",
+      "k": "gr.fam",
+      "members": [
+       "d_expert",
+       "d_master",
+       "d_beauty"
+      ]
+     },
+     {
+      "id": "frn",
+      "k": "gr.frn",
+      "members": [
+       "d_creator",
+       "d_music",
+       "d_fit",
+       "d_beauty"
+      ]
+     },
+     {
+      "id": "col",
+      "k": "gr.col",
+      "members": [
+       "d_master",
+       "d_creator"
+      ]
+     }
+    ],
+    "favs": [],
+    "opened": {},
+    "tree": null,
+    "greets": {},
+    "replied": {},
+    "t0": 1798410113719,
+    "fresh": false,
+    "onb": "",
+    "joy": {},
+    "replyTo": "",
+    "replyWho": null,
+    "lookWait": null,
+    "delOut": {},
+    "push": null,
+    "lastW": null,
+    "claimed": {},
+    "santa": {},
+    "notes": [
+     {
+      "id": "n1",
+      "type": "fav",
+      "who": "d_beauty",
+      "item": "dw0",
+      "at": 1798409875296,
+      "read": false,
+      "demo": true
+     },
+     {
+      "id": "n2",
+      "type": "wish",
+      "who": "d_creator",
+      "item": "i0",
+      "at": 1798407835296,
+      "read": false,
+      "demo": true
+     },
+     {
+      "id": "n3",
+      "type": "share",
+      "who": "d_expert",
+      "at": 1798402315296,
+      "read": false,
+      "demo": true
+     },
+     {
+      "id": "n4",
+      "type": "join",
+      "who": "d_fit",
+      "at": 1798391515296,
+      "read": true,
+      "demo": true
+     },
+     {
+      "id": "n5",
+      "type": "fav",
+      "who": "d_music",
+      "item": "dw4",
+      "at": 1798320115296,
+      "read": true,
+      "demo": true
+     },
+     {
+      "id": "n6",
+      "type": "anon",
+      "at": 1798409575296,
+      "read": false,
+      "demo": true
+     }
+    ],
+    "redo": {},
+    "runs": 1,
+    "storyNudged": 0,
+    "demo": 8,
+    "prefs": {
+     "motion": true,
+     "transparency": true,
+     "notify": false
+    },
+    "seen": [],
+    "log": [
+     {
+      "event": "sv_wishlist",
+      "props": {},
+      "at": 1798410115490
+     },
+     {
+      "event": "screen_view",
+      "props": {
+       "screen": "wishlist"
+      },
+      "at": 1798410115490
+     },
+     {
+      "event": "sv_hello",
+      "props": {},
+      "at": 1798410113724
+     },
+     {
+      "event": "screen_view",
+      "props": {
+       "screen": "hello"
+      },
+      "at": 1798410113724
+     }
+    ],
+    "evq": [
+     "screen_view",
+     "sv_hello",
+     "screen_view",
+     "sv_wishlist"
+    ],
+    "notesSeeded": true,
+    "notesVer": 3
+   }
+  },
+  "query": "#/w/demo-beauty",
+  "waitFor": "!!document.querySelector('button.btn.gold.lg.block')",
+  "css": "",
+  "eval": "document.documentElement.spellcheck=false;if(document.fonts&&document.fonts.ready)await document.fonts.ready;return 1",
+  "settle_ms": 2600
+ },
+ "prep_en": {
+  "localStorage": {
+   "gh.force": "light",
+   "gifthub.v3": {
+    "lang": "en",
+    "me": {
+     "id": "demo",
+     "name": "Misha Podarkov",
+     "username": "",
+     "photo": "",
+     "about": "",
+     "links": [],
+     "slug": "demo-me",
+     "premium": false,
+     "theme": "paper",
+     "gift": {
+      "box": "ruby",
+      "ribbon": "gold",
+      "pattern": "plain",
+      "fx": "confetti"
+     },
+     "owned": {},
+     "socials": {},
+     "fx": {}
+    },
+    "wishlist": [
+     {
+      "id": "dw0",
+      "title": "Leather notebook",
+      "note": "ruled, with a ribbon",
+      "url": "",
+      "img": "img/demo/journal.webp",
+      "price": "$29",
+      "demo": true
+     },
+     {
+      "id": "dw1",
+      "title": "Ceramic mugs",
+      "note": "pale glaze",
+      "url": "",
+      "img": "img/demo/mugs.webp",
+      "price": "$36",
+      "demo": true
+     },
+     {
+      "id": "dw2",
+      "title": "A set of plates",
+      "note": "blue glaze, six pieces",
+      "url": "",
+      "img": "img/demo/plates.webp",
+      "price": "$84",
+      "demo": true
+     },
+     {
+      "id": "dw3",
+      "title": "Coffee-shop pass",
+      "note": "ten cups",
+      "url": "",
+      "img": "img/demo/latte.webp",
+      "price": "$31",
+      "demo": true
+     },
+     {
+      "id": "dw4",
+      "title": "A weekend in the mountains",
+      "note": "for two, in May",
+      "url": "",
+      "img": "img/demo/trip.webp",
+      "price": "$355",
+      "demo": true
+     }
+    ],
+    "friends": [
+     {
+      "id": "d_beauty",
+      "name": "Alina Moroz",
+      "username": "",
+      "photo": "img/people/beauty.webp",
+      "about": "Flowers and pretty tableware",
+      "slug": "demo-beauty",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "rose",
+       "ribbon": "white",
+       "pattern": "hearts",
+       "fx": "hearts",
+       "finish": "matte",
+       "msg": "Happy holidays! Everything I dream of this year is here"
+      },
+      "hints": {
+       "surprise": true,
+       "free": true
+      },
+      "occasion": {
+       "kind": "bday",
+       "date": "01-06"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "A bunch of peonies",
+        "note": "pink, fifteen or so",
+        "url": "",
+        "img": "img/demo/peonies.webp",
+        "price": "$47",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Vase with dried flowers",
+        "note": "terracotta, for a shelf",
+        "url": "",
+        "img": "img/demo/vase.webp",
+        "price": "$38",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Berry cheesecake",
+        "note": "a whole one, for the birthday",
+        "url": "",
+        "img": "img/demo/cheesecake.webp",
+        "price": "$32",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_creator",
+      "name": "Mark Levin",
+      "username": "",
+      "photo": "img/people/creator.webp",
+      "about": "I shoot weddings and the sea",
+      "slug": "demo-creator",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "navy",
+       "ribbon": "white",
+       "pattern": "stars",
+       "fx": "stars",
+       "finish": "gloss",
+       "msg": "Not sure what to give? Here is a cheat sheet"
+      },
+      "hints": {
+       "surprise": true
+      },
+      "occasion": {
+       "kind": "bday",
+       "date": "01-23"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "Camera with a lens",
+        "note": "a second body for shoots",
+        "url": "",
+        "img": "img/demo/camera.webp",
+        "price": "$1 289",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Breakfast for two",
+        "note": "a cafe voucher",
+        "url": "",
+        "img": "img/demo/breakfast.webp",
+        "price": "$42",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "A mug in a gift box",
+        "note": "handmade ceramic",
+        "url": "",
+        "img": "img/demo/giftmug.webp",
+        "price": "$24",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_expert",
+      "name": "Vera Sokol",
+      "username": "",
+      "photo": "img/people/expert.webp",
+      "about": "Tea, quiet and white flowers",
+      "slug": "demo-expert",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "pearl",
+       "ribbon": "gold",
+       "pattern": "plain",
+       "fx": "gold",
+       "finish": "matte",
+       "msg": "Any of these would make me happy"
+      },
+      "hints": {
+       "attention": true,
+       "free": true
+      },
+      "occasion": {
+       "kind": "anniv",
+       "date": "02-13"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "White roses",
+        "note": "no wrapping, straight into a vase",
+        "url": "",
+        "img": "img/demo/roses.webp",
+        "price": "$56",
+        "demo": true
+       },
+       {
+        "id": "i1",
+        "title": "Tea set",
+        "note": "a pot and two cups",
+        "url": "",
+        "img": "img/demo/teaset.webp",
+        "price": "$68",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i2",
+        "title": "Croissants with coffee",
+        "note": "a bakery pass",
+        "url": "",
+        "img": "img/demo/croissant.webp",
+        "price": "$26",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_fit",
+      "name": "Timur Asan",
+      "username": "",
+      "photo": "img/people/fit.webp",
+      "about": "Training at home and in the gym",
+      "slug": "demo-fit",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "pine",
+       "ribbon": "lime",
+       "pattern": "stripes",
+       "fx": "confetti",
+       "finish": "matte",
+       "msg": "No guessing needed — pick from here"
+      },
+      "hints": {},
+      "occasion": null,
+      "items": [
+       {
+        "id": "i0",
+        "title": "Kettlebell, 16 kg",
+        "note": "cast iron, for home",
+        "url": "",
+        "img": "img/demo/kettlebell.webp",
+        "price": "$49",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Stretching mat",
+        "note": "thick, six millimetres",
+        "url": "",
+        "img": "img/demo/yoga.webp",
+        "price": "$34",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Glazed bowls",
+        "note": "three of them, for bowls",
+        "url": "",
+        "img": "img/demo/bowls.webp",
+        "price": "$43",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_master",
+      "name": "Gleb Orlov",
+      "username": "",
+      "photo": "img/people/master.webp",
+      "about": "I renovate homes and want mine cosy",
+      "slug": "demo-master",
+      "count": 2,
+      "demo": true,
+      "gift": {
+       "box": "cocoa",
+       "ribbon": "gold",
+       "pattern": "check",
+       "fx": "salute",
+       "finish": "matte",
+       "msg": "The house is almost done, the cosy bits remain"
+      },
+      "hints": {
+       "attention": true
+      },
+      "occasion": null,
+      "items": [
+       {
+        "id": "i0",
+        "title": "Living-room sideboard",
+        "note": "oak, a metre and a half",
+        "url": "",
+        "img": "img/demo/sideboard.webp",
+        "price": "$645",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Ceramic jugs",
+        "note": "any of the series",
+        "url": "",
+        "img": "img/demo/jugs.webp",
+        "price": "$58",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_music",
+      "name": "Nika Rey",
+      "username": "",
+      "photo": "img/people/music.webp",
+      "about": "I play sets at weekends",
+      "slug": "demo-music",
+      "count": 2,
+      "demo": true,
+      "gift": {
+       "box": "violet",
+       "ribbon": "rose",
+       "pattern": "zigzag",
+       "fx": "salute",
+       "finish": "matte",
+       "msg": "Loud holidays! My wishes are inside"
+      },
+      "hints": {
+       "surprise": true
+      },
+      "occasion": {
+       "kind": "bday",
+       "date": "03-11"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "DJ controller",
+        "note": "four decks",
+        "url": "",
+        "img": "img/demo/dj.webp",
+        "price": "$899",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "Mixer",
+        "note": "for the home studio",
+        "url": "",
+        "img": "img/demo/mixer.webp",
+        "price": "$418",
+        "demo": true
+       }
+      ]
+     },
+     {
+      "id": "d_blops",
+      "name": "Mr.Blops",
+      "username": "",
+      "photo": "img/people/blops.webp",
+      "about": "An AppHUB AI persona. I try apps on myself",
+      "slug": "demo-blops",
+      "count": 3,
+      "demo": true,
+      "gift": {
+       "box": "night",
+       "ribbon": "lime",
+       "pattern": "plain",
+       "fx": "confetti",
+       "finish": "gloss",
+       "msg": "Jump in — we’re giving each other gifts"
+      },
+      "hints": {
+       "surprise": true
+      },
+      "occasion": null,
+      "community": {
+       "on": true,
+       "name": "BLOPS × MyGift",
+       "call": "santa"
+      },
+      "items": [
+       {
+        "id": "i0",
+        "title": "Camera with a lens",
+        "note": "for vlogs",
+        "url": "",
+        "img": "img/demo/camera.webp",
+        "price": "$1 289",
+        "demo": true,
+        "star": true
+       },
+       {
+        "id": "i1",
+        "title": "DJ controller",
+        "note": "for streams",
+        "url": "",
+        "img": "img/demo/dj.webp",
+        "price": "$899",
+        "demo": true
+       },
+       {
+        "id": "i2",
+        "title": "Coffee-shop pass",
+        "note": "fuel for editing",
+        "url": "",
+        "img": "img/demo/latte.webp",
+        "price": "$31",
+        "demo": true
+       }
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "id": "fam",
+      "k": "gr.fam",
+      "members": [
+       "d_expert",
+       "d_master",
+       "d_beauty"
+      ]
+     },
+     {
+      "id": "frn",
+      "k": "gr.frn",
+      "members": [
+       "d_creator",
+       "d_music",
+       "d_fit",
+       "d_beauty"
+      ]
+     },
+     {
+      "id": "col",
+      "k": "gr.col",
+      "members": [
+       "d_master",
+       "d_creator"
+      ]
+     }
+    ],
+    "favs": [],
+    "opened": {},
+    "tree": null,
+    "greets": {},
+    "replied": {},
+    "t0": 1798410113768,
+    "fresh": false,
+    "onb": "",
+    "joy": {},
+    "replyTo": "",
+    "replyWho": null,
+    "lookWait": null,
+    "delOut": {},
+    "push": null,
+    "lastW": null,
+    "claimed": {},
+    "santa": {},
+    "notes": [
+     {
+      "id": "n1",
+      "type": "fav",
+      "who": "d_beauty",
+      "item": "dw0",
+      "at": 1798409875342,
+      "read": false,
+      "demo": true
+     },
+     {
+      "id": "n2",
+      "type": "wish",
+      "who": "d_creator",
+      "item": "i0",
+      "at": 1798407835342,
+      "read": false,
+      "demo": true
+     },
+     {
+      "id": "n3",
+      "type": "share",
+      "who": "d_expert",
+      "at": 1798402315342,
+      "read": false,
+      "demo": true
+     },
+     {
+      "id": "n4",
+      "type": "join",
+      "who": "d_fit",
+      "at": 1798391515342,
+      "read": true,
+      "demo": true
+     },
+     {
+      "id": "n5",
+      "type": "fav",
+      "who": "d_music",
+      "item": "dw4",
+      "at": 1798320115342,
+      "read": true,
+      "demo": true
+     },
+     {
+      "id": "n6",
+      "type": "anon",
+      "at": 1798409575342,
+      "read": false,
+      "demo": true
+     }
+    ],
+    "redo": {},
+    "runs": 1,
+    "storyNudged": 0,
+    "demo": 8,
+    "prefs": {
+     "motion": true,
+     "transparency": true,
+     "notify": false
+    },
+    "seen": [],
+    "log": [
+     {
+      "event": "sv_wishlist",
+      "props": {},
+      "at": 1798410115531
+     },
+     {
+      "event": "screen_view",
+      "props": {
+       "screen": "wishlist"
+      },
+      "at": 1798410115531
+     },
+     {
+      "event": "sv_hello",
+      "props": {},
+      "at": 1798410113772
+     },
+     {
+      "event": "screen_view",
+      "props": {
+       "screen": "hello"
+      },
+      "at": 1798410113772
+     }
+    ],
+    "evq": [
+     "screen_view",
+     "sv_hello",
+     "screen_view",
+     "sv_wishlist"
+    ],
+    "notesSeeded": true,
+    "notesVer": 3
+   }
+  }
+ },
+ "idea_ru": "Что тебе подарить?",
+ "idea_en": "What do you want for your birthday?",
+ "hook": {
+  "land": {
+   "x": 195,
+   "y": 440
+  }
+ },
+ "poster": {
+  "beat": 0,
+  "at": -1.5
+ },
+ "beats": [
+  {
+   "id": "open",
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 350
+    },
+    {
+     "do": "tap",
+     "target": "button.btn.gold.lg.block",
+     "hold_ms": 2900
+    }
+   ],
+   "cap_ru": "Друг открывает коробку и видит *ваши желания*",
+   "cap_en": "A friend opens the box and sees *your wishes*",
+   "cam": {
+    "x": 195,
+    "y": 440,
+    "s": 1.08
+   }
+  },
+  {
+   "id": "give",
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 200
+    },
+    {
+     "do": "tap",
+     "target": "text:Я подарю это",
+     "target_en": "text:I’ll give this",
+     "hold_ms": 800
+    },
+    {
+     "do": "eval",
+     "value": "var b=[].slice.call(document.querySelectorAll('button')).filter(function(e){return /Дарю это|Giving this/.test(e.innerText)})[0];if(b)b.scrollIntoView({behavior:'smooth',block:'center'});return 1",
+     "hold_ms": 1700
+    }
+   ],
+   "cap_ru": "Подарок занят для всех, а вы об этом *не узнаете*",
+   "cap_en": "The gift is taken, and you *never find out*",
+   "cam": {
+    "x": 195,
+    "y": 440,
+    "s": 1.1
+   }
+  },
+  {
+   "id": "santa",
+   "pre": [
+    {
+     "do": "eval",
+     "value": "location.hash='#/santa/frn';await new Promise(function(r){setTimeout(r,300);});return 1",
+     "hold_ms": 2200
+    }
+   ],
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 100
+    },
+    {
+     "do": "tap",
+     "target": "button.btn.primary.lg.block",
+     "hold_ms": 360
+    },
+    {
+     "do": "tap",
+     "target": "button.btn.primary.lg.block",
+     "hold_ms": 360
+    },
+    {
+     "do": "tap",
+     "target": "button.btn.primary.lg.block",
+     "hold_ms": 3500,
+     "speed": 2.1
+    },
+    {
+     "do": "wait",
+     "hold_ms": 1350
+    }
+   ],
+   "cap_ru": "Тайный Санта выбирает, *кому вы дарите*",
+   "cap_en": "Secret Santa picks *who you give to*",
+   "cam": {
+    "x": 195,
+    "y": 330,
+    "s": 1.08
+   }
+  },
+  {
+   "id": "tree",
+   "pre": [
+    {
+     "do": "eval",
+     "value": "location.hash='#/tree';await new Promise(function(r){setTimeout(r,300);});return 1",
+     "hold_ms": 2200
+    }
+   ],
+   "steps": [
+    {
+     "do": "wait",
+     "hold_ms": 150
+    },
+    {
+     "do": "tap",
+     "target": ".tre-magic",
+     "hold_ms": 1000
+    },
+    {
+     "do": "tap",
+     "target": "button.btn.gold.lg.block",
+     "hold_ms": 2600
+    }
+   ],
+   "cap_ru": "Ёлку можно нарядить, зажечь и *отправить в чат*",
+   "cap_en": "Trim a tree, light it up and *send it to a chat*",
+   "cam": {
+    "x": 195,
+    "y": 400,
+    "s": 1.08
+   }
+  }
+ ]
+}
