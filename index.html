@@ -1191,7 +1191,7 @@ a,button,summary,input,.btn,.hud-link,.lang-tog,.eco-card,.c-chip,.fpill{touch-a
 /* ---- «Три дня»: сцена по прокрутке (assets/js/days.js). Карточки .acts — то же словами: без JS, без движения, в режиме «Есть продукт» ---- */
 .dy{display:none;position:relative;width:100vw;margin-left:calc(50% - 50vw)}
 html.days-on .dy:not([hidden]){display:block;height:500vh}
-@media (max-width:899.98px){html.days-on .dy:not([hidden]){height:440vh}}
+@media (max-width:899.98px){html.days-on .dy:not([hidden]){height:360vh}}
 html.days-on .dy:not([hidden]) ~ .acts{display:none}
 html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 /* ---- ТРИ АКТА: вы рассказываете → я собираю → вы видите ---- */
@@ -1741,7 +1741,8 @@ html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 
 /* «Маркер выделяет главное» (ROCH Motion marker, пак type): неровный штрих в три слоя чернил под ответом ROCH 0→1 */
 .me-t h3,.me-t p b{position:relative;isolation:isolate}
-.me .fw{display:inline-block;white-space:pre;animation:fqW .8s var(--ease-out) both}
+.me .fw{display:inline-block;white-space:pre;animation:fqW var(--m-l) var(--ease-out) both}
+.me p .fw{animation-name:meW}@keyframes meW{from{opacity:0;filter:blur(4px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
 .me.fw-wait .me-t{opacity:0}
 .me-t svg.mk{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;overflow:visible;pointer-events:none;z-index:-1}
 .mk path{fill:none;stroke-linecap:round;stroke-linejoin:round;transition:stroke-dashoffset var(--m-l) var(--ease-io)}
@@ -2392,10 +2393,10 @@ h2:has(.grad){color:rgba(236,238,241,.5)}
 .dk-v{z-index:2}
 @media (max-width:1023.98px){
   /* лента: одна линия, едет вместе с телефонами. По центру — приложение, которое сейчас в телефоне */
-  .dk-dock{display:block;width:100vw;height:92px;margin:2px calc(50% - 50vw) 0;transform:none;padding:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;touch-action:pan-y;cursor:grab;
+  .dk-dock{display:block;width:100vw;height:92px;margin:2px calc(50% - 50vw) 0;transform:none;padding:0;border-radius:0;background:none;box-shadow:none;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
     -webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
   .dk-i{position:absolute;left:50%;top:50%;width:52px;margin:-26px 0 0 -26px;touch-action:pan-y}
-  .dk-i::after{display:none}
+  .dk-i::after{display:none}.dk-i img{-webkit-user-drag:none}.dk-dock.drag,.dk-dock.drag .dk-i{cursor:grabbing}
   .dk-info{padding-top:12px}
 }
 @media (min-width:1024px){
@@ -3813,6 +3814,12 @@ html.ny-on #slotA .p-time{margin-top:4px}
     Array.prototype.forEach.call(document.querySelectorAll('[data-ru]'), function(e){
       var a = JSON.parse(e.getAttribute('data-ru')); for(var at in a) e.setAttribute(at, a[at]); e.removeAttribute('data-ru');
     });
+  })();
+  /* телефон: сразу после работ — цены, а «что входит» и новогодний шар под ними. На узком экране блоки идут столбом, и до цен было двенадцать экранов.
+     Переставляем в самом документе, а не через order: порядок чтения и Tab совпадает с тем, что видно. Строго после возврата русских исходников — он считает узлы по порядку */
+  if(Math.min(window.innerWidth, screen.width) < 700) (function(){
+    var pr = document.getElementById('prices'), after = pr.nextElementSibling;
+    ['kit', 'kitR', 'ny'].forEach(function(id){ var e = document.getElementById(id); if(e) pr.parentNode.insertBefore(e, after); });
   })();
   function t(ru){ return (LANG === 'en' && I18N_EN[ru] !== undefined) ? I18N_EN[ru] : ru; }
   /* ===== ЦЕНЫ И СРОКИ: один источник — JSON #rochOffers наверху страницы. P('proto') → «$1 500» / «$1,500» ===== */
@@ -5885,7 +5892,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     stage.addEventListener('pointerdown', function(e){ if(e.button || flyEl) return; moved = false; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, s: pos.x, lx: e.clientX, lt: performance.now(), v: 0, on: false, t: e.target.closest('.dk-p') }; });
     stage.addEventListener('pointermove', function(e){
       if(!drag || e.pointerId !== drag.id) return; var dx = e.clientX - drag.x;
-      if(!drag.on){ if(Math.abs(dx) < 6) return; if(Math.abs(e.clientY - drag.y) > Math.abs(dx)){ drag = null; return; } drag.on = true; moved = true; drag.x = e.clientX; drag.s = pos.x; dx = 0; stage.classList.add('drag'); try{ stage.setPointerCapture(e.pointerId); }catch(_){} box.classList.remove('cold'); }
+      if(!drag.on){ if(Math.abs(dx) < 6) return; if(Math.abs(e.clientY - drag.y) > Math.abs(dx)){ drag = null; if(!pos.live) sit(); return; } drag.on = true; moved = true; drag.x = e.clientX; drag.s = pos.x; dx = 0; stage.classList.add('drag'); try{ stage.setPointerCapture(e.pointerId); }catch(_){} box.classList.remove('cold'); }
       var now = performance.now(), dt = Math.max(1, now - drag.lt); drag.v = drag.v * .6 + (e.clientX - drag.lx) / dt * .4; drag.lx = e.clientX; drag.lt = now;
       var x = drag.s - dx / (X1 * .92), n = list.length; if(n < 4) x = Math.max(-.3, Math.min(n - .7, x));
       pos.x = pos.t = x; pos.v = 0; draw(x);
@@ -5897,14 +5904,50 @@ html.ny-on #slotA .p-time{margin-top:4px}
     }
     var up = function(e){
       if(!drag || e.pointerId !== drag.id) return; var g = drag; drag = null; stage.classList.remove('drag');
-      if(!g.on){ if(e.type === 'pointerup' && g.t){ var i = g.t.__i; if(i === cur) storyOpen(PROJECTS[i]); else go(i); } return; }
+      if(!g.on){ if(e.type === 'pointerup' && g.t){ var i = g.t.__i; if(i === cur) storyOpen(PROJECTS[i]); else go(i); } if(!pos.live) sit(); return; }
       var v = performance.now() - g.lt > 90 ? 0 : g.v, to = Math.round(pos.x - v * 260 / X1), c = Math.round(g.s); to = Math.max(c - 3, Math.min(c + 3, to));
       if(list.length < 4) to = Math.max(0, Math.min(list.length - 1, to));
       pos.to(to); setTimeout(function(){ moved = false; }, 60);
     };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    /* лента иконок под пальцем: едет один в один, бросок катится с затуханием (постоянная 0,3 с, как у списков iOS) и садится ровно на иконку.
+       Телефоны наверху едут вместе с ней. Касание катящейся ленты её останавливает и ничего не открывает */
+    var IC = 56, sit = function(){ if(!drag && !flyEl && pos.t !== Math.round(pos.t)) pos.to(Math.round(pos.t)); };
+    var hold = function(x){ pos.x = pos.t = x; pos.v = 0; };
+    function coast(to){
+      var x0 = pos.x, dist = to - x0, t = 0, px, g; if(reduced || Math.abs(dist) < .3){ drag = null; pos.to(to); return; }
+      g = drag = { id: -1 }; hold(x0); px = pos.t;
+      MOT.tick(function(dt){
+        if(drag !== g) return false;
+        if(flyEl || pos.t !== px){ drag = null; return false; }
+        t += dt; var x = to - dist * Math.exp(-t / .3);
+        if(Math.abs(to - x) < .22){ drag = null; pos.x = x; pos.v = (to - x) / .3; pos.to(to); return false; }
+        hold(x); px = x; draw(x);
+      });
+    }
+    dock.addEventListener('dragstart', function(e){ e.preventDefault(); });
+    dock.addEventListener('pointerdown', function(e){
+      if(desk || e.button || flyEl) return; var run = (pos.live && Math.abs(pos.t - pos.x) > .06) || !!(drag && drag.id === -1); moved = run; if(run) hold(pos.x);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, s: pos.x, lx: e.clientX, lt: performance.now(), v: 0, on: false, bar: true };
+    });
+    dock.addEventListener('pointermove', function(e){
+      if(!drag || !drag.bar || e.pointerId !== drag.id) return; var dx = e.clientX - drag.x;
+      if(!drag.on){ if(Math.abs(dx) < 5) return; if(Math.abs(e.clientY - drag.y) > Math.abs(dx)){ drag = null; sit(); return; } drag.on = moved = true; drag.x = e.clientX; drag.s = pos.x; dx = 0; dock.classList.add('drag'); try{ dock.setPointerCapture(e.pointerId); }catch(_){} box.classList.remove('cold'); }
+      var now = performance.now(), dt = Math.max(1, now - drag.lt); drag.v = drag.v * .6 + (e.clientX - drag.lx) / dt * .4; drag.lx = e.clientX; drag.lt = now;
+      var x = drag.s - dx / IC, n = list.length; if(n < 4) x = Math.max(-.3, Math.min(n - .7, x));
+      hold(x); draw(x);
+    });
+    var drop = function(e){
+      if(!drag || !drag.bar || e.pointerId !== drag.id) return; var g = drag; drag = null; dock.classList.remove('drag'); setTimeout(function(){ moved = false; }, 60);
+      if(!g.on){ if(moved) sit(); return; }
+      var v = performance.now() - g.lt > 90 || e.type === 'pointercancel' ? 0 : -g.v * 1000 / IC, to = Math.round(pos.x + v * .3), c = Math.round(pos.x);
+      if(to === c && Math.abs(v) > 3) to = Math.round(g.s) + (v > 0 ? 1 : -1); to = Math.max(c - 8, Math.min(c + 8, to));
+      var n = list.length, s0 = Math.round(g.s); if(n < 4) to = Math.max(0, Math.min(n - 1, to)); else if(to !== s0 && (to - s0) % n === 0) to += to > s0 ? -1 : 1; /* короткий фильтр: полный круг привёл бы на ту же иконку */
+      coast(to);
+    };
+    dock.addEventListener('pointerup', drop); dock.addEventListener('pointercancel', drop);
     /* горизонтальный жест трекпада — по телефону за жест, вертикальный остаётся странице */
-    var whT = 0; stage.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 6) return; e.preventDefault(); var n = Date.now(); if(n - whT < 380) return; whT = n; hop(e.deltaX > 0 ? 1 : -1); }, { passive: false });
+    var whT = 0; [stage, dock].forEach(function(el){ el.addEventListener('wheel', function(e){ if(Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 6) return; e.preventDefault(); var n = Date.now(); if(n - whT < 380) return; whT = n; hop(e.deltaX > 0 ? 1 : -1); }, { passive: false }); });
     q('.dk-nav.prev').addEventListener('click', function(){ hop(-1); }); q('.dk-nav.next').addEventListener('click', function(){ hop(1); });
     bPlay.addEventListener('click', function(){ way('reel:' + slug(PROJECTS[cur].name)); storyOpen(PROJECTS[cur]); });
     q('.dk-why').addEventListener('click', function(){ way('case:' + slug(PROJECTS[cur].name)); openProj(PROJECTS[cur]); });
@@ -6240,7 +6283,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     return { build: build, draw: draw };
   })();
 
-  /* ---- Кто: имя и текст проявляются по словам из размытия (как ответы FAQ: blur 10 px → 0, сдвиг 8 px, 0,8 с, шаг 45 мс),
+  /* ---- Кто: имя и текст проявляются по словам из размытия (заголовок: blur 10 px → 0, абзацы: 4 px, 0,5 с),
      затем маркер подчёркивает главное — «Роман Чернявский · ROCH» и «1 млрд+ установок». Слова — временные спаны,
      после проявления возвращаются исходные текстовые узлы (на них держится перевод RU/EN). Один раз при входе в кадр. ---- */
   (function meReveal(){
@@ -6251,16 +6294,17 @@ html.ny-on #slotA .p-time{margin-top:4px}
     me.classList.add('fw-wait');
     var reveal = function(){
       if(done) return; done = true;
-      var saved = [], k = 0, walker = document.createTreeWalker(tw, NodeFilter.SHOW_TEXT, null, false), tn, list = [];
+      var saved = [], walker = document.createTreeWalker(tw, NodeFilter.SHOW_TEXT, null, false), tn, list = [];
       while((tn = walker.nextNode())) if(/\S/.test(tn.nodeValue)) list.push(tn);
-      /* весь рассказ на месте за две секунды: длинный каскад на телефоне выглядел пустой страницей */
-      var stp = Math.min(45, 1200 / Math.max(1, list.reduce(function(a, t){ return a + t.nodeValue.match(/\S+/g).length; }, 0)));
+      /* абзацы проявляются почти вместе, каждый своим коротким каскадом: весь рассказ читается меньше чем через секунду */
+      var blk = null, bi = -1, bk = 0, bn = 1, end = 0, words = function(e){ return (e.textContent.match(/\S+/g) || []).length || 1; };
       list.forEach(function(t){
-        var frag = document.createDocumentFragment(), nodes = [];
+        var frag = document.createDocumentFragment(), nodes = [], own = t.parentNode.closest('h3,p') || tw;
+        if(own !== blk){ blk = own; bi++; bk = 0; bn = words(own); }
         t.nodeValue.split(/(\s+)/).forEach(function(w){
           if(!w) return;
           var n = /\S/.test(w) ? document.createElement('span') : document.createTextNode(w);
-          if(n.nodeType === 1){ n.className = 'fw'; n.textContent = w; n.style.animationDelay = Math.round(k++ * stp) + 'ms'; }
+          if(n.nodeType === 1){ var dl = Math.round(bi * 60 + bk++ * Math.min(30, 220 / bn)); end = Math.max(end, dl); n.className = 'fw'; n.textContent = w; n.style.animationDelay = dl + 'ms'; }
           frag.appendChild(n); nodes.push(n);
         });
         saved.push({ t: t, first: nodes[0], nodes: nodes });
@@ -6270,9 +6314,9 @@ html.ny-on #slotA .p-time{margin-top:4px}
       setTimeout(function(){
         saved.forEach(function(o){ var par = o.first.parentNode; if(!par) return; par.insertBefore(o.t, o.first); o.nodes.forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); }); });
         localizeTree(tw); mark(false);
-      }, k * stp + 850);
+      }, end + 560);
     };
-    onSeen(me, function(v){ if(v) setTimeout(reveal, 250); }, .45);
+    onSeen(me, function(v){ if(v) reveal(); }, .12);
     var rz = 0; window.addEventListener('resize', function(){ if(!marked) return; clearTimeout(rz); rz = setTimeout(function(){ mark(true); }, 200); });
   })();
 
