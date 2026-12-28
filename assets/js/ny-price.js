@@ -1,8 +1,8 @@
 /* ROCH · новогодняя цена прототипа на страницах оплаты, условий и примеров. Числа и дата — те же, что в #rochOffers → ny (сверяет docs/catalog/check.mjs).
-   В разметке стоит обычная цена: без JS и после 13 января 2027 страница её и показывает. До полуночи 14 января по часам посетителя скрипт меняет суммы и открывает пояснения [data-ny]. */
+   В разметке стоит обычная цена: без JS и после 31 января 2027 страница её и показывает. До полуночи 1 февраля по часам посетителя скрипт меняет суммы и открывает пояснения [data-ny]. */
 (function(){
   'use strict';
-  var NY = { sum: 1200, was: 1500, review: 490, till: [2027, 1, 13] }, END = new Date(NY.till[0], NY.till[1] - 1, NY.till[2] + 1).getTime(), done = [], t = 0;
+  var NY = { sum: 1200, was: 1500, review: 490, till: [2027, 1, 31] }, END = new Date(NY.till[0], NY.till[1] - 1, NY.till[2] + 1).getTime(), done = [], t = 0;
   if(Date.now() >= END) return;
   function pair(a, b){ return [new RegExp('\\$' + String(a).replace(/(\d)(?=\d{3}$)/, '$1([\\s\\u00a0\\u202f,]?)') + '(?!\\d)', 'g'), b]; }
   var MAP = [pair(NY.was, NY.sum), pair(NY.was / 2, NY.sum / 2), pair(NY.was - NY.review, NY.sum - NY.review), pair((NY.was - NY.review) / 2, (NY.sum - NY.review) / 2)];

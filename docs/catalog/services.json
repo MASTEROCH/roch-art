@@ -65,7 +65,7 @@
       "status": "confirmed",
       "price": 1500,
       "currency": "USD",
-      "promo": { "name": "Новогодняя цена", "price": 1200, "till": "2027-01-13", "terms": "предоплата по 13.01.2027 включительно, две части по $600; с зачётом разбора остаётся $710; сайт сам возвращает $1 500 в 00:00 14.01.2027 (решение Роча 28.12.2026)" },
+      "promo": { "name": "Новогодняя цена", "price": 1200, "till": "2027-01-31", "terms": "предоплата по 31.01.2027 включительно, две части по $600; с зачётом разбора остаётся $710; сайт сам возвращает $1 500 в 00:00 01.02.2027 (решение Роча 28.12.2026, срок продлён с 13.01)" },
       "terms": "один сценарий целиком от входа до заказа (без счёта экранов, решение Роча 28.12.2026), паспорт идеи, вопросы для теста, ориентир сметы, два круга правок; после зачёта разбора остаётся $1 010",
       "sources": [
         "roch-art-business/index.html OFFERS.proto"
@@ -194,9 +194,9 @@
     { "id": "packaging.ny.site", "repo": "roch-art", "file": "index.html", "regex": "\"ny\": \\{ \"of\": \"proto\", \"sum\": (\\d+)", "expect": "1200" },
     { "id": "packaging.ny.pages", "repo": "roch-art", "file": "assets/js/ny-price.js", "regex": "var NY = \\{ sum: (\\d+)", "expect": "1200" },
     { "id": "packaging.ny.was", "repo": "roch-art", "file": "assets/js/ny-price.js", "regex": "was: (\\d+)", "expect": "1500" },
-    { "id": "packaging.ny.till.site", "repo": "roch-art", "file": "index.html", "regex": "\"till\": \\[([\\d, ]+)\\]", "expect": "2027, 1, 13" },
-    { "id": "packaging.ny.till.head", "repo": "roch-art", "file": "index.html", "regex": "Date\\.now\\(\\)<new Date\\(([\\d,]+)\\)", "expect": "2027,0,14" },
-    { "id": "packaging.ny.till.pages", "repo": "roch-art", "file": "assets/js/ny-price.js", "regex": "till: \\[([\\d, ]+)\\]", "expect": "2027, 1, 13" },
+    { "id": "packaging.ny.till.site", "repo": "roch-art", "file": "index.html", "regex": "\"till\": \\[([\\d, ]+)\\]", "expect": "2027, 1, 31" },
+    { "id": "packaging.ny.till.head", "repo": "roch-art", "file": "index.html", "regex": "Date\\.now\\(\\)<new Date\\(([\\d,]+)\\)", "expect": "2027,1,1" },
+    { "id": "packaging.ny.till.pages", "repo": "roch-art", "file": "assets/js/ny-price.js", "regex": "till: \\[([\\d, ]+)\\]", "expect": "2027, 1, 31" },
     { "id": "packaging.site", "repo": "roch-art", "file": "index.html", "regex": "\"proto\":\\s+\\{ \"sum\": (\\d+)", "expect": "1500" },
     { "id": "apphub_express.site", "repo": "roch-art", "file": "index.html", "regex": "\"launch\": \\{ \"sum\": (\\d+)", "expect": "5500" }
   ],
