@@ -6,17 +6,32 @@
   'use strict';
   var UI = {}, DIR = 'assets/mine/', VER = '.webp?v=4', RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   /* порядок проверки: частное раньше общего («школа танцев» — танцы, «дом у моря» — жильё) */
-  var ORDER = 'coffee cake barber flower gift yoga nails beauty dance music pets kids book edu travel hotel pizza food fit med wash auto fix forum event photo law astro talk fashion shop home'.split(' ');
+  var ORDER = 'coffee cake barber flower gift yoga nails fashion beauty dance music pets edu talk kids book travel hotel pizza food fit med wash auto fix forum event photo law astro shop home'.split(' ');
 
-  /* ─── слова человека ─── */
+  /* ─── слова человека ───
+     Слово в списке ниши ищется с начала слова. Пробел в конце — слово целиком: «чай », иначе «чайка» стала бы кофейней.
+     Готовый экран врёт — показываем общий: имя человека на нём стоит, а чужой картинки нет. Проверка на 260 идеях: docs/niches.test.cjs */
   function find(t){
-    t = ' ' + String(t || '').toLowerCase().replace(/[^a-zа-яё0-9]+/g, ' ');
+    t = (' ' + String(t || '').toLowerCase().replace(/ё/g, 'е').replace(/é/g, 'e').replace(/[^a-zа-я0-9]+/g, ' ') + ' ').replace(/ {2,}/g, ' ');
+    /* «у дома», «next door» — это про место, а не про жильё и двери */
+    t = t.replace(/ (у|на|для|возле|рядом с) (дома|дому|домом)(?= )/g, '').replace(/ (next door|at home|for home|near home|home delivery|home made)(?= )/g, '');
+    function has(w){ return new RegExp(' (' + w + ')').test(t); }
     /* чинят вещь, а не квартиру — экран ремонта комнаты врал бы; обувь — это одежда, даже спортивная */
-    if(/ (ремонт|починк|repair)[а-яёa-z]* ([а-яёa-z]+ )?(обув|телефон|айфон|смартфон|ноутбук|компьют|техник|холодил|стирал|час|велос|самокат|авто|машин|мото|одежд|phone|shoe|laptop|comput|watch|bike|car |cars|applian)| (phone|shoe|laptop|computer|watch|bike|car|appliance)s? repair| (шиномонтаж|автосервис)/.test(t + ' ')) return 'gen';
-    if(/ (обув|кроссовк|sneaker|shoe|footwear)/.test(t)) return 'fashion';
+    if(/ (ремонт|починк|repair)[а-яa-z]* ([а-яa-z]+ )?(обув|телефон|айфон|смартфон|ноутбук|компьют|техник|холодил|стирал|час|велос|самокат|авто|машин|мото|одежд|phone|shoe|laptop|comput|watch|bike|car |cars|applian)| (phone|shoe|laptop|computer|watch|bike|car|appliance)s? repair| (шиномонтаж|автосервис)/.test(t)) return 'gen';
+    /* животные: и стрижка, и отель, и магазин для них — всё равно про животных */
+    if(has('собак|собач|пес |щен|кошк|кошач|кошек|котик|котят|питом|животн|груминг|ветерин|ветклин|зоомаг|зоосал|groom|dog |dogs |puppy|kitten|pet |pets |vet |vets |veterin|animal') && !has('кофе|кафе|coffee|cafe|фото|photo')) return 'pets';
+    /* учат делу — это уроки, а не само дело. Танцы, йога и спорт выглядят на своих экранах честнее */
+    if(has('школ|урок|курсы|обучен|репетит|академи|мастер класс|автошкол|фотошкол|school|lesson|course|classes|class |tutor|academy|teach|workshop') && !has('танц|балет|хореогр|йог|пилат|фитн|спорт|тенн|бокс|плава|dance|dancing|ballet|yoga|pilat|tennis|boxing|swim|fitness')) return 'edu';
+    if(has('школ|урок|курсы|school|lesson|course|classes') && has('фитн|спорт|тенн|бокс|плава|tennis|boxing|swim|fitness')) return 'fit';
+    if(has('обув|кроссовк|sneaker|shoe|footwear')) return 'fashion';
     /* магазин подарков — это витрина, а не чей-то список */
-    if(/ (магаз|лавк|сувен|shop|store)/.test(t) && / (подар|gift)/.test(t)) return 'shop';
-    for(var i = 0; i < ORDER.length; i++) if(UI[ORDER[i]] && new RegExp(' (' + UI[ORDER[i]].w + ')').test(t)) return ORDER[i];
+    if(has('магаз|лавк|сувен|shop|store') && has('подар|gift')) return 'shop';
+    /* доставка обедов — не стол у окна, кухни на заказ — не ресторан, прокат лыж — не автомобиль */
+    if(has('доставк|delivery|готов[а-я]* ед|ready meals|кейтер|catering') && has('ед[аыу] |обед|суши|завтрак|бургер|шашлык|food|meal|sushi|lunch|burger|кейтер|catering')) return 'gen';
+    if(has('кухн|kitchen') && has('заказ|мебел|гарнитур|cabinet|remodel')) return 'gen';
+    if(has('прокат|аренд|rent|hire') && has('велос|лыж|сноуб|самокат|инструм|bike|ski |skis|scooter|tool')) return 'gen';
+    if(has('детск[а-я]* сад|садик|ясли|няня|няни|daycare|day care|kindergarten|nursery|babysit|nanny')) return 'gen';
+    for(var i = 0; i < ORDER.length; i++) if(UI[ORDER[i]] && has(UI[ORDER[i]].w)) return ORDER[i];
     return 'gen';
   }
   /* «хочу кофейню у моря» → «Кофейня у моря»: первое существительное и прилагательные перед ним — в именительный */
@@ -33,6 +48,7 @@
   /* название: слова человека, без «хочу» и лишних пробелов */
   function title(t){
     t = String(t || '').replace(/[\s\u00a0]+/g, ' ').trim();
+    if(/^[ -@\[-`{-~]*$/.test(t)) return ''; /* одни цифры и знаки — ещё не идея */
     var n = t.replace(/^(я |мы )?(хочу|хотим|нужно|нужен|нужна|моя идея|идея|i want|i need|we need|my idea)( is| a| an)*[\s:,–—-]+/i, '');
     if(n !== t && /^(я |мы )?(хочу|хотим|нужно)/i.test(t)) n = nomin(n);
     t = n.replace(/[.,;:!\s]+$/, '');
@@ -228,7 +244,7 @@
   ].join('');
 
   /* ═══ Кофейня: чашка — это таймер. Кольцо минут вокруг неё крутится пальцем ═══ */
-  UI.coffee = { w: 'коф|капуч|чайн|coffee|cafe|espresso|tea', c: '#F0A46B', amb: 'coffee', pics: ['coffee-cup'],
+  UI.coffee = { w: 'коф|капуч|чай |чайн|матча|кафе |кафешк|coffee|cafe |cafes |espresso|tea |teas |teahouse|matcha', c: '#F0A46B', amb: 'coffee', pics: ['coffee-cup'],
     make: function(x){
       var v = 12, size = 1, ml = [200, 300, 400], R = 166, ticks = '', i, a;
       for(i = 0; i < 60; i++){ a = i * 6 * Math.PI / 180; var r1 = R + (i % 5 ? 8 : 0), r2 = R + 20; ticks += '<line x1="' + (195 + Math.sin(a) * r1).toFixed(1) + '" y1="' + (195 - Math.cos(a) * r1).toFixed(1) + '" x2="' + (195 + Math.sin(a) * r2).toFixed(1) + '" y2="' + (195 - Math.cos(a) * r2).toFixed(1) + '"/>'; }
@@ -262,7 +278,7 @@
       '.cf-z{position:absolute;right:20px;top:646px;display:flex;align-items:center;gap:6px;font-size:18px;font-weight:700}.cf-z em{position:absolute;right:4px;top:-38px;font-size:19px;font-weight:600;letter-spacing:-.02em;opacity:.86}.my .cf-z > :not(em){width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:700;letter-spacing:-.03em;box-shadow:inset 0 0 0 2px rgba(255,240,224,.45);transition:background .25s,color .25s}.my .cf-z > .on{background:#FFF0E0;color:#A84A1A;box-shadow:none}' };
 
   /* ═══ Барбершоп: расписание — это расчёска. Целый зубец свободен, короткий занят ═══ */
-  UI.barber = { w: 'барбер|стриж|бород|мужск|barber|haircut|beard', c: '#E79A45', amb: 'barber', pics: ['barber-chair'],
+  UI.barber = { w: 'барбер|стриж|бород|парикмах|мужск[а-я]* салон|barber|haircut|hairdress|hair salon|hair studio|hair stylist|beard', c: '#E79A45', amb: 'barber', pics: ['barber-chair'],
     make: function(x){
       var N = 45, W = 15, busy = {}, i, h = '', cur = 34, off = cur, start = cur;
       [0, 1, 2, 5, 6, 7, 8, 12, 13, 14, 15, 19, 20, 24, 25, 26, 27, 28, 31, 32, 33, 37, 38, 39, 42, 43].forEach(function(n){ busy[n] = 1; });
@@ -313,7 +329,7 @@
       '.m-nails .my-go{box-shadow:inset 0 3px 0 rgba(255,255,255,.35),inset 0 -10px 20px rgba(0,0,0,.18),0 18px 30px -14px var(--b)}.m-nails.ok .nl-p,.m-nails.ok .nl-m{transform:scale(1.05);transition:transform 1.200s var(--ease),background-color .5s}' };
 
   /* ═══ Отель: один и тот же вид, от заезда до выезда. Палец ведёт ночь ═══ */
-  UI.hotel = { w: 'отел|гостин|хостел|гостев|глэмп|вилл|баня|бани|база отдых|hotel|hostel|guest|glamp|villa|resort|sauna|cabin', c: '#F3B45C', amb: 'hotel', pics: ['hotel-eve', 'hotel-night', 'hotel-fog'],
+  UI.hotel = { w: 'отел|гостин|хостел|гостев|глэмп|вилл|баня |бани |банн|база отдых|коттедж|шале|домик|hotel|hostel|guest|glamp|villa|resort|sauna|cabin|cottage|chalet|lodge', c: '#F3B45C', amb: 'hotel', pics: ['hotel-eve', 'hotel-night', 'hotel-fog'],
     make: function(x){
       var v = .3, A = 1140, B = 660 + 1440, SAY = [[0, 'Закат на пирсе', 'Sunset on the pier'], [.17, 'Баня уже горячая', 'The sauna is hot'], [.27, 'Звёзды над домом', 'Stars over the house'], [.5, 'Слышно только воду', 'Just the sound of water'], [.66, 'Туман над озером', 'Mist over the lake'], [.84, 'Завтрак на веранде', 'Breakfast on the porch']];
       function y(k){ return 16 + Math.sin(k * Math.PI) * 58; }
@@ -337,7 +353,7 @@
       '.ht-a i{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#FFF3D2,#FFC45E 60%,#F08A2C);box-shadow:0 0 34px 8px rgba(255,176,70,.65)}.ht-a i::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 34%,#fff,#d9e0ee 62%,#aab6cd);box-shadow:0 0 30px 6px rgba(190,210,255,.5);opacity:0;transition:opacity .35s}.ht-a .mn::after{opacity:1}.ht-a em{position:absolute;bottom:0;left:0;font-size:17px;font-weight:600;letter-spacing:-.02em;color:rgba(255,255,255,.62)}.ht-a em:last-child{left:auto;right:0}' };
 
   /* ═══ Ремонт: лазерный уровень ведёт день, бетон становится комнатой ═══ */
-  UI.fix = { w: 'ремонт|renov|мастер|клин|уборк|сантех|электр|стро|мебел|двер|окн|repair|handy|clean|plumb|electr|build|furnit|door|window', c: '#FFC62E', amb: 'fix', pics: ['fix-raw', 'fix-new'],
+  UI.fix = { w: 'ремонт|мастер на час|клинин|уборк|сантех|электрик|строит|стройк|двери |окна |окон |renovat|remodel|repair|handym|clean|plumb|electrician|builder|construction|home build', c: '#FFC62E', amb: 'fix', pics: ['fix-raw', 'fix-new'],
     make: function(x){
       var v = .56, P = [['Стены', 'Walls', 0, .4], ['Пол', 'Floor', .4, .78], ['Свет', 'Lights', .78, 1]];
       var win = x.add('<div class="fx-v"></div>'); x.img('fix-raw', 'ph', win); var nw = x.add('<div class="fx-n"></div>', win); x.img('fix-new', 'ph', nw); x.add('<div class="fx-s"></div>', win); var on = x.add('<div class="fx-on"></div>', win), las = x.add('<div class="fx-l">' + (x.live ? '<s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s>' : '') + '<b></b></div>', win); x.bar();
@@ -356,7 +372,7 @@
       '.fx-p{position:absolute;left:0;right:0;top:512px;bottom:0;background:#FFC62E;clip-path:polygon(0 0,100% 26px,100% 100%,0 100%)}.m-fix .my-nm{top:546px}.fx-r{position:absolute;left:24px;right:24px;top:682px;display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:9px}.fx-r u{display:block;height:9px;border-radius:9px;overflow:hidden;background:rgba(22,19,12,.18)}.fx-r i{display:block;height:100%;background:#16130C;border-radius:9px;transform-origin:0 50%}.fx-r b{display:block;margin-top:9px;font-size:20px;font-weight:700;letter-spacing:-.04em;line-height:1;opacity:.5;transition:opacity .3s}.fx-r .on b{opacity:1}' };
 
   /* ═══ Прокат машин: вы уже внутри. За лобовым стеклом место, куда поедете ═══ */
-  UI.auto = { w: 'авто|машин|такси|мото|прокат|car|auto|taxi|moto', c: '#6FB4FF', amb: 'auto', pics: ['auto-in', 'auto-hills', 'auto-sea', 'auto-city'],
+  UI.auto = { w: 'авто |автомоб|автопрокат|автосалон|автопарк|машин|такси|мотоцик|каршер|car |cars |carshar|taxi|motorcycle|motorbike', c: '#6FB4FF', amb: 'auto', pics: ['auto-in', 'auto-hills', 'auto-sea', 'auto-city'],
     make: function(x){
       var G = [['hills', 'Горы', 'Mountains', 142, '2 ч 10 мин', '2 h 10 min'], ['sea', 'Море', 'Seaside', 18, '25 мин', '25 min'], ['city', 'Город', 'Downtown', 6, '12 мин', '12 min']], cur = 0, days = 3, zoom = 1;
       var sky = x.add('<div class="aut-v"></div>'), im = G.map(function(g){ return x.img('auto-' + g[0], 'ph', sky); }); x.add('<div class="aut-h"></div>'); x.title(342, 116, 62, 28);
@@ -725,7 +741,7 @@
   });
 
   /* ═══ Кондитерская: гости садятся вокруг стола, торт растёт ярусами ═══ */
-  UI.cake = { w: 'торт|пекарн|кондит|десерт|выпеч|хлеб|cake|bak|dessert|pastr|bread', c: '#F5B9A8', amb: 'cake', pics: ['cake-base', 'cake-tier'],
+  UI.cake = { w: 'торт|пекарн|кондит|десерт|выпеч|хлеб|булоч|пончик|круассан|капкейк|cake|bakery|bakers|baker |baking|dessert|pastr|bread|bagel|donut|doughnut|croissant|cupcake', c: '#F5B9A8', amb: 'cake', pics: ['cake-base', 'cake-tier'],
     make: function(x){
       var n = 16, i, MAXN = 40, ph = '';
       x.bar('dk'); x.title(342, 112, 62, 28); for(i = 0; i < MAXN; i++) ph += '<i></i>';
@@ -752,7 +768,7 @@
       '.ck-f{position:absolute;left:165px;width:60px;display:flex;justify-content:center;gap:12px;opacity:0;transform:translateY(-20px);transition:opacity .3s,transform .5s var(--spring)}.ck-f i{width:6px;height:44px;border-radius:3px;background:repeating-linear-gradient(-35deg,#fff 0 5px,#E4506B 5px 10px);position:relative}.ck-f i::before{content:"";position:absolute;left:-5px;top:-22px;width:16px;height:22px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff,#FFD24A 45%,#FF7A1E);box-shadow:0 0 22px 7px rgba(255,170,40,.7)}.live .ck-f i::before{animation:ckF .9s ease-in-out infinite alternate}.ck-f i:nth-child(2)::before{animation-delay:-.4s}@keyframes ckF{to{transform:scale(.88,1.140) rotate(5deg)}}.m-cake.ok .ck-f{opacity:1;transform:none}' };
 
   /* ═══ Цветы: один цветок во весь экран. Сорт выбирают каплей росы, и его цвет разливается по лепесткам от места касания ═══ */
-  UI.flower = { w: 'цвет|букет|флор|роз|flower|flor|bouquet|rose', c: '#F0A3B6', amb: 'flower', pics: ['peony-rose', 'peony-coral', 'peony-white', 'peony-wine', 'peony-lilac'],
+  UI.flower = { w: 'цветы |цветов|цветоч|цветка|цветк|букет|флорист|роза |розы |роз |пион|тюльпан|flower|florist|floral|bouquet|rose |roses |peon|tulip', c: '#F0A3B6', amb: 'flower', pics: ['peony-rose', 'peony-coral', 'peony-white', 'peony-wine', 'peony-lilac'],
     make: function(x){
       var S = [['rose', '#F07AA0', 'Розовые пионы', 'Pink peonies', '#2E0614'], ['coral', '#FF7A4D', 'Коралловые', 'Coral', '#2B0A00'], ['white', '#F4EFE2', 'Белые пионы', 'White peonies', '#231C10'], ['wine', '#C2183F', 'Бордовые', 'Burgundy', '#fff'], ['lilac', '#B48BE8', 'Лавандовые', 'Lavender', '#1D0A35']], cur = -1, R = seed(7), list = [], top = null;
       var v = x.add('<div class="fw-v"></div>'), fl = ''; if(x.live && !x.rm){ for(var z = 0; z < 7; z++) fl += '<i style="left:' + (z * 61 % 370) + 'px;animation-delay:-' + (z * 1.3 % 6).toFixed(1) + 's;--x:' + (z % 2 ? 70 : -60) + 'px;--r:' + (z * 83) + 'deg;width:' + (20 + z * 11 % 26) + 'px"></i>'; } var pic = S.map(function(s){ return x.img('peony-' + s[0], 'fw-p', v); });
@@ -807,7 +823,7 @@
       '.yo-b{position:absolute;left:34px;top:300px;width:340px}.m-yoga .my-nm{text-shadow:0 2px 24px rgba(40,20,60,.35)}.yo-t{position:absolute;left:24px;right:20px;top:610px}.yo-t b{display:block;font-size:80px;font-weight:700;letter-spacing:-.065em;line-height:.95;font-variant-numeric:tabular-nums}.yo-t span{display:block;margin-top:9px;font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#FFD9B0}.yo-h{position:absolute;left:0;right:0;top:190px;height:380px}.m-yoga.ok .yo-s{animation:yoS 1.800s ease-out}@keyframes yoS{35%{scale:1.22;box-shadow:0 0 150px 90px var(--s);filter:brightness(1.15)}}.live .yo-b{animation:yoB 6s ease-in-out infinite;transform-origin:40% 100%}@keyframes yoB{50%{transform:scale(1.012,1.022)}}' };
 
   /* ═══ Салон красоты: лупа показывает ту же кожу после курса ═══ */
-  UI.beauty = { w: 'салон|космет|тату|бров|ресниц|спа|массаж|красот|макияж|salon|beaut|spa|massage|brow|lash|makeup|tattoo', c: '#E9B7A0', amb: 'beauty', pics: ['beauty-now', 'beauty-then'],
+  UI.beauty = { w: 'салон красот|женск[а-я]* салон|салон $|бьюти|космет|тату |татуир|татуаж|бров[иь]|ресниц|спа |массаж|красот|макияж|визаж|уход за |beaut|spa |spas |massage|brow|lash|makeup|make up|tattoo|skin|cosmet|facial', c: '#E9B7A0', amb: 'beauty', pics: ['beauty-now', 'beauty-then'],
     make: function(x){
       var px = 178, py = 226, r = 96, w = 2, W = [2, 4, 6], K = [.42, .74, 1];
       var win = x.add('<div class="bt-v"></div>'); x.img('beauty-now', 'ph', win); var th = x.img('beauty-then', 'ph bt-t', win), ring = x.add('<div class="bt-r"><b></b></div>', win); x.add('<div class="bt-g"></div>'); x.bar(); x.title(342, 100, 56, 28);
@@ -848,7 +864,7 @@
       '.dn-t{position:absolute;left:20px;right:20px;top:660px;display:flex;justify-content:space-between;gap:6px}.my .dn-t > *{flex:1;height:64px;display:grid;place-items:center;font-size:23px;font-weight:700;letter-spacing:-.045em;border-radius:18px;transition:background .25s,color .25s;color:rgba(255,240,214,.7)}.my .dn-t .on{background:rgba(255,224,160,.17);color:#fff}' };
 
   /* ═══ Диджей: пластинка — это вечер. Крутишь её, и ужин переходит в танцы ═══ */
-  UI.music = { w: 'музык|вокал|гитар|диджей|music|vocal|guitar|dj', c: '#C79BFF', amb: 'music', pics: ['music-a', 'music-b', 'music-c'],
+  UI.music = { w: 'музык|вокал|гитар|барабан|диджей|караоке|ночн[а-я]* клуб|music|vocal|guitar|drum|dj |karaoke|night ?club|record label', c: '#C79BFF', amb: 'music', pics: ['music-a', 'music-b', 'music-c'],
     make: function(x){
       var v = .62, i, R = seed(21), N = 57, h = '', S = [[0, 'Гости и закат', 'Guests and sunset', 98, 'b'], [.3, 'Первый танец', 'First dance', 72, 'a'], [.44, 'Танцпол', 'Dance floor', 126, 'c']], rot = 0, vel = 0;
       function en(k){ return k < .3 ? .26 + k * .5 : k < .44 ? .2 : .5 + Math.sin((k - .44) / .56 * Math.PI) * .46; }
@@ -872,7 +888,7 @@
       '.mus-w{position:absolute;left:24px;right:24px;top:626px;height:102px}.mus-w div{display:flex;align-items:center;gap:2px;height:72px}.mus-w i{flex:1;border-radius:3px;background:rgba(255,255,255,.24)}.mus-w .on{background:linear-gradient(#FF7AC0,#CDA8FF)}.mus-w p{display:flex;justify-content:space-between;margin-top:9px}.mus-w u{text-decoration:none;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1;opacity:.66}' };
 
   /* ═══ Груминг: услуги — мыльные пузыри вокруг собаки. Лопнул, и она в визите ═══ */
-  UI.pets = { w: 'груминг|собак|кошк|кот|котик|питом|ветер|животн|зоо|groom|dog|cat|pet|vet', c: '#A9D8F5', amb: 'pets-dog', pics: ['pets-dog'],
+  UI.pets = { w: 'кот |коты |зоо|cat |cats ', c: '#A9D8F5', amb: 'pets-dog', pics: ['pets-dog'],
     make: function(x){
       var S = [['Купание', 'Bath', 40, 72, 256, 112], ['Стрижка', 'Trim', 60, 318, 190, 108], ['Когти', 'Nails', 15, 334, 396, 92], ['Уши', 'Ears', 10, 58, 402, 84], ['Зубы', 'Teeth', 20, 150, 474, 80]], got = [0];
       x.add('<div class="pt-v"></div>'); x.img('pets-dog', 'ph', x.box.lastChild); x.add('<div class="pt-w"><i></i><i></i><i></i><i></i><i></i><i></i></div>'); x.add('<div class="pt-g"></div>'); x.bar(); x.title(342, 96, 52, 27);
@@ -892,7 +908,7 @@
       '.pt-x{position:absolute;inset:0;z-index:8;overflow:hidden;pointer-events:none}.pt-x i{position:absolute;top:640px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 7%,rgba(255,255,255,.2) 18%,rgba(190,225,255,.25) 60%,rgba(255,190,240,.7) 86%,#fff);animation:ptX 2.400s ease-out both}@keyframes ptX{0%{opacity:0;transform:scale(.3)}15%{opacity:1}80%{opacity:1}to{opacity:0;transform:translateY(-620px) scale(1.15)}}.m-pets:not(.ok) .pt-x{display:none}.pt-t{position:absolute;left:20px;right:12px;top:644px;height:92px;display:flex;flex-wrap:wrap;gap:7px;align-content:center}.live .pt-t > :not(p)::after{content:"";position:absolute;inset:-6px -3px}.my .pt-t > :not(p){position:relative;height:44px;display:flex;align-items:center;gap:7px;padding:0 14px;border-radius:99px;background:#fff;font-size:19px;font-weight:700;letter-spacing:-.035em;line-height:1;box-shadow:0 6px 14px -6px rgba(10,60,100,.35);animation:ptT .4s var(--spring)}@keyframes ptT{from{transform:scale(.6);opacity:0}}.pt-t i{font-style:normal;opacity:.45}.pt-t p{font-size:20px;font-weight:600;letter-spacing:-.025em;opacity:.8}' };
 
   /* ═══ Детские праздники: колесо программ. Крутят дети, решают взрослые ═══ */
-  UI.kids = { w: 'дет|ребен|ребён|игруш|садик|аниматор|праздник|kid|child|toy|birthday', c: '#C9A8FF', amb: 'kids', pics: ['kids-1', 'kids-2', 'kids-3', 'kids-4', 'kids-5', 'kids-6'],
+  UI.kids = { w: 'детск[а-я]* (праздн|клуб|центр|комнат|площад|игр|парк|день|развл|кафе)|аниматор|игров[а-я]* (комнат|центр|площад)|праздник[а-я]* для дет|день рожд|дни рожд|ребен|детям |дети |детск|kids|kid |child|birthday|playground|toddler', c: '#C9A8FF', amb: 'kids', pics: ['kids-1', 'kids-2', 'kids-3', 'kids-4', 'kids-5', 'kids-6'],
     make: function(x){
       var P = [['Пираты и клад', 'Pirates and treasure'], ['Школа магов', 'School of magic'], ['Раскопки динозавра', 'Dinosaur dig'], ['Шоу учёного', 'Science show'], ['Юные сыщики', 'Little detectives'], ['Кошачий праздник', 'Kitty party']], rot = 0, cur = 0, i, bl = '', busy = false;
       x.bar(); x.title(342, 108, 56, 28); for(i = 0; i < 24; i++) bl += '<i style="transform:rotate(' + i * 15 + 'deg) translateY(-184px)"></i>';
@@ -912,7 +928,7 @@
       '.kd-c{position:absolute;inset:0;z-index:11;overflow:hidden;pointer-events:none;display:none}.m-kids.ok .kd-c{display:block}.kd-c i{position:absolute;top:-30px;width:13px;height:20px;border-radius:3px;animation:kdC 2.400s ease-in both}@keyframes kdC{to{transform:translateY(900px) rotate(var(--r))}}' };
 
   /* ═══ Книжный клуб: полка. Тронул корешок, книга вышла и повернулась обложкой ═══ */
-  UI.book = { w: 'книг|книж|библио|чита|литерат|book|librar|read', c: '#E9C48A', amb: 'book', pics: [],
+  UI.book = { w: 'книг|книж|библио|чита|литерат|book |books |bookst|booksh|library|librari|reading|reader', c: '#E9C48A', amb: 'book', pics: [],
     make: function(x){
       var K = [['Вишнёвый сад', 'Чехов', 'Emma', 'Austen', '#C62F3F', '#FFE3D3', 176, 40, 96, 'c'], ['Нос', 'Гоголь', 'Walden', 'Thoreau', '#E7B23C', '#3A2205', 150, 34, 64, 'a'], ['Анна Каренина', 'Толстой', 'Dracula', 'Stoker', '#1F3E66', '#F6E2B8', 194, 62, 864, 'l'], ['Чайка', 'Чехов', 'Persuasion', 'Austen', '#E8E0CF', '#23425A', 164, 36, 88, 'w'], ['Идиот', 'Достоевский', 'Middlemarch', 'Eliot', '#7A2A52', '#FFD0E0', 186, 58, 640, 'm'], ['Мёртвые души', 'Гоголь', 'Ivanhoe', 'Scott', '#2E6B57', '#E9F3D8', 170, 50, 352, 's'], ['Обломов', 'Гончаров', 'Villette', 'Brontë', '#D9713A', '#FFF0DC', 180, 54, 576, 'h']], cur = 2;
       var ART = { c: '<circle cx="42" cy="78" r="25"/><circle cx="100" cy="98" r="25"/><path d="M42 54C50 24 78 10 104 4C104 40 104 60 100 74" class="n"/>', a: '<path d="M52 4c4 40-34 66-22 90 10 20 44 12 58 2"/>', l: '<path class="n" d="M-20 24H170M-20 44H170M-20 64H170M-20 84H170M-20 104H170"/><circle cx="74" cy="60" r="32"/>', w: '<path class="n" d="M2 70C26 32 52 40 72 66C92 40 118 32 146 60"/><path class="n" d="M-10 112H160"/>', m: '<circle class="n" cx="72" cy="60" r="54"/><circle class="n" cx="72" cy="60" r="36"/><circle cx="72" cy="60" r="16"/>', s: '<path d="M4 112V56l34-34 34 34v56zM84 112V72l24-24 24 24v40z"/>', h: '<path d="M4 66c0-30 136-30 136 0z"/><path class="n" d="M4 88H140M4 108H140"/>' };
@@ -935,7 +951,7 @@
       '.bk-w{position:absolute;left:0;right:0;top:700px;height:24px;background:linear-gradient(#A56A34,#6E4119 60%,#3d220b);box-shadow:0 18px 26px rgba(0,0,0,.5),0 -1px 0 rgba(255,220,160,.4)}' };
 
   /* ═══ Обучение: тетрадь и карандаш. Карандаш ведёт линию от первого урока к своему делу ═══ */
-  UI.edu = { w: 'школ|курс|урок|репет|обуч|язык|англ|студент|english|spanish|french|german|class|school|course|lesson|tutor|language|teach|learn', c: '#FFD25A', amb: 'edu', pics: [],
+  UI.edu = { w: 'школ|курс|урок|репет|обуч|язык|англ|студент|english|spanish|french|german|classes|school|course|lesson|tutor|language|teach|learn', c: '#FFD25A', amb: 'edu', pics: [],
     make: function(x){
       var v = .45, P = [[0, 'Знакомство', 'Getting started'], [.2, 'Первая практика', 'First practice'], [.4, 'Уже получается', 'It’s working'], [.6, 'Разбор ошибок', 'Fixing mistakes'], [.8, 'Делаю сам', 'On my own'], [1, 'Свой результат', 'Real result']];
       function pt(t){ return [195 + Math.sin(t * Math.PI * 2.5 + .5) * 128, 226 + t * 336]; }
@@ -958,7 +974,7 @@
       '.ed-k{position:absolute;left:0;top:-17px;width:250px;height:34px;transform-origin:0 50%;filter:drop-shadow(10px 18px 9px rgba(27,42,107,.28));z-index:5;pointer-events:none}.ed-h{position:absolute;left:0;right:0;top:200px;height:400px;z-index:6}.ed-t{position:absolute;left:24px;right:24px;top:638px}.ed-t b{display:block;font-size:62px;font-weight:700;letter-spacing:-.065em;line-height:.95}.ed-t span{display:block;margin-top:6px;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.1}' };
 
   /* ═══ Походы и туры: карта с настоящим рельефом. Ведёшь точку, растёт высота ═══ */
-  UI.travel = { w: 'тур|путеш|экскурс|поход|поезд|яхт|прогул|travel|tour|trip|hik|yacht', c: '#FFB37A', amb: 'travel', pics: ['travel-1', 'travel-2', 'travel-3', 'travel-4'],
+  UI.travel = { w: 'тур |туры |туров |туриз|турист|турагент|путеш|экскурс|поход|поездк|яхт|прогул|гид |travel|tour |tours |touris|trip|hike|hiking|yacht|sailing|sightsee', c: '#FFB37A', amb: 'travel', pics: ['travel-1', 'travel-2', 'travel-3', 'travel-4'],
     make: function(x){
       var v = .62, G = [[250, 330, 1, 92], [120, 420, .62, 80], [330, 520, .5, 74], [70, 250, .42, 70], [200, 610, .3, 90], [340, 190, .38, 60]];
       function hgt(a, b){ var s = 0; G.forEach(function(g){ var d = ((a - g[0]) * (a - g[0]) + (b - g[1]) * (b - g[1])) / (g[3] * g[3]); s += g[2] * Math.exp(-d); }); return s + .05 * Math.sin(a / 31 + b / 47) + .04 * Math.sin(b / 23 - a / 52); }
@@ -984,7 +1000,7 @@
       '.tr-t{position:absolute;left:24px;top:576px}.tr-t b{display:block;font-size:58px;font-weight:700;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums}.tr-t span{display:block;margin-top:2px;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.1}.tr-d{position:absolute;right:24px;top:604px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1}.tr-f{position:absolute;left:24px;top:664px;width:342px;height:70px}.tr-f svg{width:342px;height:64px}.tr-f .q{fill:rgba(34,54,31,.17)}.tr-f .w{fill:#E4572E}.tr-f i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #E4572E,0 6px 12px rgba(60,40,10,.4)}' };
 
   /* ═══ Ресторан: зал сверху. Выбрал стол, на нём зажглась свеча ═══ */
-  UI.food = { w: 'ресторан|бистро|суши|бар|винот|стейк|кухн|столов|обед|завтрак|гриль|шашлык|хинкал|бургер|restaurant|bistro|sushi|bar|wine|grill|kitchen|diner|burger', c: '#FFB765', amb: 'food', pics: [],
+  UI.food = { w: 'ресторан|бистро|суши|роллы|бар |бары |бара |винот|винн|стейк|кухн|столов|обед|завтрак|гриль|шашлык|шаурм|хинкал|котлет|бургер|кальян|чайхан|паб |банкет|restaurant|bistro|sushi|bar |bars |wine|winery|grill|kitchen|diner|burger|ramen|kebab|steak|pub |brunch|hookah', c: '#FFB765', amb: 'food', pics: [],
     make: function(x){
       /* центр, размер, мест, круглый, занят, имя, «занять …» */
       var T = [[70, 318, 58, 58, 2, 1, 0, 'Стол у окна', 'Window table', 'стол у окна'], [195, 318, 58, 58, 2, 1, 1], [320, 318, 58, 58, 2, 1, 0, 'Стол у окна', 'Window table', 'стол у окна'], [112, 426, 100, 100, 6, 1, 0, 'Большой стол', 'The big table', 'большой стол'], [294, 424, 112, 60, 4, 0, 0, 'Стол у камина', 'Table by the fire', 'стол у камина'], [98, 562, 118, 54, 4, 0, 1], [290, 548, 112, 60, 4, 0, 0, 'Тихий угол', 'The quiet corner', 'тихий угол']], cur = 0;
@@ -1024,7 +1040,7 @@
       '.pz-n{position:absolute;left:24px;right:16px;top:600px}.pz-n b{display:block;font-size:72px;font-weight:700;letter-spacing:-.065em;line-height:1;white-space:nowrap}.pz-n span{display:block;margin-top:8px;font-size:20px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:#FFDCD0}' };
 
   /* ═══ Фитнес: тренировка — это столбики. Поднял нагрузку, занятие стало короче и злее ═══ */
-  UI.fit = { w: 'фитн|спорт|трен|зал|бокс|кросс|бег|плава|тенн|единобор|дзюдо|карате|fit|gym|sport|train|box|run|swim|tennis|crossfit', c: '#D6FF3E', amb: 'fit', pics: ['fit-man'],
+  UI.fit = { w: 'фитн|спорт|тренаж|тренир|тренер|бокс |боксу|боксер|кросс|бег |бега |беговой|пробеж|плава|бассейн|тенн|турнир|единобор|дзюдо|карате|fitness|gym|sport|training|trainer|workout|boxing|running|runner|swim|tennis|crossfit|bodybuild|body build|tournament', c: '#D6FF3E', amb: 'fit', pics: ['fit-man'],
     make: function(x){
       var v = 6, N = 15, h = '', i, R = seed(4), K = []; for(i = 0; i < N; i++){ K.push(i === 0 ? .3 : i === N - 1 ? .24 : i % 2 ? .72 + R() * .28 : .26 + R() * .1); h += '<i' + (i % 2 && i < N - 1 ? ' class="w"' : '') + '></i>'; }
       x.add('<div class="ft-v"></div>'); x.img('fit-man', 'ph', x.box.lastChild); x.add('<div class="ft-g"></div>'); x.bar(); x.title(342, 112, 62, 28);
@@ -1045,7 +1061,7 @@
       '.ft-d{position:absolute;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none}.ft-d b{font-size:420px;font-weight:700;letter-spacing:-.08em;line-height:1;color:#D6FF3E;animation:ftD .52s ease-out both}@keyframes ftD{0%{transform:scale(1.7);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:0}}' };
 
   /* ═══ Клиника: врачи стоят в ряд. Кого выбрал, тот делает шаг вперёд ═══ */
-  UI.med = { w: 'стомат|клиник|врач|мед|доктор|зуб|психотерапевт|здоров|dent|clinic|doctor|medic|health', c: '#8FE0C6', amb: 'med', pics: ['med-1', 'med-2', 'med-3'],
+  UI.med = { w: 'стомат|клиник|врач|медиц|медцентр|доктор|зуб|здоровь|анализы|dentist|dental|clinic|doctor|medic|health ', c: '#8FE0C6', amb: 'med', pics: ['med-1', 'med-2', 'med-3'],
     make: function(x){
       var D = [['Терапевт', 'Physician', 980, 'разберётся, с чего начать', 'knows where to start'], ['Кардиолог', 'Cardiologist', 1040, 'выслушает и объяснит просто', 'listens and explains it simply'], ['Невролог', 'Neurologist', 1110, 'найдёт, откуда боль', 'finds where the pain comes from']], cur = 1, q = 0;
       x.add('<svg class="mdc-e" viewBox="0 0 780 200"><path d="M0 110H90l16-20 16 20h34l12 26 26-124 28 150 18-52h40l20-26 20 26H390H480l16-20 16 20h34l12 26 26-124 28 150 18-52h40l20-26 20 26H780"/></svg>'); var st = x.add('<div class="mdc-s"></div>'); x.add('<div class="mdc-g"></div>'); x.bar('dk'); x.title(342, 112, 62, 28);
@@ -1061,7 +1077,7 @@
       '.m-med.ok .mdc-d.on img{transform:scale(1.09)}.m-med.ok .mdc-e path{stroke:#19B58E;stroke-width:7}.mdc-g{position:absolute;left:0;right:0;top:470px;height:374px;z-index:11;background:linear-gradient(transparent,#D3EFE5 34%,#CBECE0);pointer-events:none}.mdc-n{position:absolute;z-index:12;left:24px;right:16px;top:634px}.mdc-n b{display:block;font-size:56px;font-weight:700;letter-spacing:-.065em;line-height:1}.mdc-n span{display:block;margin-top:9px;font-size:19px;font-weight:600;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}' };
 
   /* ═══ Автомойка: машина в пене. Стираешь её пальцем до блеска ═══ */
-  UI.wash = { w: 'автомой|мойк|детейл|химчист|wash|detail', c: '#6FA8FF', amb: 'wash', pics: ['wash-car'],
+  UI.wash = { w: 'автомой|мойк|детейл|wash |car wash|detailing', c: '#6FA8FF', amb: 'wash', pics: ['wash-car'],
     make: function(x){
       var POLY = [[0, .62], [.02, .5], [.16, .4], [.21, .3], [.32, .07], [.5, .01], [.8, .03], [.96, .22], [1, .45], [.96, .62], [.7, .9], [.61, .99], [.5, .95], [.1, .86], [.02, .76]], L = 12, T = 318, W = 366, H = 256, OY = 270, G = 15, cells = {}, total = 0, left = 0, a, b;
       function inside(X, Y){ var c = false, i, j; for(i = 0, j = POLY.length - 1; i < POLY.length; j = i++){ var p = POLY[i], q = POLY[j]; if((p[1] > Y) !== (q[1] > Y) && X < (q[0] - p[0]) * (Y - p[1]) / (q[1] - p[1]) + p[0]) c = !c; } return c; }
@@ -1086,7 +1102,7 @@
       '.wsh-n{position:absolute;left:24px;right:20px;top:616px}.wsh-n b{display:block;font-size:92px;font-weight:700;letter-spacing:-.07em;line-height:.95;margin-left:-4px;font-variant-numeric:tabular-nums}.wsh-n span{display:block;margin-top:5px;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:#BFE3FF}.m-wash.ok .wsh-c{animation:wsS 1.200s ease-out .5s}@keyframes wsS{40%{filter:drop-shadow(0 26px 16px rgba(0,5,50,.7)) brightness(1.35)}}' };
 
   /* ═══ Квартиры: дом вечером. За окнами настоящие комнаты, нажал и оказался внутри ═══ */
-  UI.home = { w: 'квартир|недвиж|жиль|аренд|дом|агентств|риелт|риэлт|застрой|apartment|real estate|rent|propert|home|house|flat', c: '#FFC98A', amb: 'home', pics: ['home-1', 'home-2', 'home-3', 'home-4'],
+  UI.home = { w: 'квартир|недвиж|жиль|новострой|дом |дома |домов |риелт|риэлт|застрой|apartment|real estate|realtor|propert|home |homes |house |houses |flat |flats |condo', c: '#FFC98A', amb: 'home', pics: ['home-1', 'home-2', 'home-3', 'home-4'],
     make: function(x){
       var R = [['Гостиная', 'Living room', 'седьмой этаж, море прямо с дивана', '7th floor, sea view from the sofa'], ['Спальня', 'Bedroom', 'окна на закат, утром не будит солнце', 'sunset side, no early sun'], ['Кухня', 'Kitchen', 'завтрак у окна, газ и духовка', 'breakfast by the window'], ['Балкон', 'Balcony', 'столик на двоих уже стоит', 'a table for two is already there']], WL = [28, 144, 260], WT = [262, 372, 482, 592], MAP = { 1: 0, 3: 1, 8: 2, 5: 3 }, cur = 0, i, bs = [], cell = [], busy = false;
       x.add('<div class="hom-s"></div>'); x.bar(); var bd = x.add('<div class="hom-b"></div>');
@@ -1104,7 +1120,7 @@
       '.hom-o{position:absolute;z-index:4;overflow:hidden;border-radius:10px;box-shadow:0 0 0 7px #fff,0 30px 60px 10px rgba(5,5,30,.65),0 0 90px rgba(255,190,110,.4);pointer-events:none}.hom-g{position:absolute;left:0;right:0;top:520px;bottom:0;z-index:3;background:linear-gradient(transparent,#0E0C22 34%);pointer-events:none}.hom-n{position:absolute;z-index:5;left:24px;right:20px;top:636px}.hom-n b{display:block;font-size:56px;font-weight:700;letter-spacing:-.065em;line-height:1}.hom-n span{display:block;margin-top:8px;font-weight:600;letter-spacing:-.025em;line-height:1.1;white-space:nowrap;color:#FFDDB3}.live .hom-o img{animation:hmO 14s ease-in-out infinite alternate}@keyframes hmO{to{transform:scale(1.100)}}' };
 
   /* ═══ Концерты: веер билетов с фольгой. Берёшь 1–4, на кнопке корешки отрываются ═══ */
-  UI.event = { w: 'концерт|театр|фестив|вечерин|билет|клуб|concert|theat|festival|party|ticket|event|club', c: '#FF8AD8', amb: 'event', pics: ['event-show'],
+  UI.event = { w: 'концерт|театр|фестив|вечерин|билет|шоу |стендап|concert|theat|festival|party|ticket|event|live show|stand up|standup', c: '#FF8AD8', amb: 'event', pics: ['event-show'],
     make: function(x){
       var n = 2, i, tk = [], bs = [], BC = '', R = seed(12); for(i = 0; i < 34; i++) BC += '<i style="width:' + (2 + Math.floor(R() * 5)) + 'px;margin-right:' + (2 + Math.floor(R() * 4)) + 'px"></i>';
       x.add('<div class="ev-l"></div>'); x.bar(); x.title(342, 112, 62, 28); var st = x.add('<div class="ev-s"></div>');
@@ -1126,7 +1142,7 @@
       '.ev-n{position:absolute;left:24px;top:647px;font-size:42px;font-weight:700;letter-spacing:-.065em;line-height:1;white-space:nowrap}.ev-r{position:absolute;right:20px;top:641px;display:flex;gap:4px}.my .ev-r > *{width:41px;height:56px;border-radius:7px;display:grid;place-items:center;font-size:20px;font-weight:700;line-height:1;background:rgba(255,255,255,.14);color:rgba(255,255,255,.8);transition:background .25s,transform .4s var(--spring)}.my .ev-r .on{background:linear-gradient(135deg,#FFC2EE,#FFF0A8 40%,#B5FBEA 70%,#BFD2FF);color:#2A0440;transform:translateY(-3px)}' };
 
   /* ═══ Фотограф: видоискатель. Нажал затвор, снимок лёг на плёнку ═══ */
-  UI.photo = { w: 'фото|видео|съемк|съёмк|photo|video|film|shoot', c: '#FFD0A0', amb: 'photo', pics: ['photo-1', 'photo-2', 'photo-3'],
+  UI.photo = { w: 'фото|видеосъем|видеограф|видеопрод|съемк|photo|videograph|video prod|filmmak', c: '#FFD0A0', amb: 'photo', pics: ['photo-1', 'photo-2', 'photo-3'],
     make: function(x){
       var S = [['Прогулка на закате', 'Sunset walk', '1/250', 'f/2.0'], ['Двое у моря', 'Two by the sea', '1/500', 'f/1.8'], ['Свидание в горах', 'A date in the hills', '1/800', 'f/4.0']], cur = 0, shots = 12, busy = false, fx = 206, fy = 300, AT = [[150, 190], [196, 210], [186, 372]];
       var v = x.add('<div class="ph-v"></div>'), im = S.map(function(s, j){ return x.img('photo-' + (j + 1), 'ph', v); }); x.add('<div class="ph-g"><i></i><i></i><i></i><i></i></div>'); var f = x.add('<div class="ph-f"><i></i></div>'), fl = x.add('<div class="ph-w"></div>'), hit = x.add('<div class="ph-h"></div>'); x.bar(); x.title(342, 104, 54, 26);
@@ -1147,7 +1163,7 @@
       '.ph-b{position:absolute;left:0;right:0;top:620px;height:108px}.ph-r div{position:absolute;left:26px;top:10px;width:68px;height:86px;border:4px solid #fff;border-radius:5px;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.6)}.my .ph-o{position:absolute;left:148px;top:7px;width:94px;height:94px;border-radius:50%;border:5px solid #fff;display:block}.ph-o i{position:absolute;inset:6px;border-radius:50%;background:#fff;transition:transform .12s}.my .ph-o:active i{transform:scale(.86)}.ph-n{position:absolute;right:26px;top:22px;text-align:right}.ph-n b{display:block;font-size:50px;font-weight:700;letter-spacing:-.065em;line-height:.95;font-variant-numeric:tabular-nums}.ph-n span{font-size:18px;font-weight:600;letter-spacing:-.02em;opacity:.7}' };
 
   /* ═══ Юрист: договор под маркером. Тронул строку и прочитал, чем она опасна ═══ */
-  UI.law = { w: 'юрист|адвок|нотар|договор|право|бухгалт|налог|law|legal|attorney|notar|account|tax', c: '#CDEB6A', amb: 'law', pics: [],
+  UI.law = { w: 'юрист|юридич|адвок|нотар|договор|правов|право |бухгалт|налог|law |lawyer|legal|attorney|notar|accountan|bookkeep|tax ', c: '#CDEB6A', amb: 'law', pics: [],
     make: function(x){
       var L = [['Исполнитель вправе менять цену без согласия Заказчика.', 'The Contractor may change the price without consent.', 'Цену поднимут без вас', 'They can raise the price', 'Впишем: только по письменному согласию двух сторон', 'We add: only if both sides agree in writing'], ['Предоплата не возвращается ни при каких условиях.', 'The deposit is non-refundable under any circumstances.', 'Деньги не вернут никогда', 'You never get it back', 'Впишем: возврат за вычетом сделанной работы', 'We add: a refund minus the work done'], ['Пеня за просрочку составляет 1% от суммы в день.', 'The late fee is 1% of the total per day.', 'За год набежит 365%', 'It’s 365% a year', 'Впишем потолок: не больше 10% от суммы', 'We add a cap: 10% of the total at most'], ['Договор продлевается автоматически каждый год.', 'This agreement renews automatically each year.', 'Заплатите, если забудете', 'Forget it and you pay', 'Впишем: продление только по вашему письму', 'We add: it renews only if you write to us']], cur = 0;
       x.bar('dk'); x.title(342, 112, 60, 28); var pp = x.add('<div class="lw-p"><h6>' + x.t('Договор', 'Agreement') + '</h6></div>'), bs = L.map(function(l, j){ return x.btn('lw-l', '<u>' + (j + 2) + '.1</u><span>' + x.pick(l) + '</span>', function(){ set(j); }, pp); }), pen = x.add('<svg class="lw-m" viewBox="0 0 190 50"><path d="M4 32L30 14V40z" fill="#B7E03A"/><path d="M30 10h26v32H30z" fill="#2B3350"/><path d="M56 4h116q14 0 14 14v14q0 14-14 14H56z" fill="#C9EE52"/><path d="M56 4h116q14 0 14 12H56z" fill="#E4FB92"/><path d="M118 4h10v42h-10z" fill="#2B3350"/></svg>', pp), stamp = x.add('<div class="lw-s">' + x.t('Проверено', 'Checked') + '</div>', pp);
@@ -1163,7 +1179,7 @@
       '.lw-n{position:absolute;left:24px;right:20px;top:618px}.lw-n b{display:block;font-weight:700;letter-spacing:-.055em;line-height:1.05;white-space:nowrap}.lw-n span{display:block;margin-top:9px;font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.2;color:#3F6B14}' };
 
   /* ═══ Консультации: сам созвон. Время разговора выбирают на циферблатах ═══ */
-  UI.talk = { w: 'психол|консульт|коуч|ментор|эксперт|психотерап|настав|coach|consult|therap|expert|mentor|psycholog', c: '#F1C7A5', amb: 'talk', pics: ['talk-face'],
+  UI.talk = { w: 'психол|консульт|коуч|ментор|эксперт|психотерап|настав|диетолог|нутрициол|логопед|coach|consult|therap|expert|mentor|psycholog|nutritionist|dietitian|counsel', c: '#F1C7A5', amb: 'talk', pics: ['talk-face'],
     make: function(x){
       var T = [[15, 'Поймём, что именно мешает', 'We’ll find what’s in the way'], [30, 'Наметим план на неделю', 'You’ll leave with a plan for the week'], [60, 'Разберём всё и решим, с чего начать', 'We’ll sort it all out, step by step']], cur = 1, t = 12, words = [], wi = 0, acc = 0;
       var v = x.add('<div class="tk-v"></div>'); x.img('talk-face', 'ph', v); x.add('<div class="tk-g"></div>'); x.bar(); var tm = x.add('<p class="tk-t"><i></i><span></span></p>'), me = x.add('<div class="tk-m"><i></i><i></i><i></i><i></i><i></i><span>' + x.t('вы', 'you') + '</span></div>'); x.title(342, 104, 52, 26);
@@ -1180,7 +1196,7 @@
       '.m-talk.ok .tk-m{animation:tkP 1.500s ease-out 2}@keyframes tkP{0%{box-shadow:0 0 0 3px #fff,0 0 0 3px rgba(61,220,132,.95)}to{box-shadow:0 0 0 3px #fff,0 0 0 30px rgba(61,220,132,0)}}.m-talk .my-nm{top:auto;bottom:304px}.tk-c{position:absolute;left:24px;right:20px;top:552px;height:52px;font-size:21px;font-weight:600;letter-spacing:-.03em;line-height:1.22;color:#FFD9BD}.tk-c span{opacity:0;transition:opacity .25s}.tk-c .on{opacity:1}.tk-r{position:absolute;left:20px;right:20px;top:622px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.my .tk-r > *{position:relative;height:104px;border-radius:24px;background:rgba(255,255,255,.1);text-align:left;transition:background .25s,color .25s;display:block}.tk-r svg{position:absolute;right:10px;top:10px;width:38px;height:38px}.tk-r circle{fill:none;stroke:currentColor;stroke-width:4;opacity:.5}.tk-r path{fill:currentColor}.tk-r b{position:absolute;left:14px;bottom:11px;font-size:40px;font-weight:700;letter-spacing:-.065em;line-height:1}.tk-r em{position:absolute;right:13px;bottom:16px;font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1}.my .tk-r .on{background:#fff;color:#191512}' };
 
   /* ═══ Одежда: разворот журнала. Вещи лежат россыпью, трогаешь и меняешь образ ═══ */
-  UI.fashion = { w: 'одежд|бутик|мод|обув|плать|украш|ювелир|сумк|стил|cloth|fashion|boutique|shoe|dress|jewel|bag|style|wear', c: '#E8C4A0', amb: 'fashion', pics: ['fashion-bag', 'fashion-back', 'fashion-glasses', 'fashion-head', 'fashion-shoes', 'fashion-watch', 'fashion-ear', 'fashion-hoodie', 'fashion-hoodie-pine', 'fashion-hoodie-graph', 'fashion-shoes-wine'],
+  UI.fashion = { w: 'одежд|бутик(?! отел)|мода |модн|плать|украшени|ювелир|сумк|сумок|стилист|ателье|свадебн[а-я]* салон|cloth|fashion|boutique(?! hotel)|dress |dresses|jewel|bag |bags |handbag|stylist|streetwear|menswear|wear |tailor', c: '#E8C4A0', amb: 'fashion', pics: ['fashion-bag', 'fashion-back', 'fashion-glasses', 'fashion-head', 'fashion-shoes', 'fashion-watch', 'fashion-ear', 'fashion-hoodie', 'fashion-hoodie-pine', 'fashion-hoodie-graph', 'fashion-shoes-wine'],
     make: function(x){
       /* место: x, y, ширина, поворот; варианты: кадр, фильтр, имя. Цвет вещи — отдельным кадром: фильтр красил и шнурки, и подошву, вещь выглядела пластилином */
       var S = [[92, 214, 232, 3, [['hoodie', '', 'Худи, молочный', 'Cream hoodie'], ['hoodie-pine', '', 'Худи, хвойный', 'Pine hoodie'], ['hoodie-graph', '', 'Худи, графит', 'Graphite hoodie']]], [18, 408, 150, -9, [['bag', '', 'Сумка из гладкой кожи', 'Smooth leather bag'], ['back', '', 'Рюкзак из холста', 'Canvas backpack']]], [178, 478, 204, -7, [['shoes', '', 'Белые кеды', 'White sneakers'], ['shoes-wine', '', 'Винные кеды', 'Burgundy sneakers']]], [10, 262, 142, -16, [['glasses', '', 'Очки, черепаха', 'Tortoise sunglasses'], ['head', '', 'Наушники, лён', 'Linen headphones']]], [306, 282, 66, 11, [['watch', '', 'Часы на ремешке', 'Leather strap watch'], ['ear', '', 'Серьги с жемчугом', 'Pearl earrings']]]], pick = [0, 0, 0, 0, 0];
@@ -1197,7 +1213,7 @@
       '.live .fs-i:nth-child(4){animation:fsF 7s ease-in-out infinite}@keyframes fsF{50%{translate:0 -6px}}.fs-n{position:absolute;left:24px;right:16px;top:648px}.fs-n b{display:block;font-weight:700;letter-spacing:-.05em;line-height:1.05;white-space:nowrap}.fs-n span{display:block;margin-top:7px;font-size:19px;font-weight:600;letter-spacing:-.025em;line-height:1.1;opacity:.66;white-space:nowrap}' };
 
   /* ═══ Лавка: полка и коробка. Тронул вещь, она спрыгнула в коробку ═══ */
-  UI.shop = { w: 'магаз|лавк|товар|подар|керам|посуд|свеч|декор|мебел|интернет-маг|сувен|shop|store|gift|ceramic|candle|decor|furniture|market', c: '#9FD3CB', amb: 'shop', pics: ['shop-vase', 'shop-mugs', 'shop-plates', 'shop-teddy', 'shop-candle'],
+  UI.shop = { w: 'магаз|лавк|товар|подар|керам|посуд|свеч|декор|сувен|игруш|барахол|ручной работ|маркетплейс|shop |shops |store |stores |gift|ceramic|pottery|candle|decor|souvenir|toy |toys |handmade|flea market|marketplace', c: '#9FD3CB', amb: 'shop', pics: ['shop-vase', 'shop-mugs', 'shop-plates', 'shop-teddy', 'shop-candle'],
     make: function(x){
       /* на полке: x, низ, ширина; в коробке: x, низ, ширина, поворот */
       var toy = /подар|сувен|gift/i.test(x.nm), G = [['vase', 34, 372, 126, 232, 652, 92, 6, 'Ваза', 'Vase'], ['plates', 196, 372, 164, 266, 664, 116, -6, 'Тарелки', 'Plates'], ['mugs', 28, 506, 158, 172, 662, 112, -7, 'Кружки', 'Mugs'], toy ? ['teddy', 226, 506, 98, 178, 646, 84, -4, 'Мишка', 'Teddy'] : ['candle', 240, 506, 84, 286, 662, 76, 5, 'Свеча', 'Candle']], H = { vase: 387 / 330, plates: 215 / 320, mugs: 171 / 300, teddy: 312 / 270, candle: 293 / 240 }, got = [2];

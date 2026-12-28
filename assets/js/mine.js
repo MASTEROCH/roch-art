@@ -18,7 +18,7 @@
   /* что листают стрелки: по одному готовому экрану на каждую нишу, сильные раньше */
   var ALL = [['coffee', 'Кофейня у моря', 'Coffee by the sea'], ['flower', 'Цветы за час', 'Flowers in an hour'], ['barber', 'Барбершоп', 'Barbershop'], ['gift', 'Вишлист подарков', 'Gift wishlist'], ['hotel', 'Отель у озера', 'Lake cabin'], ['dance', 'Школа танцев', 'Dance school'], ['fix', 'Ремонт за день', 'Same-day repairs'], ['cake', 'Кондитерская', 'Cake studio'],
     ['photo', 'Свадебный фотограф', 'Wedding photographer'], ['yoga', 'Йога на крыше', 'Rooftop yoga'], ['forum', 'Форум в телефоне', 'Forum in your pocket'], ['astro', 'Астропрогноз', 'Daily astro forecast'], ['pizza', 'Пицца у дома', 'Pizza next door'], ['travel', 'Туры в горы', 'Mountain trips'], ['fit', 'Фитнес у дома', 'Neighborhood gym'], ['pets', 'Груминг собак', 'Dog grooming'],
-    ['fashion', 'Бутик одежды', 'Clothing boutique'], ['nails', 'Студия маникюра', 'Nail studio'], ['auto', 'Прокат авто', 'Car rental'], ['kids', 'Детский праздник', 'Kids party'], ['music', 'Уроки гитары', 'Guitar lessons'], ['beauty', 'Салон красоты', 'Beauty salon'], ['wash', 'Автомойка', 'Car wash'], ['home', 'Квартиры у парка', 'Apartments by the park'],
+    ['fashion', 'Бутик одежды', 'Clothing boutique'], ['nails', 'Студия маникюра', 'Nail studio'], ['auto', 'Прокат авто', 'Car rental'], ['kids', 'Детский праздник', 'Kids party'], ['music', 'Диджей на\u00a0вечер', 'DJ for the\u00a0night'], ['beauty', 'Салон красоты', 'Beauty salon'], ['wash', 'Автомойка', 'Car wash'], ['home', 'Квартиры у парка', 'Apartments by the park'],
     ['book', 'Книжный клуб', 'Book club'], ['edu', 'Курсы английского', 'English classes'], ['event', 'Концерты в парке', 'Concerts in the park'], ['med', 'Стоматология', 'Dental clinic'], ['food', 'Бистро у порта', 'Harbor bistro'], ['shop', 'Лавка керамики', 'Ceramics shop'], ['talk', 'Психолог онлайн', 'Therapist online'], ['law', 'Юрист рядом', 'Lawyer nearby']];
   var CSS = '.mn{position:fixed;inset:0;z-index:130;display:none;overflow:hidden;font-family:var(--font);color:#fff}.mn.open{display:block}' +
     '.mn-bg{position:absolute;inset:0;opacity:0;transition:opacity var(--m-m) var(--ease);background:rgba(4,8,6,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.mn[data-step=write] .mn-bg,.mn[data-step=show] .mn-bg{opacity:1}' +
@@ -255,6 +255,8 @@
     var end = function(){ drop(); d.scene.pause(false); if(!viaHistory && pushed){ pushed = false; history.back(); } if(opener && opener.focus && document.contains(opener)) opener.focus({ preventScroll: true }); opener = null; };
     if(was === 'show') back(end); else { set('bye'); setTimeout(end, d.reduced ? 0 : 260); }
   }
+  /* своя идея без перехода наверх: её вписали в новогоднем шаре. Сцена, «Три дня», финал и заявка узнают её отсюда же */
+  M.dream = function(v){ var n = M.title(v); if(!n || step) return ''; text = v.trim(); name = n; own = true; idea = n; used = false; d.track('mine-ball:' + M.find(n)); d.scene.quiet({ c: M.glow(n), w: n }); return n; };
   M.init = function(deps){ d = deps; };
   M.open = function(){ write(!!name); };
   M.show = function(){ if(name && !step) show(); };

@@ -488,7 +488,8 @@ h1 .w i{animation-delay:var(--wd)}
   .dk-i b{position:absolute;left:calc(50% + var(--dx,0px));bottom:calc(100% + 12px - var(--dy,0px));transform:translate(-50%,6px);padding:6px 12px;border-radius:var(--r-s);font:700 var(--t-s)/var(--lh-h) var(--font);white-space:nowrap;color:var(--text);background:#1B231E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity var(--m-xs) var(--ease),transform var(--m-s) var(--ease)}
   .dk-i:hover b{opacity:1;transform:translate(-50%,0)}
 }
-@media (hover:none),(pointer:coarse){ .dk-i b{display:none} }
+/* в узком окне имя написано прямо под рядом, а подсказку перекрыл бы телефон */
+@media (hover:none),(pointer:coarse),(max-width:1023.98px){ .dk-i b{display:none} }
 /* ===== История проекта: полный экран, проекты на гранях куба ===== */
 .sv{position:fixed;inset:0;z-index:300;display:none;background:rgba(3,5,4,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);touch-action:none}
 .sv.open{display:block;animation:svIn .32s var(--ease)}
@@ -2586,24 +2587,29 @@ main li,main p{text-wrap:pretty}
 .p-was{display:none}
 html.ny-on .p-was{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:10px;font-size:var(--t-l);font-weight:600;color:var(--paper-ink)}
 .ny-c s,.p-was s{position:relative;display:inline-block;white-space:nowrap;text-decoration:none}
-.ny-c s svg,.p-was s svg{position:absolute;left:-6%;top:0;width:112%;height:100%;overflow:visible}.ny-c s path,.p-was s path{fill:none;stroke:#E5484D;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+/* черта ровная и по середине цифр. Стоит всегда, даже без скрипта; в новогоднем блоке её проводит слева направо то же появление, что показывает цену */
+.ny-c s::after,.p-was s::after{content:'';position:absolute;left:-.12em;right:-.12em;top:50%;height:max(2px,.075em);margin-top:calc(max(2px,.075em) / -2);border-radius:var(--r-full);background:#E5484D;transform-origin:0 50%}
 .p-was s{color:rgba(27,28,31,.62)}
-.pp.on .p-was s path,.ny.on .ny-c s path{stroke-dashoffset:0;transition:stroke-dashoffset var(--m-l) var(--ease-io) 1s}
+.ny-pr.in .ny-c s::after{animation:cutL var(--m-l) var(--ease-out) .35s backwards}@keyframes cutL{from{transform:scaleX(0)}}
 html.ny-on #slotA .p-time{margin-top:4px}
-.ny{overflow:visible;padding-bottom:76px}.ny .nw{white-space:nowrap}
-.ny-g{display:grid;gap:8px}.ny-g > *{min-width:0}
+.ny{overflow:visible;padding-bottom:44px}.ny .nw{white-space:nowrap}
+.ny-g{display:grid;gap:8px}.ny-g > *{min-width:0}.ny.plain .ny-o,.ny.plain .ny-say{display:none}
+/* телефон: мечта, поле, шар, и только потом цена */
+.ny-tx{display:contents}.ny-tx > .sec-head{order:1}.ny-say{order:2}.ny-o{order:3;margin-bottom:64px}.ny-pr{order:4}.ny-a{order:5}
+/* лаймовая кнопка в блоке одна — заказ. Поле отвечает тёмной */
+.ny-say .say-go{color:#fff;background:linear-gradient(180deg,#2A2D31,#121417);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 16px -10px rgba(0,0,0,.6)}.ny-say .say-go:focus-visible{outline-color:#1B1C1F}
 .ny .sec-head{margin-bottom:18px}
 .ny-c{display:flex;align-items:baseline;gap:16px;white-space:nowrap}.ny-c s{font-size:var(--t-3xl);font-weight:600;letter-spacing:var(--tr-d);color:var(--text2)}.ny-c b{font-size:var(--d-m);font-weight:700;letter-spacing:var(--tr-num);line-height:1;color:#fff}
 .ny-w{margin-top:8px;font-size:var(--t-l);line-height:var(--lh-m);color:var(--text)}
-.ny-a{margin-top:22px}.ny-n{margin-top:12px;font-size:var(--t-s);line-height:var(--lh-m);color:var(--text2)}
+.ny-a{margin-top:14px}.ny-n{margin-top:12px;font-size:var(--t-s);line-height:var(--lh-m);color:var(--text2)}
 /* шар висит на нитке сверху сцены и качается вокруг точки подвеса */
 .ny-o{--D:min(82vw,360px);position:relative;height:calc(var(--D) * 1.62);-webkit-user-select:none;user-select:none}
 .ny-b{position:absolute;left:50%;top:0;width:calc(var(--D) * 1.0625);height:calc(var(--D) * 1.62);margin-left:calc(var(--D) * -.53125);transform-origin:50% 0;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:0}
-.ny-b:active{cursor:grabbing}.ny-b:focus-visible .ny-l.f{outline:2px solid #fff;outline-offset:4px;border-radius:50%}
-.ny-t{display:none}
-.ny-b .ln{position:absolute;left:50%;top:0;width:1.5px;height:calc(var(--D) * .425);margin-left:-.75px;background:linear-gradient(180deg,rgba(220,228,236,0),rgba(220,228,236,.55) 60%,rgba(235,240,246,.85))}
+.ny-b:active{cursor:grabbing}.ny-b:focus-visible .ny-l::after{content:'';position:absolute;left:2%;top:16.7%;width:96%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.ny-b .ln{position:absolute;left:50%;top:0;width:1.5px;height:calc(var(--D) * .416);margin-left:-.75px;background:linear-gradient(180deg,rgba(220,228,236,0),rgba(220,228,236,.55) 60%,rgba(235,240,246,.85))}
 .ny-l{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:1020/1200;pointer-events:none}
-.ny-l img,.ny-l canvas{position:absolute;inset:0;width:100%;height:100%}
+/* только сами слои шара: картинки внутри телефона живут по своим размерам */
+.ny-l > img,.ny-l > canvas,.ny-l > svg{position:absolute;inset:0;width:100%;height:100%}.ny-l > svg{fill:none;stroke:#E6ECF2;stroke-width:3.2;stroke-linecap:round;overflow:visible}
 /* телефон стоит в снегу: корпус рисует рамка, экран — настоящий, тот же, что в «Своей идее» */
 .ny-p{position:absolute;left:50%;top:27.4%;width:28%;aspect-ratio:390/844;transform:translateX(-50%) rotate(-3.5deg);border-radius:12.5% / 5.8%;background:#050607;box-shadow:0 0 0 calc(var(--D) * .0085) #0B0C0E,0 0 0 calc(var(--D) * .0125) #7D848C,calc(var(--D) * .008) calc(var(--D) * .004) 0 calc(var(--D) * .0125) #34383D,0 0 calc(var(--D) * .16) color-mix(in srgb,var(--sc,#9fb4c8) 42%,transparent)}
 .ny-p > span{position:absolute;inset:0;overflow:hidden;border-radius:inherit;transition:opacity var(--m-l)}.ny-p > span.no{opacity:0}
@@ -2614,7 +2620,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
 .ny-h.off{opacity:0;transition:opacity var(--m-l)}
 @media (max-width:359.98px){ .ny-c{gap:12px}.ny-c b{font-size:var(--d-s)}.ny-c s{font-size:var(--t-2xl)} }
 @media (min-width:1024px){
-  .ny{padding-bottom:64px}.ny-g{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:36px}.ny-o{--D:min(32vw,470px);margin-top:-90px}.ny-b .ln{top:calc(var(--D) * -.5);height:calc(var(--D) * .925)}
+  .ny{padding-bottom:64px}.ny-tx{display:block}.ny-o{margin-bottom:0}.ny-pr{margin-top:30px}.ny-a{margin-top:22px}.ny-say{max-width:560px}.ny-g{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:36px}.ny-o{--D:min(32vw,470px);margin-top:-90px}.ny-b .ln{top:calc(var(--D) * -.15);height:calc(var(--D) * .566)}
   .ny .sec-head{text-align:left;margin-bottom:26px}.ny .btn{width:auto;min-width:360px}.ny-c b{font-size:calc(var(--d-l) * 1.1)}.ny-c s{font-size:var(--t-4xl)}
 }
 /* снег: один холст под содержимым, поверх фона; сугробы лежат на верхней кромке плашек */
@@ -2683,8 +2689,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
 @media (prefers-reduced-motion:reduce){ .kt-p,.kt-ph,.kt-ph::after{transition:none} }
 /* разбор за $490: три телефона, рукой обведено место, где клиент останавливается; ниже — что он в этот миг думает */
 .kt-path.r3{--o:calc((min(100vw - 40px,520px) - var(--w))/2)}.kt-path.r3 .kt-fan,.kt-path.r3 .kt-st{max-width:none;width:calc(var(--w) + var(--o)*2)}
-.kt-mk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.kt-mk path{fill:none;stroke:#D7263D;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--m-s) var(--ease)}.kt-ph.on .kt-mk path{stroke-dashoffset:0;transition:stroke-dashoffset var(--m-xl) var(--ease) .45s}
-.kt-no{position:absolute;width:calc(var(--w)*.17);height:calc(var(--w)*.17);display:grid;place-items:center;border-radius:50%;background:#D7263D;color:#fff;font:700 calc(var(--w)*.13)/1 RochHand,cursive;transform:translate(-50%,-50%) scale(0);transition:transform var(--m-l) var(--spring)}.kt-ph.on .kt-no{transform:translate(-50%,-50%);transition-delay:.35s}
+.kt-mk{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.kt-mk .dm{fill:#140A10;fill-rule:evenodd;opacity:0;transition:opacity var(--m-m) var(--ease)}.kt-ph.on .kt-mk .dm{opacity:.5;transition:opacity var(--m-l) var(--ease) .3s}.kt-mk .ln{fill:none;stroke:#FF2F4B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--m-s) var(--ease)}.kt-ph.on .kt-mk .ln{stroke-dashoffset:0;transition:stroke-dashoffset var(--m-xl) var(--ease) .45s}html:not([lang="en"]) .kt-mk .en,html[lang="en"] .kt-mk .ru{display:none}
+.kt-no{position:absolute;width:calc(var(--w)*.115);height:calc(var(--w)*.115);display:grid;place-items:center;border-radius:50%;background:#FF2F4B;color:#fff;font:700 calc(var(--w)*.066)/1 var(--font);box-shadow:0 0 0 calc(var(--w)*.009) #fff;transform:translate(-50%,-50%) scale(0);transition:transform var(--m-l) var(--spring)}.kt-ph.on .kt-no{transform:translate(-50%,-50%);transition-delay:.9s}
 .kt-say{display:grid;max-width:440px;min-height:4.4em;margin:16px auto 0;font-size:var(--t-l);line-height:var(--lh-m);text-wrap:balance}.kt-say p{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity var(--m-m),transform var(--m-m) var(--ease)}.kt-say p.on{opacity:1;transform:none;transition-delay:.12s}
 .kt-sh > .kt-dr:last-child{margin-top:16px}#kitR .kt-t{padding-left:12px;padding-right:12px}@media (min-width:1024px){ #kitR .kt-t{padding:10px 0 10px 22px} }
 /* эскиз рукой на том же листе */
@@ -2692,7 +2698,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
 .kt-dr text{font:700 23px RochHand,cursive;fill:#2C2F38}
 .kt-an{display:grid;gap:28px;font:700 var(--t-2xl)/1.05 RochHand,cursive;color:#3A3D47}.kt-an p{margin:0;text-wrap:balance}.kt-an svg{display:block;width:52px;height:26px;margin:0 0 4px -6px}.kt-an svg path{fill:none;stroke:#3A3D47;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:1024px){ .kt-path.r3{--w:clamp(196px,calc((100svh - 330px)/2.1674),252px);--o:calc((min(46vw,600px) - var(--w))/2)} }
-@media (prefers-reduced-motion:reduce){ .kt-mk path,.kt-no,.kt-say p{transition:none} }
+@media (prefers-reduced-motion:reduce){ .kt-ph.on .kt-mk path,.kt-mk path,.kt-no,.kt-say p{transition:none} }
 /* ═══ Финал: телефон с идеей посетителя ═══ */
 .fin-ph{position:relative;width:min(56vw,236px);aspect-ratio:390/844;margin:0 auto 30px;--k:calc(var(--fw,236)/390)}
 .fin-ph > span{position:absolute;inset:0;border-radius:var(--r-xl);overflow:hidden;background:var(--paper)}
@@ -2894,7 +2900,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       <button type="button" class="kt-t" role="tab" id="krT3" aria-controls="krP3" aria-selected="false" tabindex="-1"><b class="lg">Способ проверить</b><b class="sm">Проверка</b><span>Что посчитать, чтобы увидеть разницу.</span></button>
     </div>
     <div class="kt-s reveal">
-      <div class="kt-p kt-path r3 on" role="tabpanel" id="krP0" aria-labelledby="krT0"><div class="kt-fan"><button type="button" class="kt-ph on" data-i="0" aria-label="Первый экран"><img src="assets/cases/babyland-1.webp?v=3" data-en="assets/cases/babyland-1-en.webp?v=1" width="860" height="1864" loading="lazy" alt=""><svg class="kt-mk" viewBox="0 0 100 217" aria-hidden="true"><path pathLength="1" d="M10 75C16 68 60 66 80 70C90 73 87 80 74 82C52 85 18 85 9 80C5 77 10 71 24 69"/></svg><i class="kt-no" style="left:93%;top:35%" aria-hidden="true">1</i></button><button type="button" class="kt-ph" data-i="1" aria-label="Герои"><img src="assets/cases/babyland-4.webp?v=3" data-en="assets/cases/babyland-4-en.webp?v=1" width="860" height="1864" loading="lazy" alt=""><svg class="kt-mk" viewBox="0 0 100 217" aria-hidden="true"><path pathLength="1" d="M8 66C20 59 60 58 88 62C96 70 96 98 90 106C66 113 22 112 8 106C2 96 3 74 12 65"/></svg><i class="kt-no" style="left:84%;top:26%" aria-hidden="true">2</i></button><button type="button" class="kt-ph" data-i="2" aria-label="Заявка"><img src="assets/cases/babyland-7.webp?v=3" data-en="assets/cases/babyland-7-en.webp?v=1" width="860" height="1864" loading="lazy" alt=""><svg class="kt-mk" viewBox="0 0 100 217" aria-hidden="true"><path pathLength="1" d="M54 182C64 176 88 176 96 181C100 187 98 194 90 197C76 200 58 199 53 194C49 189 52 183 62 179"/></svg><i class="kt-no" style="left:46%;top:80%" aria-hidden="true">3</i></button></div>
+      <div class="kt-p kt-path r3 on" role="tabpanel" id="krP0" aria-labelledby="krT0"><div class="kt-fan"><button type="button" class="kt-ph on" data-i="0" aria-label="Первый экран"><img src="assets/cases/babyland-1.webp?v=3" data-en="assets/cases/babyland-1s-en.webp?v=1" width="860" height="1864" loading="lazy" alt=""><svg class="kt-mk" viewBox="0 0 100 217" aria-hidden="true"><g><path class="dm" d="M0 0H100V217H0ZM12.2 65.3C14.8 64.5 19.0 64.1 22.5 63.8C26.1 63.5 29.9 63.5 33.5 63.4C37.0 63.3 40.2 63.3 43.7 63.2C47.1 63.2 50.7 63.1 54.3 63.2C58.0 63.3 62.4 63.5 65.6 64.0C68.9 64.5 71.9 65.5 73.6 66.5C75.3 67.5 75.5 68.7 75.9 69.8C76.3 70.8 76.0 71.8 76.0 72.8C75.9 73.7 76.0 74.6 75.9 75.6C75.7 76.6 75.9 77.7 74.9 78.7C73.9 79.7 72.4 80.9 69.8 81.7C67.2 82.4 63.0 82.9 59.4 83.2C55.8 83.5 51.9 83.5 48.4 83.5C44.8 83.6 41.6 83.5 38.1 83.5C34.7 83.5 31.2 83.6 27.6 83.4C23.9 83.2 19.5 83.1 16.3 82.6C13.1 82.1 10.0 81.2 8.3 80.2C6.5 79.3 6.3 78.1 5.8 77.0C5.4 76.0 5.6 75.0 5.6 74.1C5.6 73.1 5.5 72.2 5.7 71.2C5.9 70.2 5.8 69.1 6.9 68.1C7.9 67.1 9.5 66.0 12.2 65.3Z"/><path class="ln" pathLength="1" d="M12.2 65.3C14.0 65.0 19.5 64.1 23.3 63.8C27.1 63.5 31.1 63.5 34.8 63.4C38.6 63.3 42.0 63.2 45.7 63.2C49.5 63.2 53.5 63.1 57.4 63.3C61.2 63.5 66.0 63.9 69.0 64.6C71.9 65.4 73.9 66.7 75.0 67.8C76.2 68.9 75.8 70.2 76.0 71.2C76.1 72.3 76.0 73.2 75.9 74.3C75.8 75.3 76.2 76.3 75.5 77.4C74.9 78.5 74.4 79.8 72.2 80.8C70.0 81.7 66.0 82.5 62.4 82.9C58.8 83.4 54.3 83.4 50.5 83.5C46.7 83.6 43.2 83.5 39.5 83.5C35.8 83.5 32.1 83.6 28.3 83.4C24.4 83.3 19.7 83.2 16.3 82.6C12.9 82.0 9.7 81.0 8.0 80.0C6.2 79.0 6.1 77.7 5.7 76.6C5.3 75.5 5.6 74.5 5.6 73.5C5.6 72.4 5.5 71.5 5.8 70.4C6.2 69.3 6.1 67.9 7.7 66.9C9.3 65.8 12.2 64.6 15.5 63.9C18.8 63.2 25.4 62.9 27.4 62.7"/></g></svg><i class="kt-no" style="left:76%;top:38.1%" aria-hidden="true">1</i></button><button type="button" class="kt-ph" data-i="1" aria-label="Герои"><img src="assets/cases/babyland-4.webp?v=3" data-en="assets/cases/babyland-4-en.webp?v=1" width="860" height="1864" loading="lazy" alt=""><svg class="kt-mk" viewBox="0 0 100 217" aria-hidden="true"><g class="ru"><path class="dm" d="M0 0H100V217H0ZM37.1 65.6C38.2 63.8 40.1 62.8 41.7 62.0C43.3 61.3 45.0 61.4 46.6 61.3C48.2 61.2 49.7 61.2 51.2 61.2C52.8 61.2 54.4 61.1 56.0 61.4C57.7 61.8 59.6 62.1 61.0 63.4C62.4 64.7 63.7 66.9 64.5 69.2C65.2 71.5 65.3 74.5 65.4 76.9C65.6 79.4 65.5 81.8 65.5 84.1C65.5 86.5 65.6 88.7 65.6 91.1C65.6 93.5 65.7 96.3 65.3 98.7C64.9 101.2 64.2 104.2 63.1 106.0C61.9 107.8 60.0 108.8 58.4 109.5C56.8 110.2 55.0 110.0 53.4 110.1C51.8 110.2 50.3 110.1 48.8 110.1C47.2 110.0 45.7 110.1 44.0 109.8C42.4 109.4 40.5 109.2 39.1 107.9C37.6 106.7 36.3 104.5 35.5 102.2C34.7 100.0 34.6 97.0 34.4 94.5C34.2 92.0 34.3 89.7 34.3 87.3C34.3 84.9 34.2 82.7 34.3 80.3C34.4 77.8 34.3 75.1 34.8 72.7C35.2 70.2 35.9 67.3 37.1 65.6Z"/><path class="ln" pathLength="1" d="M37.1 65.6C37.9 65.0 40.4 62.7 42.1 61.9C43.7 61.2 45.6 61.4 47.3 61.3C48.9 61.1 50.5 61.1 52.2 61.2C53.9 61.3 55.7 61.1 57.4 61.7C59.1 62.3 61.2 63.1 62.5 64.9C63.8 66.6 64.6 69.7 65.1 72.3C65.6 74.9 65.4 77.8 65.5 80.4C65.6 83.0 65.5 85.3 65.6 87.8C65.6 90.3 65.8 92.9 65.5 95.6C65.3 98.3 65.1 101.6 64.1 103.8C63.2 106.1 61.4 107.9 59.7 109.0C58.1 110.0 56.1 109.9 54.3 110.1C52.6 110.3 51.0 110.1 49.4 110.1C47.7 110.0 46.1 110.2 44.4 109.8C42.6 109.5 40.6 109.3 39.1 107.9C37.6 106.5 36.1 104.1 35.4 101.7C34.6 99.3 34.5 96.1 34.3 93.5C34.2 90.8 34.3 88.4 34.3 85.9C34.3 83.3 34.2 81.0 34.3 78.3C34.4 75.6 34.3 72.4 34.9 69.9C35.6 67.3 36.8 64.6 38.3 63.1C39.8 61.5 42.8 61.0 43.7 60.6"/></g><g class="en"><path class="dm" d="M0 0H100V217H0ZM37.1 65.9C38.3 64.0 40.2 62.9 41.8 62.2C43.4 61.4 45.1 61.6 46.7 61.5C48.3 61.4 49.7 61.5 51.2 61.5C52.8 61.5 54.3 61.4 55.9 61.7C57.5 62.1 59.5 62.3 60.9 63.6C62.4 65.0 63.8 67.3 64.6 69.7C65.4 72.1 65.6 75.3 65.8 78.0C66.1 80.7 66.0 83.2 66.0 85.8C66.1 88.4 66.1 90.8 66.0 93.4C65.9 96.0 65.9 98.9 65.4 101.6C64.9 104.2 64.1 107.2 62.9 109.1C61.7 110.9 59.7 112.0 58.1 112.7C56.5 113.4 54.8 113.2 53.3 113.3C51.7 113.5 50.3 113.4 48.8 113.4C47.2 113.4 45.7 113.7 44.1 113.4C42.4 113.0 40.4 112.8 38.9 111.5C37.5 110.2 36.0 107.8 35.2 105.4C34.4 103.0 34.3 99.7 34.1 97.0C33.9 94.3 34.1 91.8 34.1 89.2C34.1 86.6 34.1 84.3 34.2 81.7C34.3 79.0 34.3 76.1 34.7 73.5C35.2 70.9 35.9 67.8 37.1 65.9Z"/><path class="ln" pathLength="1" d="M37.1 65.9C37.9 65.2 40.4 62.8 42.1 62.1C43.8 61.3 45.6 61.6 47.3 61.5C49.0 61.4 50.5 61.4 52.1 61.5C53.8 61.6 55.5 61.3 57.2 62.0C59.0 62.6 61.1 63.3 62.4 65.2C63.8 67.0 64.7 70.2 65.3 73.0C65.9 75.7 65.9 78.9 66.0 81.7C66.1 84.5 66.1 87.1 66.0 89.8C66.0 92.6 66.1 95.4 65.8 98.2C65.4 101.1 65.1 104.6 64.0 106.9C63.0 109.2 61.1 111.1 59.5 112.1C57.8 113.2 55.9 113.1 54.2 113.3C52.5 113.5 51.0 113.4 49.4 113.4C47.7 113.4 46.1 113.7 44.4 113.4C42.6 113.1 40.5 112.9 38.9 111.5C37.4 110.1 35.9 107.5 35.1 104.9C34.3 102.3 34.3 98.8 34.1 95.9C33.9 93.1 34.1 90.4 34.1 87.7C34.1 85.0 34.1 82.4 34.3 79.5C34.4 76.7 34.2 73.2 34.9 70.5C35.6 67.8 36.9 64.9 38.3 63.3C39.8 61.7 42.9 61.2 43.8 60.8"/></g></svg><i class="kt-no" style="left:65.6%;top:50.4%" aria-hidden="true">2</i></button><button type="button" class="kt-ph" data-i="2" aria-label="Заявка"><img src="assets/cases/babyland-7.webp?v=3" data-en="assets/cases/babyland-7-en.webp?v=1" width="860" height="1864" loading="lazy" alt=""><svg class="kt-mk" viewBox="0 0 100 217" aria-hidden="true"><g><path class="dm" d="M0 0H100V217H0ZM52.9 180.2C54.7 179.6 57.6 179.3 60.0 179.1C62.4 178.9 65.0 178.9 67.3 178.9C69.7 178.8 71.8 178.9 74.1 178.9C76.4 178.9 78.8 178.8 81.2 178.9C83.6 179.1 86.5 179.1 88.7 179.5C90.8 179.9 92.9 180.6 94.1 181.3C95.3 182.0 95.5 183.0 95.8 183.8C96.2 184.6 96.1 185.3 96.1 186.1C96.2 186.9 96.3 187.6 96.2 188.4C96.1 189.2 96.2 190.1 95.5 190.9C94.8 191.7 93.6 192.6 91.8 193.2C90.0 193.7 87.1 194.0 84.7 194.1C82.2 194.3 79.6 194.2 77.2 194.2C74.9 194.2 72.8 194.1 70.5 194.1C68.2 194.1 65.9 194.2 63.5 194.1C61.0 194.1 58.1 194.0 55.9 193.7C53.7 193.3 51.5 192.7 50.3 192.0C49.1 191.3 48.8 190.3 48.5 189.5C48.2 188.7 48.4 187.9 48.3 187.1C48.3 186.3 48.3 185.6 48.5 184.8C48.6 184.0 48.6 183.2 49.3 182.4C50.1 181.6 51.2 180.7 52.9 180.2Z"/><path class="ln" pathLength="1" d="M52.9 180.2C54.2 180.0 57.9 179.3 60.5 179.1C63.0 178.9 65.7 178.9 68.3 178.9C70.8 178.8 73.0 178.8 75.5 178.9C78.0 178.9 80.6 178.8 83.2 179.0C85.8 179.2 88.9 179.4 90.9 180.0C92.9 180.5 94.3 181.5 95.1 182.3C96.0 183.1 95.9 184.0 96.0 184.9C96.2 185.7 96.2 186.5 96.2 187.3C96.2 188.1 96.4 189.0 96.0 189.9C95.6 190.8 95.1 191.8 93.5 192.5C92.0 193.2 89.2 193.7 86.7 194.0C84.2 194.3 81.2 194.2 78.6 194.2C76.1 194.2 73.8 194.1 71.4 194.1C68.9 194.1 66.5 194.2 63.9 194.1C61.4 194.1 58.2 194.1 55.9 193.7C53.5 193.3 51.3 192.6 50.1 191.8C48.8 191.1 48.7 190.0 48.4 189.2C48.2 188.3 48.3 187.5 48.4 186.7C48.4 185.8 48.3 185.1 48.6 184.2C48.8 183.3 48.7 182.2 49.8 181.4C50.8 180.5 52.8 179.6 55.0 179.0C57.3 178.5 61.8 178.2 63.1 178.1"/></g></svg><i class="kt-no" style="left:49%;top:83%" aria-hidden="true">3</i></button></div>
         <ol class="kt-st"><li class="on">Первый экран</li><li>Герои</li><li>Заявка</li></ol>
         <div class="kt-say"><p class="on">«Цена посчитается сама». А&nbsp;сколько выйдет примерно, здесь не&nbsp;видно.</p><p>Герой платный или уже входит в&nbsp;программу? Родитель не&nbsp;знает и&nbsp;откладывает выбор.</p><p>Кто ответит и&nbsp;надо ли платить сейчас? На&nbsp;этом экране ответа нет.</p></div></div>
       <div class="kt-p kt-sh" role="tabpanel" id="krP1" aria-labelledby="krT1"><small>Пример · BabyLand</small><h3>Три правки по&nbsp;порядку</h3><ol><li>Показать готовый праздник с&nbsp;ценой прямо на&nbsp;первом экране. Сейчас порядок цены виден только после выбора.</li><li>Написать на&nbsp;карточке героя, платный он или уже входит в&nbsp;программу.</li><li>Под кнопкой заявки сказать, кто ответит и&nbsp;что платить сейчас не&nbsp;нужно.</li></ol><p class="kt-hand">Первой идёт та, которую увидят все.</p></div>
@@ -2920,10 +2926,18 @@ html.ny-on #slotA .p-time{margin-top:4px}
         <h2><span class="grad">Воплотите мечту</span> в&nbsp;новом году</h2>
         <p class="lead">Кофейня, школа, свой магазин. Расскажите, что давно хотели открыть, и&nbsp;через 24&nbsp;часа после предоплаты первая версия откроется у&nbsp;вас в&nbsp;телефоне.</p>
       </div>
-      <div class="ny-pr reveal"><p class="ny-c"><s><span class="sr">обычная цена </span><span data-p="proto.was">$1&nbsp;500</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 27C28 21 66 15 97 9"/></svg></s> <b data-p="proto">$1&nbsp;200</b></p><p class="ny-w">за&nbsp;живой прототип, если внесёте предоплату <span class="nw">по&nbsp;13&nbsp;января</span> включительно</p></div>
+      <form class="say ny-say reveal" id="nyForm" action="https://t.me/broch" novalidate>
+        <div class="say-b">
+          <label for="nyI">Впишите свою мечту</label>
+          <input id="nyI" type="text" maxlength="60" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="go" placeholder="Кофейня у моря" aria-describedby="nyH">
+          <button type="submit" class="say-go"><span>Показать</span><span class="lg">в&nbsp;шаре</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.500 10h13M11 4.500l5.500 5.500-5.500 5.500"/></svg></button>
+        </div>
+        <p class="say-h" id="nyH" role="status" data-noi18n></p>
+      </form>
+      <div class="ny-pr reveal"><p class="ny-c"><s><span class="sr">обычная цена </span><span data-p="proto.was">$1&nbsp;500</span></s> <b data-p="proto">$1&nbsp;200</b></p><p class="ny-w">за&nbsp;живой прототип, если внесёте предоплату <span class="nw">по&nbsp;13&nbsp;января</span> включительно</p></div>
       <div class="ny-a reveal"><a class="btn offer-cta" id="nyAsk" data-ask="proto" data-from="ny" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="nyB">Воплотить мечту · $1&nbsp;200</span><span class="oc-arr">→</span></a><p class="ny-n">Две части по <span data-p="proto.half">$600</span>: до&nbsp;начала и&nbsp;после того, как приняли прототип.</p></div>
     </div>
-    <div class="ny-o" id="nyO"><i class="ny-t" aria-hidden="true"></i><div class="ny-b" id="nyBall" role="button" tabindex="0" aria-label="Толкнуть шар и увидеть следующую идею"></div><p class="ny-h" aria-hidden="true"><svg viewBox="0 0 60 44"><path pathLength="1" d="M56 38C40 40 16 34 10 8"/><path pathLength="1" d="M3 17L10 7l10 7"/></svg><span>толкните шар</span></p></div>
+    <div class="ny-o" id="nyO"><div class="ny-b" id="nyBall" role="button" tabindex="0" aria-label="Толкнуть шар и увидеть следующую идею"></div><p class="ny-h" aria-hidden="true"><svg viewBox="0 0 60 44"><path pathLength="1" d="M56 38C40 40 16 34 10 8"/><path pathLength="1" d="M3 17L10 7l10 7"/></svg><span>толкните шар</span></p></div>
   </div>
 </section>
 
@@ -2942,7 +2956,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
         <div class="pp-for" data-md="badge">Для вашей идеи</div>
         <div class="p-in" data-svc="proto">
           <h3>Живой прототип</h3>
-          <div class="p-price" data-p="proto">$1&nbsp;500</div><p class="p-was"><s><span class="sr">обычная цена </span><span data-p="proto.was">$1&nbsp;500</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 27C28 21 66 15 97 9"/></svg></s> <span>новогодняя цена по&nbsp;13&nbsp;января</span></p>
+          <div class="p-price" data-p="proto">$1&nbsp;500</div><p class="p-was"><s><span class="sr">обычная цена </span><span data-p="proto.was">$1&nbsp;500</span></s> <span>новогодняя цена по&nbsp;13&nbsp;января</span></p>
           <div class="p-time"><span data-p="proto.term">3 рабочих дня</span> <span>с&nbsp;предоплаты</span></div>
           <p class="pp-hand"><svg viewBox="0 0 60 44" aria-hidden="true"><path pathLength="1" d="M56 38C40 40 16 34 10 8"/><path pathLength="1" d="M3 17L10 7l10 7"/></svg><span>первую версию увидите через&nbsp;24&nbsp;часа</span></p>
           <p class="p-lead">Идею трудно объяснить словами. Дам приложение, которое можно открыть и&nbsp;нажимать ещё до&nbsp;разработки.</p>
@@ -3410,6 +3424,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "ROCH — на главную":"ROCH — home","Для кого":"Audience","Навигация":"Navigation",
     "Как":"How","Цены":"Pricing","Вопросы":"FAQ",
     "с любого шага":"wherever you are",
+    "Впишите свою мечту":"Type your dream",
+    "в шаре":"in the ball",
     "Новогодняя цена":"New Year price",
     "Воплотите мечту":"Bring your dream to life",
     "в новом году":"in the new year",
@@ -3668,7 +3684,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "Проверка":"Check",
     "Что посчитать, чтобы увидеть разницу.":"The number to watch.",
     "Герои":"Characters",
-    "«Цена посчитается сама». А сколько выйдет примерно, здесь не видно.":"“The price adds up on its own.” But there’s no hint here of how much it might be.",
+    "«Цена посчитается сама». А сколько выйдет примерно, здесь не видно.":"“The price adds itself up.” But there’s no hint here of how much it might be.",
     "Герой платный или уже входит в программу? Родитель не знает и откладывает выбор.":"Does a character cost extra, or is it part of the show? The parent can’t tell and puts the choice off.",
     "Кто ответит и надо ли платить сейчас? На этом экране ответа нет.":"Who will reply, and do I pay now? This screen doesn’t say.",
     "Показать готовый праздник с ценой прямо на первом экране. Сейчас порядок цены виден только после выбора.":"Show a ready-made party with a price right on the first screen. For now, the price only appears after you start choosing.",
@@ -5780,8 +5796,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
       var bx = S.left - B.left + world.offsetLeft, by = S.top - B.top + world.offsetTop + PH / 2, s0 = A.width / SW, ax = A.left - B.left + A.width / 2, ay = A.top - B.top + A.height / 2, R = PW * .1467 * fz;
       var f = document.createElement('div'); f.className = 'dk-fly'; f.style.setProperty('--sp', artOf(i)); f.style.width = SW + 'px'; f.style.height = SH + 'px';
       f.innerHTML = '<img alt="" src="' + escAttr(PROJECTS[i].logo || PROJECTS[i].icon) + '">';
-      box.appendChild(f); h.el.classList.add('hush'); if(desk) dockHop(i); else from.style.opacity = '0'; var lg = f.firstChild;
-      f.end = function(){ if(!f.parentNode) return; f.parentNode.removeChild(f); h.el.classList.remove('hush'); from.style.opacity = ''; flyEl = null; yawS.to(REST_Y); plan(1500); apxGo(from.firstChild); };
+      box.appendChild(f); h.el.classList.add('hush'); if(desk) dockHop(i); else if(from.animate) from.firstChild.animate([{ transform: 'none' }, { transform: 'scale(.82)', offset: .22 }, { transform: 'scale(1.07)', offset: .62 }, { transform: 'none' }], { duration: 460, easing: 'ease-out' }); /* в телефон летит копия, сама иконка остаётся в ряду: дыра на её месте читалась как поломка (Роч, 28.12) */ var lg = f.firstChild;
+      f.end = function(){ if(!f.parentNode) return; f.parentNode.removeChild(f); h.el.classList.remove('hush'); flyEl = null; yawS.to(REST_Y); plan(1500); apxGo(from.firstChild); };
       flyEl = f; if(!desk) MOT.spring(c, 150, 22, strip).to(to);
       var step = function(v){
         var z = s0 + (1 - s0) * v, w = Math.min(1, v), m = Math.max(0, (SH - SW) / 2 * (1 - w)), r = SW * .25 * (1 - w) + R * w;
@@ -6185,12 +6201,14 @@ html.ny-on #slotA .p-time{margin-top:4px}
       if(done) return; done = true;
       var saved = [], k = 0, walker = document.createTreeWalker(tw, NodeFilter.SHOW_TEXT, null, false), tn, list = [];
       while((tn = walker.nextNode())) if(/\S/.test(tn.nodeValue)) list.push(tn);
+      /* весь рассказ на месте за две секунды: длинный каскад на телефоне выглядел пустой страницей */
+      var stp = Math.min(45, 1200 / Math.max(1, list.reduce(function(a, t){ return a + t.nodeValue.match(/\S+/g).length; }, 0)));
       list.forEach(function(t){
         var frag = document.createDocumentFragment(), nodes = [];
         t.nodeValue.split(/(\s+)/).forEach(function(w){
           if(!w) return;
           var n = /\S/.test(w) ? document.createElement('span') : document.createTextNode(w);
-          if(n.nodeType === 1){ n.className = 'fw'; n.textContent = w; n.style.animationDelay = (k++ * 45) + 'ms'; }
+          if(n.nodeType === 1){ n.className = 'fw'; n.textContent = w; n.style.animationDelay = Math.round(k++ * stp) + 'ms'; }
           frag.appendChild(n); nodes.push(n);
         });
         saved.push({ t: t, first: nodes[0], nodes: nodes });
@@ -6200,7 +6218,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       setTimeout(function(){
         saved.forEach(function(o){ var par = o.first.parentNode; if(!par) return; par.insertBefore(o.t, o.first); o.nodes.forEach(function(n){ if(n.parentNode) n.parentNode.removeChild(n); }); });
         localizeTree(tw); mark(false);
-      }, k * 45 + 850);
+      }, k * stp + 850);
     };
     onSeen(me, function(v){ if(v) setTimeout(reveal, 250); }, .45);
     var rz = 0; window.addEventListener('resize', function(){ if(!marked) return; clearTimeout(rz); rz = setTimeout(function(){ mark(true); }, 200); });
@@ -7083,7 +7101,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
         if(T >= DUR){ T = -1; if(EY.side && !EY.hold) setTimeout(eyeBack, 700); if(auto() && !(idea && s.act)) timer = setTimeout(beat, idea ? (s.scr ? 2700 : 9000) : HOLD); return false; }
       });
     }
-    function still(){ cur = 0; near(0); if(VIEW.mode === 'idea'){ if(MINE) fill(set[0]); } else near(1); T = -1; paint(); light(); if(G){ G.v.I = 1; G.draw(); } box.classList.add('lit'); }
+    function still(){ cur = 0; near(0); if(VIEW.mode === 'idea'){ if(MINE){ fill(set[0], true); set[0].act = true; } } else near(1); T = -1; paint(); light(); if(G){ G.v.I = 1; G.draw(); } box.classList.add('lit'); }
     /* телефон ждёт свою картинку, но не дольше, чем зритель */
     function first(){ if(MINE){ beat(); return; } var im = set[0].p.querySelector('img'), k = run, ok = function(){ if(k === run && T < 0 && cur < 0) go(0, .9); }; if(im && !(im.complete && im.naturalWidth) && im.decode) im.decode().then(ok, ok); else ok(); }
     function intro(){ /* контур загорается от плеча к плечу, из темноты проступает лицо, прилетает первая записка */
@@ -7181,7 +7199,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       if(window.RochMine && window.RochMine.open){ if(lib !== 2){ lib = 2; hook(); wake(); } if(fn) fn(); return; }
       if(fn) wait.push(fn); if(lib) return; lib = 1;
       ['mine-app', 'mine'].forEach(function(f, i){
-        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=15'; sc.async = false; /* по порядку: сначала экраны, потом записка */
+        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=16'; sc.async = false; /* по порядку: сначала экраны, потом записка */
         if(i) sc.onload = function(){ if(!window.RochMine || !window.RochMine.open) return; need(); wait.splice(0).forEach(function(g){ g(); }); };
         sc.onerror = function(){ lib = 0; bare(); var w = wait.splice(0).some(function(g){ return g.own; }); sf.classList.remove('busy'); if(w) askMine(si.value.trim(), si.value.trim() ? '' : set[0].w); }; /* сеть упала — кнопка всё равно ведёт к разговору */
         document.head.appendChild(sc);
@@ -7199,9 +7217,9 @@ html.ny-on #slotA .p-time{margin-top:4px}
     function ahead(){ var M = window.RochMine, n = set[(Math.max(0, cur) + 1) % set.length]; if(M && M.pre && n && VIEW.mode === 'idea') M.pre(M.find(n.w), LANG === 'en'); }
     /* Новый год: снег, сугробы и шар — отдельным файлом и только до 14 января */
     if(OFFERS.proto.was){ var nyGo = function(){ if(!OFFERS.proto.was) return;
-      window.RochNYDeps = { rest: REST, reduced: reduced, need: need, track: track, en: function(){ return LANG === 'en'; } };
+      window.RochNYDeps = { rest: REST, reduced: reduced, need: need, track: track, en: function(){ return LANG === 'en'; }, seen: onSeen };
       nyEnd = function(){ if(window.RochNY) window.RochNY.off(); };
-      var sc = document.createElement('script'); sc.src = 'assets/js/ny.js?v=1'; document.head.appendChild(sc); };
+      var sc = document.createElement('script'); sc.src = 'assets/js/ny.js?v=2'; sc.onerror = function(){ byId('ny').classList.add('plain', 'on'); }; document.head.appendChild(sc); };
       if(document.readyState === 'complete') setTimeout(nyGo, 700); else window.addEventListener('load', function(){ setTimeout(nyGo, 700); }); }
     /* «Три дня»: файл едет, когда до сцены остаётся полтора экрана; не доехал — возвращаются карточки */
     (function(){
@@ -7233,6 +7251,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
           away: function(v){ away = v; var s = set[Math.max(0, cur)]; if(s) s.p.firstChild.style.opacity = v ? 0 : ''; if(s && VIEW.mode === 'idea'){ if(v) drop(s); else { fill(s, true); s.act = true; } } },
           clear: function(){ run++; T = -1; clearTimeout(timer); set.forEach(function(s){ hide(s.n); hide(s.g); hide(s.p); }); },
           pause: function(v){ held = v; REST.hold(v); clearTimeout(timer); if(v){ onLand = null; } else if(T < 0 && auto() && !reduced) timer = setTimeout(beat, 2400); },
+          /* идею вписали ниже по странице: сцена наверху спокойно встаёт на неё */
+          quiet: function(item){ clearTimeout(timer); run++; MINE = item; build(); fit(); si.value = item.w; say(false); still(); },
           play: function(item, at, cb){
             MINE = item; run++; T = -1; build(); fit(); si.value = item.w; say(false);
             if(reduced){ still(); cb(); return; }
