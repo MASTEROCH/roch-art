@@ -880,7 +880,7 @@ footer p{text-wrap:balance}
 
 /* ============ FINAL / FOOTER ============ */
 .final{text-align:center;padding-bottom:24px}
-.final p{color:var(--text2);font-weight:500;margin:14px 0 26px}
+.final :where(.sec-head) p{color:var(--text2);font-weight:500;margin:14px 0 26px} /* только слова блока: внутри телефона у текста свои цвета, на золотой карте он становился белым */
 footer{padding:40px 0 26px;text-align:center;position:relative;overflow:hidden}
 .foot-lm{position:relative;width:min(155px,44%);margin:0 auto 16px}
 .foot-logo{width:100%;height:auto;display:block;opacity:.5;
@@ -2379,6 +2379,8 @@ h2:has(.grad){color:rgba(236,238,241,.5)}
 /* живая заставка: петля поверх постера, появляется, когда ролик пошёл */
 .dk-live{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity var(--m-s) linear;pointer-events:none}
 .dk-live.in{opacity:1}
+.dk-clip,.sv-phone .sv-clip{position:absolute;inset:0;z-index:3;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;transition:opacity var(--m-xs) linear;pointer-events:none}
+.dk-clip.in,.sv-phone .sv-clip.in{opacity:1}
 .dk-p{animation:dkBob 3.6s ease-in-out infinite alternate paused}.dk-p:nth-child(even){animation-duration:4.4s;animation-delay:-2s}
 .dk-p.fl{animation-play-state:running}.dk-p.hush{animation:none}
 @keyframes dkBob{to{transform:translateY(-8px)}}
@@ -2441,6 +2443,7 @@ html[data-mode="product"] .hr-mode::before{transform:translateX(100%)}
 .hr-f{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin:16px 0 0}
 .hr-f > div{padding:0 12px;border-left:1px solid rgba(255,255,255,.16)}.hr-f > div:first-child{padding-left:0;border-left:0}.hr-f > div:last-child{padding-right:0}
 .hr-f dt{font-size:var(--t-l);font-weight:700;letter-spacing:var(--tr-h);line-height:var(--lh-h);color:#fff;white-space:nowrap}
+.f-was{display:none}html.ny-on:not([data-mode=product]) .f-was{display:inline;margin-left:5px;font-size:.7em;font-weight:600;color:var(--text2);text-decoration-thickness:1.5px;text-decoration-color:#E5484D}@media (max-width:389.98px){html.ny-on:not([data-mode=product]) .f-was{display:none}}
 .hr-f dd{margin:2px 0 0;font-size:var(--t-s);line-height:var(--lh-m);color:var(--text2);white-space:nowrap}
 .mh-tg{gap:6px}
 html:not([data-mode="product"]) .mh-tg{font-size:var(--t-s)}
@@ -2521,8 +2524,11 @@ main li,main p{text-wrap:pretty}
 .pp-c h3{font-size:var(--t-2xl);font-weight:700;letter-spacing:var(--tr-d);line-height:var(--lh-d)}
 .pp .p-price{position:relative;display:inline-block;margin-top:8px;font-size:var(--d-m);font-weight:700;letter-spacing:var(--tr-num);line-height:1;color:var(--paper-ink)}
 .pp-c .p-price::before{content:'';position:absolute;z-index:-1;left:-.1em;right:-.1em;top:.5em;height:.46em;border-radius:.07em .16em .09em .14em;background:#CDF545;transform:rotate(-1.3deg) scaleX(0);transform-origin:0 50%}
-.pp-c.main .p-price{z-index:0}
-.pp.on .pp-c.main .p-price::before{transform:rotate(-1.3deg) scaleX(1);transition:transform var(--m-xl) var(--ease) .35s}
+.pp-c .p-price{z-index:0}
+.pp.on .pp-c .p-price::before{transform:rotate(-1.3deg) scaleX(1);transition:transform var(--m-xl) var(--ease) .35s}
+/* маркер один на все три цены, рука чуть разная: наклон и край не повторяются, проводит слева направо по очереди */
+#slotB .p-price::before{top:.54em;height:.42em;border-radius:.15em .08em .13em .07em;transform:rotate(.9deg) scaleX(0)}.pp.on #slotB .p-price::before{transform:rotate(.9deg) scaleX(1);transition-delay:.6s}
+#slotC .p-price::before{top:.52em;height:.44em;border-radius:.08em .13em .16em .08em;transform:rotate(-.8deg) scaleX(0)}.pp.on #slotC .p-price::before{transform:rotate(-.8deg) scaleX(1);transition-delay:.85s}
 .pp .p-time{margin-top:10px;font-size:var(--t-l);font-weight:600;letter-spacing:var(--tr-t);color:var(--text2)}
 .pp-hand{display:flex;align-items:flex-end;gap:6px;margin-top:4px;font-family:RochHand,cursive;font-size:var(--t-2xl);font-weight:700;line-height:1;color:#3A3D47}
 .pp-c,.pp-c > *,.pp-c .p-in,.pp-hand > span{min-width:0}.pp-hand > span{white-space:normal}
@@ -2576,6 +2582,45 @@ main li,main p{text-wrap:pretty}
 }
 @media (min-width:1024px) and (max-width:1199.98px){ .pp-sheet{padding:76px 44px 46px} .pp-c{padding-left:22px;padding-right:22px} .pp .p-price{font-size:var(--t-4xl)} .pp-c.main .p-price{font-size:var(--d-m)} }
 @media (min-width:1360px){ .pp-sheet{padding-left:116px;padding-right:116px} }
+/* ═══ НОВЫЙ ГОД: цена, шар, снег и сугробы. Всё под html.ny-on, класс снимает скрипт 14 января ═══ */
+.p-was{display:none}
+html.ny-on .p-was{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:10px;font-size:var(--t-l);font-weight:600;color:var(--paper-ink)}
+.ny-c s,.p-was s{position:relative;display:inline-block;white-space:nowrap;text-decoration:none}
+.ny-c s svg,.p-was s svg{position:absolute;left:-6%;top:0;width:112%;height:100%;overflow:visible}.ny-c s path,.p-was s path{fill:none;stroke:#E5484D;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1}
+.p-was s{color:rgba(27,28,31,.62)}
+.pp.on .p-was s path,.ny.on .ny-c s path{stroke-dashoffset:0;transition:stroke-dashoffset var(--m-l) var(--ease-io) 1s}
+html.ny-on #slotA .p-time{margin-top:4px}
+.ny{overflow:visible;padding-bottom:76px}.ny .nw{white-space:nowrap}
+.ny-g{display:grid;gap:8px}.ny-g > *{min-width:0}
+.ny .sec-head{margin-bottom:18px}
+.ny-c{display:flex;align-items:baseline;gap:16px;white-space:nowrap}.ny-c s{font-size:var(--t-3xl);font-weight:600;letter-spacing:var(--tr-d);color:var(--text2)}.ny-c b{font-size:var(--d-m);font-weight:700;letter-spacing:var(--tr-num);line-height:1;color:#fff}
+.ny-w{margin-top:8px;font-size:var(--t-l);line-height:var(--lh-m);color:var(--text)}
+.ny-a{margin-top:22px}.ny-n{margin-top:12px;font-size:var(--t-s);line-height:var(--lh-m);color:var(--text2)}
+/* шар висит на нитке сверху сцены и качается вокруг точки подвеса */
+.ny-o{--D:min(82vw,360px);position:relative;height:calc(var(--D) * 1.62);-webkit-user-select:none;user-select:none}
+.ny-b{position:absolute;left:50%;top:0;width:calc(var(--D) * 1.0625);height:calc(var(--D) * 1.62);margin-left:calc(var(--D) * -.53125);transform-origin:50% 0;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;outline:0}
+.ny-b:active{cursor:grabbing}.ny-b:focus-visible .ny-l.f{outline:2px solid #fff;outline-offset:4px;border-radius:50%}
+.ny-t{display:none}
+.ny-b .ln{position:absolute;left:50%;top:0;width:1.5px;height:calc(var(--D) * .425);margin-left:-.75px;background:linear-gradient(180deg,rgba(220,228,236,0),rgba(220,228,236,.55) 60%,rgba(235,240,246,.85))}
+.ny-l{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:1020/1200;pointer-events:none}
+.ny-l img,.ny-l canvas{position:absolute;inset:0;width:100%;height:100%}
+/* телефон стоит в снегу: корпус рисует рамка, экран — настоящий, тот же, что в «Своей идее» */
+.ny-p{position:absolute;left:50%;top:27.4%;width:28%;aspect-ratio:390/844;transform:translateX(-50%) rotate(-3.5deg);border-radius:12.5% / 5.8%;background:#050607;box-shadow:0 0 0 calc(var(--D) * .0085) #0B0C0E,0 0 0 calc(var(--D) * .0125) #7D848C,calc(var(--D) * .008) calc(var(--D) * .004) 0 calc(var(--D) * .0125) #34383D,0 0 calc(var(--D) * .16) color-mix(in srgb,var(--sc,#9fb4c8) 42%,transparent)}
+.ny-p > span{position:absolute;inset:0;overflow:hidden;border-radius:inherit;transition:opacity var(--m-l)}.ny-p > span.no{opacity:0}
+.ny-gl{position:absolute;left:18%;right:18%;top:70%;height:15%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc,#9fb4c8) 62%,transparent),transparent);opacity:.55;transition:opacity var(--m-l)}
+.ny-h{position:absolute;left:calc(50% - 74px);bottom:-46px;display:flex;align-items:flex-end;gap:6px;font-family:RochHand,cursive;font-size:var(--t-2xl);font-weight:700;line-height:1;color:#D9DEE3;white-space:nowrap}
+.ny-h svg{flex:none;width:40px;height:29px;fill:none;stroke:#D9DEE3;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transform:translateY(-6px)}
+.ny-h path{stroke-dasharray:1;stroke-dashoffset:1}.ny.on .ny-h path{stroke-dashoffset:0;transition:stroke-dashoffset var(--m-l) ease 1.2s}.ny.on .ny-h path + path{transition:stroke-dashoffset var(--m-s) ease 1.7s}.ny-h span{opacity:0}.ny.on .ny-h span{opacity:1;transition:opacity var(--m-l) 1.1s}
+.ny-h.off{opacity:0;transition:opacity var(--m-l)}
+@media (max-width:359.98px){ .ny-c{gap:12px}.ny-c b{font-size:var(--d-s)}.ny-c s{font-size:var(--t-2xl)} }
+@media (min-width:1024px){
+  .ny{padding-bottom:64px}.ny-g{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:36px}.ny-o{--D:min(32vw,470px);margin-top:-90px}.ny-b .ln{top:calc(var(--D) * -.5);height:calc(var(--D) * .925)}
+  .ny .sec-head{text-align:left;margin-bottom:26px}.ny .btn{width:auto;min-width:360px}.ny-c b{font-size:calc(var(--d-l) * 1.1)}.ny-c s{font-size:var(--t-4xl)}
+}
+/* снег: один холст под содержимым, поверх фона; сугробы лежат на верхней кромке плашек */
+.ny-snow{position:fixed;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.ny-cap{position:absolute;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:4}.ny-cap canvas{position:absolute;opacity:0;pointer-events:none;filter:none}
+@media print{ .ny-snow,.ny-cap{display:none} }
 /* ═══ Кто: миллиард → человек → мальчик с фанерой ═══ */
 .who-n{text-align:left;margin-bottom:44px}
 .who .wn{position:relative;z-index:3;margin:6px 0 0 -.03em;font-size:var(--mega);font-weight:700;letter-spacing:var(--tr-num);line-height:var(--lh-d);white-space:nowrap;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -2708,7 +2753,7 @@ main li,main p{text-wrap:pretty}
   <dl class="hr-f boot d2">
     <div><dt data-md="f1t">24&nbsp;часа</dt><dd data-md="f1d">первая версия</dd></div>
     <div><dt data-md="f2t">3&nbsp;рабочих дня</dt><dd data-md="f2d">прототип с&nbsp;правками</dd></div>
-    <div><dt data-md="f3t">$1&nbsp;500</dt><dd data-md="f3d">вся цена</dd></div>
+    <div><dt><span data-md="f3t">$1&nbsp;500</span><s class="f-was" data-p="proto.was">$1&nbsp;500</s></dt><dd data-md="f3d">вся цена</dd></div>
   </dl>
   <!-- две задачи посетителя равноправны: переключатель меняет заголовок, сроки, цену, кнопку, рекомендованную услугу и бриф. Логика — setMode() -->
   <div class="hr-mode boot d3" id="hrMode" role="group" aria-label="Что у вас есть">
@@ -2730,6 +2775,7 @@ main li,main p{text-wrap:pretty}
   </div>
   <p class="hr-micro boot d3" data-md="micro">10+&nbsp;лет в&nbsp;играх: от&nbsp;художника до&nbsp;арт-директора. Kick the Buddy, Bowmasters и&nbsp;другие игры скачали больше миллиарда раз.</p>
 </section>
+<script>if(Date.now()<new Date(2027,0,14)){document.documentElement.classList.add('ny-on');document.querySelectorAll('.bz-hero [data-md="f3t"],.bz-hero [data-md="cta0"]').forEach(function(e){e.textContent=e.textContent.replace(/1([^\d])500/,'1$1200')})}</script>
 
 <!-- ============ КАК ЭТО ПРОИСХОДИТ: три акта ============ -->
 <section id="how">
@@ -2865,6 +2911,22 @@ main li,main p{text-wrap:pretty}
   </div>
 </section>
 
+<!-- ============ НОВЫЙ ГОД: живёт по 13 января 2027 включительно, потом страница убирает блок сама. Логика — assets/js/ny.js ============ -->
+<section id="ny" class="ny" hidden>
+  <div class="ny-g">
+    <div class="ny-tx">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Новогодняя цена</div>
+        <h2><span class="grad">Воплотите мечту</span> в&nbsp;новом году</h2>
+        <p class="lead">Кофейня, школа, свой магазин. Расскажите, что давно хотели открыть, и&nbsp;через 24&nbsp;часа после предоплаты первая версия откроется у&nbsp;вас в&nbsp;телефоне.</p>
+      </div>
+      <div class="ny-pr reveal"><p class="ny-c"><s><span class="sr">обычная цена </span><span data-p="proto.was">$1&nbsp;500</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 27C28 21 66 15 97 9"/></svg></s> <b data-p="proto">$1&nbsp;200</b></p><p class="ny-w">за&nbsp;живой прототип, если внесёте предоплату <span class="nw">по&nbsp;13&nbsp;января</span> включительно</p></div>
+      <div class="ny-a reveal"><a class="btn offer-cta" id="nyAsk" data-ask="proto" data-from="ny" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="nyB">Воплотить мечту · $1&nbsp;200</span><span class="oc-arr">→</span></a><p class="ny-n">Две части по <span data-p="proto.half">$600</span>: до&nbsp;начала и&nbsp;после того, как приняли прототип.</p></div>
+    </div>
+    <div class="ny-o" id="nyO"><i class="ny-t" aria-hidden="true"></i><div class="ny-b" id="nyBall" role="button" tabindex="0" aria-label="Толкнуть шар и увидеть следующую идею"></div><p class="ny-h" aria-hidden="true"><svg viewBox="0 0 60 44"><path pathLength="1" d="M56 38C40 40 16 34 10 8"/><path pathLength="1" d="M3 17L10 7l10 7"/></svg><span>толкните шар</span></p></div>
+  </div>
+</section>
+
 <!-- ============ ЦЕНЫ: записка с первого экрана разворачивается в лист ============ -->
 <section id="prices" class="pp">
   <div class="pp-sheet" id="ppSheet"><i class="pp-v" aria-hidden="true"></i>
@@ -2880,7 +2942,7 @@ main li,main p{text-wrap:pretty}
         <div class="pp-for" data-md="badge">Для вашей идеи</div>
         <div class="p-in" data-svc="proto">
           <h3>Живой прототип</h3>
-          <div class="p-price" data-p="proto">$1&nbsp;500</div>
+          <div class="p-price" data-p="proto">$1&nbsp;500</div><p class="p-was"><s><span class="sr">обычная цена </span><span data-p="proto.was">$1&nbsp;500</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 27C28 21 66 15 97 9"/></svg></s> <span>новогодняя цена по&nbsp;13&nbsp;января</span></p>
           <div class="p-time"><span data-p="proto.term">3 рабочих дня</span> <span>с&nbsp;предоплаты</span></div>
           <p class="pp-hand"><svg viewBox="0 0 60 44" aria-hidden="true"><path pathLength="1" d="M56 38C40 40 16 34 10 8"/><path pathLength="1" d="M3 17L10 7l10 7"/></svg><span>первую версию увидите через&nbsp;24&nbsp;часа</span></p>
           <p class="p-lead">Идею трудно объяснить словами. Дам приложение, которое можно открыть и&nbsp;нажимать ещё до&nbsp;разработки.</p>
@@ -3224,12 +3286,15 @@ main li,main p{text-wrap:pretty}
 
 <!-- ============ ЕДИНЫЙ ИСТОЧНИК ЦЕН И СРОКОВ ============
      Менять цены только здесь: страница сама подставляет их во все блоки, кнопки, бриф и сообщения, RU и EN.
-     После правки: node docs/catalog/check.mjs — страж покажет, где в статическом тексте осталась старая сумма. -->
+     После правки: node docs/catalog/check.mjs — страж покажет, где в статическом тексте осталась старая сумма.
+     ny — новогодняя цена прототипа: действует по till включительно, 14 января в 00:00 по часам посетителя страница сама возвращает обычную.
+     Оформление живёт в assets/js/ny.js и грузится только до этой даты. Те же числа — в assets/js/ny-price.js для остальных страниц -->
 <script type="application/json" id="rochOffers">
 {
   "currency": "USD",
   "review": { "sum": 490,  "name": ["Разбор продукта", "Product Review"],         "short": ["2 дня", "2 days"],           "term": ["2 рабочих дня", "2 business days"] },
   "proto":  { "sum": 1500, "name": ["Живой прототип", "Interactive Prototype"],   "short": ["3 дня", "3 days"],           "term": ["3 рабочих дня", "3 business days"] },
+  "ny": { "of": "proto", "sum": 1200, "till": [2027, 1, 13] },
   "launch": { "sum": 5500, "from": true, "name": ["Запуск с AppHUB", "MVP with AppHUB"], "short": ["от 2 недель", "2+ weeks"], "term": ["от 2 недель по согласованному плану", "from 2 weeks, on an agreed schedule"] }
 }
 </script>
@@ -3345,6 +3410,19 @@ main li,main p{text-wrap:pretty}
     "ROCH — на главную":"ROCH — home","Для кого":"Audience","Навигация":"Navigation",
     "Как":"How","Цены":"Pricing","Вопросы":"FAQ",
     "с любого шага":"wherever you are",
+    "Новогодняя цена":"New Year price",
+    "Воплотите мечту":"Bring your dream to life",
+    "в новом году":"in the new year",
+    "Кофейня, школа, свой магазин. Расскажите, что давно хотели открыть, и через 24 часа после предоплаты первая версия откроется у вас в телефоне.":"A café, a school, a shop of your own. Tell me what you’ve long wanted to open, and 24 hours after the prepayment the first version opens on your phone.",
+    "обычная цена":"regular price",
+    "за живой прототип, если внесёте предоплату":"for an interactive prototype if you prepay",
+    "по 13 января":"by January 13",
+    "включительно":"inclusive",
+    "Две части по":"Two payments of",
+    ": до начала и после того, как приняли прототип.":": before the start and after you approve the prototype.",
+    "Толкнуть шар и увидеть следующую идею":"Push the ball to see the next idea",
+    "толкните шар":"give it a push",
+    "новогодняя цена по 13 января":"New Year price through January 13",
     "Начать можно":"Start from",
     "Результат, цену и срок фиксируем до старта.":"We agree on the result, the price and the timing before we start.",
     "первую версию увидите через 24 часа":"you’ll see the first version in 24 hours",
@@ -3679,11 +3757,17 @@ main li,main p{text-wrap:pretty}
   function t(ru){ return (LANG === 'en' && I18N_EN[ru] !== undefined) ? I18N_EN[ru] : ru; }
   /* ===== ЦЕНЫ И СРОКИ: один источник — JSON #rochOffers наверху страницы. P('proto') → «$1 500» / «$1,500» ===== */
   var OFFERS = JSON.parse(document.getElementById('rochOffers').textContent);
+  /* новогодняя цена ложится поверх обычной и снимается сама: после NYE страница снова считает от proto.sum из JSON */
+  var NYE = OFFERS.ny ? new Date(OFFERS.ny.till[0], OFFERS.ny.till[1] - 1, OFFERS.ny.till[2] + 1).getTime() : 0, nyEnd = null;
+  function nyOn(){ return Date.now() < NYE; }
+  function nyPrice(on){ var o = OFFERS.ny && OFFERS[OFFERS.ny.of]; if(!o) return; if(on && !o.was){ o.was = o.sum; o.sum = OFFERS.ny.sum; } else if(!on && o.was){ o.sum = o.was; o.was = 0; } document.documentElement.classList.toggle('ny-on', !!on); }
+  nyPrice(nyOn());
   function money(n){ return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, LANG === 'en' ? ',' : '\u00a0'); }
   function P(k){
     var L = LANG === 'en' ? 1 : 0, a = k.split('.'), o = OFFERS[a[0]];
     if(k === 'rest') return money(OFFERS.proto.sum - OFFERS.review.sum);
     if(a[1] === 'half') return money(o.sum / 2);
+    if(a[1] === 'was') return money(o.was || o.sum);
     if(k === 'minus') return '−' + money(OFFERS.review.sum);
     if(a[1] && a[1] !== 'sum') return o[a[1]][L].replace(/(\d) /g, '$1\u00a0');
     return (o.from && !a[1] ? (L ? 'from\u00a0' : 'от\u00a0') : '') + money(o.sum);
@@ -4450,13 +4534,13 @@ main li,main p{text-wrap:pretty}
   }
 
   /* ===== КЕЙСЫ: данные — из index.html (опубликованные) + портфолио-бот (свежие) ===== */
-  var PROJECTS = [{"name": "MyGift", "c": "#FF5C86", "icon": "assets/ic/mygift.webp", "raw": true, "cat": "sales", "s": "Вишлист в Telegram, по которому близкие знают, что подарить", "d": "Вы собираете желания и отправляете их друзьям коробкой, которая открывается прямо в чате. Друг нажимает «Я подарю это», и подарок занят для остальных, а вы об этом не узнаёте. Внутри ещё Тайный Санта, открытки с голосом и ёлка, которую наряжают в телефоне. Собственный продукт студии. На экранах вымышленные люди.", "tags": ["Продукт студии", "Вишлист", "TMA"], "shots": ["mygift-1.webp", "mygift-2.webp", "mygift-3.webp", "mygift-4.webp", "mygift-5.webp", "mygift-6.webp"], "url": "https://my-gift.app/#/w/demo-beauty", "app": "https://t.me/MyGift_App_Bot", "logo": "assets/ic/mygift.webp", "shotsEn": ["mygift-e1.webp", "mygift-e2.webp", "mygift-e3.webp", "mygift-e4.webp", "mygift-e5.webp", "mygift-e6.webp"], "reel": "assets/reels/mygift-ru.mp4", "reelEn": "assets/reels/mygift-en.mp4", "poster": "assets/reels/mygift-poster.webp"}, {"name": "AppHUB Event", "c": "#4AA8FF", "icon": "assets/ic/event.webp", "raw": true, "cat": "leisure", "s": "Форум целиком в телефоне гостя: программа, карта и новые знакомства", "d": "Гость открывает приложение и сразу видит, что идёт на сценах, где нужный стенд и какие встречи вечером в городе. Вместо бумажных визиток у каждого свой QR: отсканировали, и контакт остался у обоих. Проекты выходят на витрину, а гости голосуют. Сделано к форуму Blockchain Life 2026 в Дубае. На экранах вымышленные люди.", "tags": ["Мероприятия", "3D-карта", "TMA"], "shots": ["event-1.webp", "event-2.webp", "event-3.webp", "event-4.webp", "event-5.webp", "event-6.webp"], "url": "https://apphub-connect-bl26.vercel.app", "logo": "assets/ic/event.webp", "reel": "assets/reels/event-ru.mp4", "reelEn": "assets/reels/event-en.mp4", "poster": "assets/reels/event-poster.webp", "shotsEn": ["event-e1.webp", "event-e2.webp", "event-e3.webp", "event-e4.webp", "event-e5.webp", "event-e6.webp"]}, {"name": "PEONIA", "c": "#FF4F8B", "icon": "assets/covers/peonia.jpg", "raw": true, "cat": "sales", "s": "Цветочный магазин, где букет подбирают словами", "d": "«Маме, нежное, до $50» — и приложение сразу предлагает три букета из того, что есть сегодня. Свой букет из поштучных цветов, фото перед отправкой, курьер на карте и каждый 6-й букет в подарок. Флорист ведёт заказы в канбане — клиент сразу видит статус.", "tags": ["Цветы", "Букет словами", "Доставка за 60 мин"], "shots": ["peonia-1.webp?v=3", "peonia-3.webp?v=3", "peonia-2.webp?v=3", "peonia-4.webp?v=3", "peonia-5.webp?v=3", "peonia-6.webp?v=3"], "url": "https://peonia-batumi.vercel.app", "pos": "20%", "logo": "assets/ic/peonia.webp", "reel": "assets/reels/peonia-ru.mp4?v=3", "reelEn": "assets/reels/peonia-en.mp4?v=3", "poster": "assets/reels/peonia-poster.webp?v=3"}, {"name": "ANZH Beauty", "reel": "assets/reels/anzh-ru.mp4?v=3", "reelEn": "assets/reels/anzh-en.mp4?v=3", "poster": "assets/reels/anzh-poster.webp?v=3", "c": "#12C088", "icon": "assets/covers/anzhtma.jpg", "raw": true, "s": "Кабинет косметолога: процедуры, запись, лояльность", "d": "Telegram Mini App косметолога Анжелики: каталог процедур с ценами, онлайн-запись с выбором времени и мастера, паспорт кожи, клуб лояльности с баллами, магазин домашнего ухода ANZH.store и AI-ассистент. Petrol-luxe — изумруд и золото на глубоком тёмном.", "tags": ["Beauty", "TMA", "Лояльность"], "shots": ["anzhtma-1.jpg", "anzhtma-2.jpg?v=3", "anzhtma-4.jpg", "anzhtma-5.jpg", "anzhtma-6.jpg", "anzhtma-7.jpg"], "url": "https://beauty-tma-prototype.vercel.app", "cat": "book", "logo": "assets/ic/anzhtma.webp"}, {"name": "KING Fit", "c": "#E3C58A", "icon": "assets/covers/kingfit.jpg", "raw": true, "cat": "book", "s": "Фитнес: ИИ-тренер ведёт план дня, тренировки и питание", "d": "Приложение для зала и тренера: ИИ-тренер собирает план дня, ведёт тренировку по подходам, считает питание и держит серию. Клиент возвращается, потому что видит свой прогресс каждый день.", "tags": ["Фитнес", "ИИ-тренер", "Удержание"], "shots": ["kingfit-n1.webp", "kingfit-n3.webp", "kingfit-n2.webp", "kingfit-n4.webp", "kingfit-n5.webp", "kingfit-n6.webp"], "url": "https://king-fit.vercel.app", "logo": "assets/ic/kingfit.webp", "reel": "assets/reels/kingfit-ru.mp4?v=2", "reelEn": "assets/reels/kingfit-en.mp4?v=2", "poster": "assets/reels/kingfit-poster.webp", "shotsEn": ["kingfit-e1.webp", "kingfit-e3.webp", "kingfit-e2.webp", "kingfit-e4.webp", "kingfit-e5.webp", "kingfit-e6.webp"]}, {"name": "Natal", "c": "#5FE3C0", "icon": "assets/ic/natal.webp", "raw": true, "cat": "leisure", "s": "Астропрогноз на каждый день, который отвечает на вопрос «а сегодня можно?»", "d": "Приложение смотрит, где стоят Луна и планеты, и простыми словами говорит, для чего удачен день. Напишите «подписать договор во вторник», и придёт ответ, а рядом даты получше. По дате рождения прогноз становится личным. Фоном живое небо: северное сияние, лёд и звёзды отвечают на касание.", "tags": ["Астропрогноз", "Подписка", "TMA"], "shots": ["natal-1.webp", "natal-2.webp", "natal-3.webp", "natal-4.webp", "natal-5.webp", "natal-6.webp"], "url": "https://nebo-slyshit.vercel.app", "logo": "assets/ic/natal.webp", "reel": "assets/reels/natal-ru.mp4", "reelEn": "assets/reels/natal-en.mp4", "poster": "assets/reels/natal-poster.webp", "shotsEn": ["natal-e1.webp", "natal-e2.webp", "natal-e3.webp", "natal-e4.webp", "natal-e5.webp", "natal-e6.webp"]}, {"name": "EPOCH", "c": "#FF6B9D", "icon": "assets/covers/epoch.jpg", "raw": true, "cat": "leisure", "s": "Ресторан: меню, бронь стола и выручка владельцу", "d": "Ресторан в Батуми: меню с фото и корзиной, бронь стола на плане зала с QR на входе, три языка. Плюс панель управления: KPI смены в реальном времени, выручка за день, неделю и месяц, заказы по залу, подтверждение броней и редактор меню на 319 блюд.", "tags": ["HoReCa", "Бронь", "Админка"], "shots": ["epoch-1.webp?v=3", "epoch-2.webp?v=3", "epoch-hall.webp", "epoch-5.webp?v=3", "epoch-3.webp?v=3", "epoch-8.webp?v=3"], "url": "https://epoch-client-lovat.vercel.app/?cur=usd", "logo": "assets/ic/epoch.webp", "reel": "assets/reels/epoch-ru.mp4?v=3", "reelEn": "assets/reels/epoch-en.mp4?v=3", "poster": "assets/reels/epoch-poster.webp?v=3"}, {"name": "Butyfly", "reel": "assets/reels/butyfly-ru.mp4?v=3", "reelEn": "assets/reels/butyfly-en.mp4?v=3", "poster": "assets/reels/butyfly-poster.webp?v=2", "c": "#00E0C7", "icon": "assets/covers/butyfly.jpg", "raw": true, "cat": "book", "s": "Клиника: прайс, запись к врачу, кабинет клиники", "d": "Клиника антивозрастной медицины: прайс на сотни позиций, запись с выбором врача и времени, 11 специалистов, результаты «до и после». Внутри — и приложение пациента, и кабинет клиники: выручка, средний чек, база пациентов с LTV, автоподтверждение записи.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["butyfly-1.webp", "butyfly-3.webp", "butyfly-5.webp", "butyfly-4.webp", "butyfly-7.webp", "butyfly-6.webp"], "url": "https://butyfly-v9k3.vercel.app", "logo": "assets/ic/butyfly.webp"}, {"name": "BabyLand", "c": "#FFB547", "icon": "assets/covers/babyland.jpg", "raw": true, "cat": "leisure", "s": "Детский праздник за три минуты", "d": "Детский праздник за три минуты: десятки программ и героев, банкетный стол и смета, которая пересчитывается на лету. Родитель собирает праздник сам и сразу видит цену.", "tags": ["Детям", "Конструктор", "Смета"], "shots": ["babyland-1.webp?v=3", "babyland-4.webp?v=3", "babyland-3.webp?v=3", "babyland-6.webp?v=3", "babyland-7.webp?v=3", "babyland-5.webp?v=3"], "url": "https://babyland-c3x7.vercel.app", "reel": "assets/reels/babyland-ru.mp4?v=3", "reelEn": "assets/reels/babyland-en.mp4?v=3", "poster": "assets/reels/babyland-poster.webp?v=3", "logo": "assets/ic/babyland.webp"}, {"name": "Hotelito", "c": "#8B6BFF", "icon": "assets/covers/hotelito.jpg", "raw": true, "cat": "leisure", "s": "Загородный гостевой дом: бронь, визы, загрузка", "d": "Загородный гостевой дом с ретро-атмосферой: номера и А-фреймы у воды, бани и чаны, визы гостей и история места. В хозяйской панели — заявки на визу, календарь занятости объектов, задачи команды и прайс.", "tags": ["Отель", "Бронь", "Админка"], "shots": ["hotelito-1.webp", "hotelito-3.webp", "hotelito-5.webp", "hotelito-8.webp", "hotelito-6.webp", "hotelito-2.webp"], "url": "https://hotelito-r4w8.vercel.app", "reel": "assets/reels/hotelito-ru.mp4?v=2", "reelEn": "assets/reels/hotelito-en.mp4?v=2", "poster": "assets/reels/hotelito-poster.webp", "logo": "assets/ic/hotelito.webp"}, {"name": "Furniturum", "c": "#FF6347", "icon": "assets/covers/furniturum.jpg", "raw": true, "cat": "sales", "s": "Мебель: своя кухня в комнате до замера", "d": "Мебельный центр: соберите кухню и увидьте её в своей комнате по фотографии. Магазин материалов, корзина, услуги собственного цеха. В админке — воронка заявок по этапам, очередь цеха раскроя и каталог с фото и ценами с выгрузкой с сайта.", "tags": ["Ритейл", "Конфигуратор", "Заявки"], "shots": ["furniturum-1.webp", "furniturum-4.webp", "furniturum-7.webp", "furniturum-8.webp", "furniturum-3.webp", "furniturum-5.webp"], "url": "https://furniturum-m5t1.vercel.app", "logo": "assets/ic/furniturum.webp"}, {"name": "Paratravel Club", "c": "#38BDF8", "icon": "assets/covers/paratravel.jpg", "raw": true, "cat": "leisure", "s": "Тур за четыре вопроса вместо переписки", "d": "Клуб путешествий: подбор тура за четыре вопроса, горящие направления, консьерж-сервис, бонусный счёт и уровни с кэшбэком, чек-лист поездки. В админке — ИИ-сводка по бизнесу, воронка сделок, задачи и календарь вылетов.", "tags": ["Туризм", "Лояльность", "ИИ"], "shots": ["paratravel-1.webp", "paratravel-quiz.webp", "paratravel-match.webp", "paratravel-5.webp", "paratravel-6.webp", "paratravel-7.webp"], "url": "https://paratravel-club.vercel.app", "logo": "assets/ic/paratravel.webp"}, {"name": "Dr. Hilling", "c": "#2E6BE6", "icon": "assets/covers/drhilling.jpg", "raw": true, "s": "Медцентр: онлайн-запись к врачу, 16 направлений", "d": "Приложение медцентра «Dr. Hilling»: онлайн-запись к врачу за минуту, 16 направлений с ценами, каталог из 25 врачей, детальные экраны направлений, личный кабинет пациента с медкартой и баллами, маскот «Хилли». Светлое navy + gold liquid glass.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["drhilling-1.jpg", "drhilling-2.jpg", "drhilling-doctor.webp", "drhilling-confirm.webp", "drhilling-7.jpg", "drhilling-6.jpg"], "url": "https://drhilling-q2n6.vercel.app", "cat": "book", "logo": "assets/ic/drhilling.webp"}, {"name": "Dine", "c": "#9fdc3f", "icon": "assets/covers/dine.jpg", "raw": true, "s": "Лояльность ресторана: меню, баллы, лиги гостей", "d": "Ресторанная система лояльности в Telegram: меню и заказ, баллы за визиты, лиги гостей (бронза → золото), награды и купоны. Гость возвращается — ресторан растит средний чек.", "tags": ["HoReCa", "Лояльность", "TMA"], "shots": ["dine-n1.webp", "dine-n2.webp?v=3", "dine-n4.webp?v=3", "dine-n5.webp", "dine-n6.webp", "dine-n3.webp?v=3"], "url": "https://dine-gilt-omega.vercel.app", "cat": "leisure", "logo": "assets/ic/dine.webp", "shotsEn": ["dine-e1.webp", "dine-e2.webp?v=3", "dine-e4.webp?v=3", "dine-e5.webp", "dine-e6.webp", "dine-e3.webp?v=3"]}, {"name": "Alliance Centropolis", "c": "#5B7CFF", "icon": "assets/covers/alliance.jpg", "raw": true, "cat": "sales", "s": "Презентация ЖК, которую пересылают в чат", "d": "Презентация жилого комплекса: форматы квартир, 3D-планировка с доходностью, инфраструктура, ход стройки, инвест-условия и заявка на просмотр. Двуязычная версия — русская и английская.", "tags": ["Недвижимость", "Инвестиции", "2 языка"], "shots": ["alliance-1.webp", "alliance-2.webp", "alliance-6.webp", "alliance-4.webp", "alliance-5.webp"], "url": "https://masteroch.github.io/alliance-centropolis/?v=5", "logo": "assets/ic/alliance.webp"}, {"name": "Batumi Neon", "c": "#FF006E", "icon": "assets/covers/neon.jpg", "raw": true, "s": "CarRent: премиум-аренда авто с неон-витриной", "d": "Аренда авто в Батуми: неоновая витрина с Porsche-вайбом, перки Street King, бронь с таймером обратного отсчёта. Дорогой продукт — дорогая подача.", "tags": ["Авто", "Аренда", "Premium"], "shots": ["neon-1.webp?v=3", "neon-2.webp?v=3", "neon-3.webp?v=3", "neon-4.webp?v=3", "neon-7.webp?v=3", "neon-6.webp?v=3"], "url": "https://batumi-neon-v2.vercel.app", "cat": "book", "logo": "assets/ic/neon.webp"}, {"name": "AL MARE Batumi", "c": "#00C2E0", "icon": "assets/covers/almare.jpg", "raw": true, "cat": "book", "s": "Жилой дом: платежи, заявки, голосования", "d": "Приложение жилого дома на 217 соседей: взносы и платежи, заявки в управляющую компанию, голосования, чат дома по темам и ИИ-консьерж Альма. Прототип городского слоя экосистемы — дом как отдельное Mini App.", "tags": ["Сервис дома", "ИИ-консьерж", "TMA"], "shots": ["almare-1.webp?v=3", "almare-2.webp?v=3", "almare-4.webp?v=3", "almare-5.webp?v=3", "almare-6.webp?v=3"], "url": "https://almare-batumi.vercel.app", "logo": "assets/ic/almare.webp"}, {"name": "AppHUB Link", "c": "#4DA3FF", "icon": "assets/covers/linkos.jpg", "raw": true, "cat": "sales", "s": "Визитка с работами, ценами и контактами за минуты", "d": "Конструктор визиток внутри Telegram: имя, работы, цены и контакты собираются в одну ссылку по короткой анкете. Есть темы оформления, редактор QR-кода и публикация за Stars. Собственный продукт студии. На экранах демо-визитки вымышленных людей и компаний.", "tags": ["Продукт студии", "Stars", "TMA"], "shots": ["link-1.webp", "link-2.webp", "link-3.webp", "link-4.webp", "link-5.webp"], "url": "https://apphub.studio/link/card.html?c=photo", "app": "https://t.me/Link_AppHub_Bot", "logo": "assets/ic/linkos.webp", "shotsEn": ["link-e1.webp", "link-e2.webp", "link-e3.webp", "link-e4.webp", "link-e5.webp"]}];
+  var PROJECTS = [{"name": "MyGift", "c": "#FF5C86", "icon": "assets/ic/mygift.webp", "raw": true, "cat": "sales", "s": "Вишлист в Telegram, по которому близкие знают, что подарить", "d": "Вы собираете желания и отправляете их друзьям коробкой, которая открывается прямо в чате. Друг нажимает «Я подарю это», и подарок занят для остальных, а вы об этом не узнаёте. Внутри ещё Тайный Санта, открытки с голосом и ёлка, которую наряжают в телефоне. Собственный продукт студии. На экранах вымышленные люди.", "tags": ["Продукт студии", "Вишлист", "TMA"], "shots": ["mygift-1.webp", "mygift-2.webp", "mygift-3.webp", "mygift-4.webp", "mygift-5.webp", "mygift-6.webp"], "url": "https://my-gift.app/#/w/demo-beauty", "app": "https://t.me/MyGift_App_Bot", "logo": "assets/ic/mygift.webp", "shotsEn": ["mygift-e1.webp", "mygift-e2.webp", "mygift-e3.webp", "mygift-e4.webp", "mygift-e5.webp", "mygift-e6.webp"], "reel": "assets/reels/mygift-ru.mp4", "reelEn": "assets/reels/mygift-en.mp4", "poster": "assets/reels/mygift-poster.webp"}, {"name": "AppHUB Event", "c": "#4AA8FF", "icon": "assets/ic/event.webp", "raw": true, "cat": "leisure", "s": "Форум целиком в телефоне гостя: программа, карта и новые знакомства", "d": "Гость открывает приложение и сразу видит, что идёт на сценах, где нужный стенд и какие встречи вечером в городе. Вместо бумажных визиток у каждого свой QR: отсканировали, и контакт остался у обоих. Проекты выходят на витрину, а гости голосуют. Сделано к форуму Blockchain Life 2026 в Дубае. На экранах вымышленные люди.", "tags": ["Мероприятия", "3D-карта", "TMA"], "shots": ["event-1.webp", "event-2.webp?v=4", "event-3.webp?v=4", "event-4.webp", "event-5.webp", "event-6.webp"], "url": "https://apphub-connect-bl26.vercel.app", "logo": "assets/ic/event.webp", "reel": "assets/reels/event-ru.mp4", "reelEn": "assets/reels/event-en.mp4", "poster": "assets/reels/event-poster.webp", "shotsEn": ["event-e1.webp", "event-e2.webp?v=4", "event-e3.webp?v=4", "event-e4.webp", "event-e5.webp", "event-e6.webp"], "clips": [1, 2]}, {"name": "PEONIA", "c": "#FF4F8B", "icon": "assets/covers/peonia.jpg", "raw": true, "cat": "sales", "s": "Цветочный магазин, где букет подбирают словами", "d": "«Маме, нежное, до $50» — и приложение сразу предлагает три букета из того, что есть сегодня. Свой букет из поштучных цветов, фото перед отправкой, курьер на карте и каждый 6-й букет в подарок. Флорист ведёт заказы в канбане — клиент сразу видит статус.", "tags": ["Цветы", "Букет словами", "Доставка за 60 мин"], "shots": ["peonia-1.webp?v=3", "peonia-4.webp?v=4", "peonia-3.webp?v=3", "peonia-2.webp?v=3", "peonia-5.webp?v=3", "peonia-6.webp?v=3"], "url": "https://peonia-batumi.vercel.app", "pos": "20%", "logo": "assets/ic/peonia.webp", "reel": "assets/reels/peonia-ru.mp4?v=3", "reelEn": "assets/reels/peonia-en.mp4?v=3", "poster": "assets/reels/peonia-poster.webp?v=3", "clips": [1]}, {"name": "ANZH Beauty", "reel": "assets/reels/anzh-ru.mp4?v=3", "reelEn": "assets/reels/anzh-en.mp4?v=3", "poster": "assets/reels/anzh-poster.webp?v=3", "c": "#12C088", "icon": "assets/covers/anzhtma.jpg", "raw": true, "s": "Кабинет косметолога: процедуры, запись, лояльность", "d": "Telegram Mini App косметолога Анжелики: каталог процедур с ценами, онлайн-запись с выбором времени и мастера, паспорт кожи, клуб лояльности с баллами, магазин домашнего ухода ANZH.store и AI-ассистент. Petrol-luxe — изумруд и золото на глубоком тёмном.", "tags": ["Beauty", "TMA", "Лояльность"], "shots": ["anzhtma-1.jpg", "anzhtma-2.jpg?v=3", "anzhtma-4.jpg", "anzhtma-5.jpg", "anzhtma-6.jpg", "anzhtma-7.jpg"], "url": "https://beauty-tma-prototype.vercel.app", "cat": "book", "logo": "assets/ic/anzhtma.webp"}, {"name": "KING Fit", "c": "#E3C58A", "icon": "assets/covers/kingfit.jpg", "raw": true, "cat": "book", "s": "Фитнес: ИИ-тренер ведёт план дня, тренировки и питание", "d": "Приложение для зала и тренера: ИИ-тренер собирает план дня, ведёт тренировку по подходам, считает питание и держит серию. Клиент возвращается, потому что видит свой прогресс каждый день.", "tags": ["Фитнес", "ИИ-тренер", "Удержание"], "shots": ["kingfit-n1.webp", "kingfit-n3.webp", "kingfit-n2.webp", "kingfit-n4.webp", "kingfit-n5.webp", "kingfit-n6.webp"], "url": "https://king-fit.vercel.app", "logo": "assets/ic/kingfit.webp", "reel": "assets/reels/kingfit-ru.mp4?v=2", "reelEn": "assets/reels/kingfit-en.mp4?v=2", "poster": "assets/reels/kingfit-poster.webp", "shotsEn": ["kingfit-e1.webp", "kingfit-e3.webp", "kingfit-e2.webp", "kingfit-e4.webp", "kingfit-e5.webp", "kingfit-e6.webp"]}, {"name": "Natal", "c": "#5FE3C0", "icon": "assets/ic/natal.webp", "raw": true, "cat": "leisure", "s": "Астропрогноз на каждый день, который отвечает на вопрос «а сегодня можно?»", "d": "Приложение смотрит, где стоят Луна и планеты, и простыми словами говорит, для чего удачен день. Напишите «подписать договор во вторник», и придёт ответ, а рядом даты получше. По дате рождения прогноз становится личным. Фоном живое небо: северное сияние, лёд и звёзды отвечают на касание.", "tags": ["Астропрогноз", "Подписка", "TMA"], "shots": ["natal-1.webp", "natal-2.webp", "natal-3.webp", "natal-4.webp", "natal-5.webp", "natal-6.webp"], "url": "https://nebo-slyshit.vercel.app", "logo": "assets/ic/natal.webp", "reel": "assets/reels/natal-ru.mp4", "reelEn": "assets/reels/natal-en.mp4", "poster": "assets/reels/natal-poster.webp", "shotsEn": ["natal-e1.webp", "natal-e2.webp", "natal-e3.webp", "natal-e4.webp", "natal-e5.webp", "natal-e6.webp"]}, {"name": "EPOCH", "c": "#FF6B9D", "icon": "assets/covers/epoch.jpg", "raw": true, "cat": "leisure", "s": "Ресторан: меню, бронь стола и выручка владельцу", "d": "Ресторан в Батуми: меню с фото и корзиной, бронь стола на плане зала с QR на входе, три языка. Плюс панель управления: KPI смены в реальном времени, выручка за день, неделю и месяц, заказы по залу, подтверждение броней и редактор меню на 319 блюд.", "tags": ["HoReCa", "Бронь", "Админка"], "shots": ["epoch-1.webp?v=3", "epoch-2.webp?v=3", "epoch-hall.webp", "epoch-5.webp?v=3", "epoch-3.webp?v=3", "epoch-8.webp?v=3"], "url": "https://epoch-client-lovat.vercel.app/?cur=usd", "logo": "assets/ic/epoch.webp", "reel": "assets/reels/epoch-ru.mp4?v=3", "reelEn": "assets/reels/epoch-en.mp4?v=3", "poster": "assets/reels/epoch-poster.webp?v=3"}, {"name": "Butyfly", "reel": "assets/reels/butyfly-ru.mp4?v=3", "reelEn": "assets/reels/butyfly-en.mp4?v=3", "poster": "assets/reels/butyfly-poster.webp?v=2", "c": "#00E0C7", "icon": "assets/covers/butyfly.jpg", "raw": true, "cat": "book", "s": "Клиника: прайс, запись к врачу, кабинет клиники", "d": "Клиника антивозрастной медицины: прайс на сотни позиций, запись с выбором врача и времени, 11 специалистов, результаты «до и после». Внутри — и приложение пациента, и кабинет клиники: выручка, средний чек, база пациентов с LTV, автоподтверждение записи.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["butyfly-1.webp", "butyfly-3.webp", "butyfly-5.webp", "butyfly-4.webp", "butyfly-7.webp", "butyfly-6.webp"], "url": "https://butyfly-v9k3.vercel.app", "logo": "assets/ic/butyfly.webp"}, {"name": "BabyLand", "c": "#FFB547", "icon": "assets/covers/babyland.jpg", "raw": true, "cat": "leisure", "s": "Детский праздник за три минуты", "d": "Детский праздник за три минуты: десятки программ и героев, банкетный стол и смета, которая пересчитывается на лету. Родитель собирает праздник сам и сразу видит цену.", "tags": ["Детям", "Конструктор", "Смета"], "shots": ["babyland-1.webp?v=3", "babyland-4.webp?v=3", "babyland-3.webp?v=3", "babyland-6.webp?v=3", "babyland-7.webp?v=3", "babyland-5.webp?v=3"], "url": "https://babyland-c3x7.vercel.app", "reel": "assets/reels/babyland-ru.mp4?v=3", "reelEn": "assets/reels/babyland-en.mp4?v=3", "poster": "assets/reels/babyland-poster.webp?v=3", "logo": "assets/ic/babyland.webp"}, {"name": "Hotelito", "c": "#8B6BFF", "icon": "assets/covers/hotelito.jpg", "raw": true, "cat": "leisure", "s": "Загородный гостевой дом: бронь, визы, загрузка", "d": "Загородный гостевой дом с ретро-атмосферой: номера и А-фреймы у воды, бани и чаны, визы гостей и история места. В хозяйской панели — заявки на визу, календарь занятости объектов, задачи команды и прайс.", "tags": ["Отель", "Бронь", "Админка"], "shots": ["hotelito-1.webp", "hotelito-3.webp", "hotelito-5.webp", "hotelito-8.webp", "hotelito-6.webp", "hotelito-2.webp"], "url": "https://hotelito-r4w8.vercel.app", "reel": "assets/reels/hotelito-ru.mp4?v=2", "reelEn": "assets/reels/hotelito-en.mp4?v=2", "poster": "assets/reels/hotelito-poster.webp", "logo": "assets/ic/hotelito.webp"}, {"name": "Furniturum", "c": "#FF6347", "icon": "assets/covers/furniturum.jpg", "raw": true, "cat": "sales", "s": "Мебель: своя кухня в комнате до замера", "d": "Мебельный центр: соберите кухню и увидьте её в своей комнате по фотографии. Магазин материалов, корзина, услуги собственного цеха. В админке — воронка заявок по этапам, очередь цеха раскроя и каталог с фото и ценами с выгрузкой с сайта.", "tags": ["Ритейл", "Конфигуратор", "Заявки"], "shots": ["furniturum-1.webp", "furniturum-4.webp", "furniturum-7.webp", "furniturum-8.webp", "furniturum-3.webp", "furniturum-5.webp"], "url": "https://furniturum-m5t1.vercel.app", "logo": "assets/ic/furniturum.webp"}, {"name": "Paratravel Club", "c": "#38BDF8", "icon": "assets/covers/paratravel.jpg", "raw": true, "cat": "leisure", "s": "Тур за четыре вопроса вместо переписки", "d": "Клуб путешествий: подбор тура за четыре вопроса, горящие направления, консьерж-сервис, бонусный счёт и уровни с кэшбэком, чек-лист поездки. В админке — ИИ-сводка по бизнесу, воронка сделок, задачи и календарь вылетов.", "tags": ["Туризм", "Лояльность", "ИИ"], "shots": ["paratravel-1.webp", "paratravel-quiz.webp", "paratravel-match.webp", "paratravel-5.webp", "paratravel-6.webp", "paratravel-7.webp"], "url": "https://paratravel-club.vercel.app", "logo": "assets/ic/paratravel.webp"}, {"name": "Dr. Hilling", "c": "#2E6BE6", "icon": "assets/covers/drhilling.jpg", "raw": true, "s": "Медцентр: онлайн-запись к врачу, 16 направлений", "d": "Приложение медцентра «Dr. Hilling»: онлайн-запись к врачу за минуту, 16 направлений с ценами, каталог из 25 врачей, детальные экраны направлений, личный кабинет пациента с медкартой и баллами, маскот «Хилли». Светлое navy + gold liquid glass.", "tags": ["Медицина", "Запись", "TMA"], "shots": ["drhilling-1.jpg", "drhilling-2.jpg", "drhilling-doctor.webp", "drhilling-confirm.webp", "drhilling-7.jpg", "drhilling-6.jpg"], "url": "https://drhilling-q2n6.vercel.app", "cat": "book", "logo": "assets/ic/drhilling.webp"}, {"name": "Dine", "c": "#9fdc3f", "icon": "assets/covers/dine.jpg", "raw": true, "s": "Лояльность ресторана: меню, баллы, лиги гостей", "d": "Ресторанная система лояльности в Telegram: меню и заказ, баллы за визиты, лиги гостей (бронза → золото), награды и купоны. Гость возвращается — ресторан растит средний чек.", "tags": ["HoReCa", "Лояльность", "TMA"], "shots": ["dine-n1.webp", "dine-n2.webp?v=3", "dine-n4.webp?v=3", "dine-n5.webp", "dine-n6.webp", "dine-n3.webp?v=3"], "url": "https://dine-gilt-omega.vercel.app", "cat": "leisure", "logo": "assets/ic/dine.webp", "shotsEn": ["dine-e1.webp", "dine-e2.webp?v=3", "dine-e4.webp?v=3", "dine-e5.webp", "dine-e6.webp", "dine-e3.webp?v=3"]}, {"name": "Alliance Centropolis", "c": "#5B7CFF", "icon": "assets/covers/alliance.jpg", "raw": true, "cat": "sales", "s": "Презентация ЖК, которую пересылают в чат", "d": "Презентация жилого комплекса: форматы квартир, 3D-планировка с доходностью, инфраструктура, ход стройки, инвест-условия и заявка на просмотр. Двуязычная версия — русская и английская.", "tags": ["Недвижимость", "Инвестиции", "2 языка"], "shots": ["alliance-1.webp", "alliance-2.webp", "alliance-6.webp", "alliance-4.webp", "alliance-5.webp"], "url": "https://masteroch.github.io/alliance-centropolis/?v=5", "logo": "assets/ic/alliance.webp"}, {"name": "Batumi Neon", "c": "#FF006E", "icon": "assets/covers/neon.jpg", "raw": true, "s": "CarRent: премиум-аренда авто с неон-витриной", "d": "Аренда авто в Батуми: неоновая витрина с Porsche-вайбом, перки Street King, бронь с таймером обратного отсчёта. Дорогой продукт — дорогая подача.", "tags": ["Авто", "Аренда", "Premium"], "shots": ["neon-1.webp?v=3", "neon-2.webp?v=3", "neon-3.webp?v=3", "neon-4.webp?v=3", "neon-7.webp?v=3", "neon-6.webp?v=3"], "url": "https://batumi-neon-v2.vercel.app", "cat": "book", "logo": "assets/ic/neon.webp"}, {"name": "AL MARE Batumi", "c": "#00C2E0", "icon": "assets/covers/almare.jpg", "raw": true, "cat": "book", "s": "Жилой дом: платежи, заявки, голосования", "d": "Приложение жилого дома на 217 соседей: взносы и платежи, заявки в управляющую компанию, голосования, чат дома по темам и ИИ-консьерж Альма. Прототип городского слоя экосистемы — дом как отдельное Mini App.", "tags": ["Сервис дома", "ИИ-консьерж", "TMA"], "shots": ["almare-1.webp?v=3", "almare-2.webp?v=3", "almare-4.webp?v=3", "almare-5.webp?v=3", "almare-6.webp?v=3"], "url": "https://almare-batumi.vercel.app", "logo": "assets/ic/almare.webp"}, {"name": "AppHUB Link", "c": "#4DA3FF", "icon": "assets/covers/linkos.jpg", "raw": true, "cat": "sales", "s": "Визитка с работами, ценами и контактами за минуты", "d": "Конструктор визиток внутри Telegram: имя, работы, цены и контакты собираются в одну ссылку по короткой анкете. Есть темы оформления, редактор QR-кода и публикация за Stars. Собственный продукт студии. На экранах демо-визитки вымышленных людей и компаний.", "tags": ["Продукт студии", "Stars", "TMA"], "shots": ["link-1.webp", "link-2.webp", "link-3.webp", "link-4.webp", "link-5.webp"], "url": "https://apphub.studio/link/card.html?c=photo", "app": "https://t.me/Link_AppHub_Bot", "logo": "assets/ic/linkos.webp", "shotsEn": ["link-e1.webp", "link-e2.webp", "link-e3.webp", "link-e4.webp", "link-e5.webp"]}];
   /* что происходит на экране: подпись меняется вместе с кадром истории. Порядок = PROJECTS[].shots */
   var CAPS = {
     "MyGift": [["Вишлист упаковывают в коробку: цвет, лента, пара слов голосом", "The wishlist gets wrapped: box colour, ribbon, a few words by voice"], ["Желания с фото и ценой, их видят только свои", "Wishes with a photo and a price, seen by your people only"], ["Друг занял подарок, остальные уже не повторятся", "A friend took the gift, so nobody buys it twice"], ["Тайный Санта: барабан остановился на том, кому дарить", "Secret Santa: the drum stopped on the person to give to"], ["Ёлку наряжают пальцем, зажигают и отправляют в чат", "Trim the tree with a finger, light it up and send it to a chat"], ["Семья, друзья и коллеги, у каждой группы свой круг", "Family, friends and colleagues, each group has its own circle"]],
     "AppHUB Event": [["Видно, что идёт на сценах прямо сейчас", "See what’s on stage right now"], ["Площадка в 3D: сцены, стенды и где вы стоите", "The venue in 3D: stages, stands and where you are"], ["Город с вечерними встречами и отелями рядом", "The city with evening meetups and hotels nearby"], ["У каждого гостя своя визитка", "Every guest has a card of their own"], ["Один QR, и контакт остаётся у обоих", "One QR, and both people keep the contact"], ["Проекты выходят на витрину, гости голосуют", "Projects take the stage, guests vote"]],
     "Natal": [["Живое небо встречает с первой секунды", "A living sky greets you from the first second"], ["Одна оценка дня и короткое «почему»", "One score for the day and a short “why”"], ["Спросите про дело, и придёт ответ с датой", "Ask about your plan and get an answer with a date"], ["Календарь находит дни для сделок и поездок", "The calendar finds days for deals and trips"], ["Весь год на одном экране", "The whole year on one screen"], ["Дата рождения делает прогноз личным", "A birth date makes the forecast personal"]],
-    "PEONIA": [["Витрина показывает букеты, которые есть сегодня", "The storefront shows bouquets available today"], ["Покупатель пишет повод и бюджет, флорист предлагает три букета", "The buyer names the occasion and budget, the florist offers three bouquets"], ["Размер, открытка и ваза меняют цену сразу", "Size, card and vase update the price right away"], ["Свой букет собирают по одному цветку", "A custom bouquet is built flower by flower"], ["После оплаты видно, где курьер", "After payment the courier is on the map"], ["Флорист видит, какой заказ делать первым", "The florist sees which order comes first"]],
+    "PEONIA": [["Витрина показывает букеты, которые есть сегодня", "The storefront shows bouquets available today"], ["Свой букет собирается по цветку, цена видна сразу", "A custom bouquet comes together flower by flower, with the price in view"], ["Покупатель пишет повод и бюджет, флорист предлагает три букета", "The buyer names the occasion and budget, the florist offers three bouquets"], ["Размер, открытка и ваза меняют цену сразу", "Size, card and vase update the price right away"], ["После оплаты видно, где курьер", "After payment the courier is on the map"], ["Флорист видит, какой заказ делать первым", "The florist sees which order comes first"]],
     "ANZH Beauty": [["Клиентка сразу видит мастера, опыт и работы", "The client sees the specialist, the experience and the work"], ["Процедуры с ценой и длительностью", "Treatments with prices and duration"], ["Свободное время выбирают без переписки", "A free slot is picked without messaging"], ["Запись подтверждена, подготовка расписана", "The booking is confirmed, the prep is spelled out"], ["В кабинете баллы, история и ближайший визит", "Points, history and the next visit in one place"], ["Домашний уход можно купить после процедуры", "Home care products to buy after the treatment"]],
     "KING Fit": [["План дня и одна кнопка: начать тренировку", "The daily plan and one button: start the workout"], ["Приложение подсказывает вес и блины на гриф", "The app suggests the weight and the plates to load"], ["Вся тренировка расписана по подходам", "The whole workout is laid out set by set"], ["Еда считается по фото или тексту", "Food is counted from a photo or a line of text"], ["Вес и замеры складываются в понятный график", "Weight and measurements add up to a clear chart"], ["Рядом ИИ, живой тренер и друзья", "AI, a human coach and friends are all here"]],
     "EPOCH": [["Гость открывает меню или бронирует стол", "Guests open the menu or book a table"], ["Меню с фото и ценами", "The menu with photos and prices"], ["Стол выбирают на плане зала", "The table is picked on the floor plan"], ["Банкет и праздник собирают в приложении", "Banquets and parties are planned in the app"], ["Заказ, чаевые и промокод на одном экране", "The order, tips and promo code on one screen"], ["Владелец видит выручку и брони за сегодня", "The owner sees today’s revenue and bookings"]],
@@ -4482,6 +4566,8 @@ main li,main p{text-wrap:pretty}
     if(p.raw || !promo) return 'assets/cases/' + f;
     return (LANG === 'en' ? 'assets/cases/p-en-' : 'assets/cases/p-') + f;
   }
+  /* экран, который живёт: рядом с картинкой лежит короткий ролик того же экрана, его первый кадр и есть картинка */
+  function clipOf(p, i){ return p.clips && p.clips.indexOf(i) >= 0 ? 'assets/cases/' + shotsOf(p)[i].replace(/\.webp.*$/, '.mp4?v=4') : ''; }
   function escAttr(s){ return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   function setFilter(f, anim){
     curF = f;
@@ -4540,7 +4626,7 @@ main li,main p{text-wrap:pretty}
     })();
 
     /* ---------------- история ---------------- */
-    var sv = null, cube = null, faceA = null, curK = -1, shotI = 0, shotT = 0, lastNow = 0, playing = true, raf = 0, turning = false, svOpen = false, vid = null;
+    var clp = null, sv = null, cube = null, faceA = null, curK = -1, shotI = 0, shotT = 0, lastNow = 0, playing = true, raf = 0, turning = false, svOpen = false, vid = null;
     var SHOT = 3400; /* подпись успевают прочитать */
     var ease = function(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
     var tw = function(ms, step, done){
@@ -4571,8 +4657,12 @@ main li,main p{text-wrap:pretty}
     var show = function(f, i){
       var imgs = f.querySelectorAll('.sv-phone img'), bars = f.querySelectorAll('.sv-bars b'), j, k = i - f.__v, cp = f.querySelector('.sv-cap b'), tx = k < 0 ? f.__h : capOf(f.__p, k) || f.__h;
       if(k >= 0) grab(f);
+      /* живой экран: ролик ложится ровно поверх своей картинки, полоска идёт по его длине */
+      if(clp){ clp.pause(); if(clp.parentNode) clp.parentNode.removeChild(clp); clp = null; }
+      var cu = k >= 0 && f === faceA && !reduced && !(navigator.connection && navigator.connection.saveData) && clipOf(f.__p, k);
+      if(cu){ clp = document.createElement('video'); clp.className = 'sv-clip'; clp.muted = clp.defaultMuted = clp.playsInline = true; clp.setAttribute('muted', ''); clp.setAttribute('playsinline', ''); clp.setAttribute('aria-hidden', 'true'); clp.preload = 'auto'; clp.addEventListener('timeupdate', function(){ if(this.currentTime > .03) this.classList.add('in'); }); clp.src = cu; f.querySelector('.sv-scr').appendChild(clp); var cr = clp.play(); if(cr && cr.catch) cr.catch(function(){}); }
       for(j = 0; j < imgs.length; j++){ imgs[j].classList.toggle('on', j === k); imgs[j].classList.remove('kb'); }
-      if(imgs[k] && !reduced){ void imgs[k].offsetWidth; imgs[k].classList.add('kb'); }
+      if(imgs[k] && !reduced && !cu){ void imgs[k].offsetWidth; imgs[k].classList.add('kb'); }
       if(cp.textContent !== tx){ cp.textContent = tx; if(!reduced){ cp.classList.remove('in'); void cp.offsetWidth; cp.classList.add('in'); } }
       for(j = 0; j < bars.length; j++) bars[j].style.width = j < i ? '100%' : '0';
     };
@@ -4585,6 +4675,7 @@ main li,main p{text-wrap:pretty}
       raf = 0; if(!svOpen) return;
       var bars = faceA.querySelectorAll('.sv-bars b');
       if(vid){ if(vid.duration && bars[0]) bars[0].style.width = (vid.currentTime / vid.duration * 100).toFixed(2) + '%'; }
+      else if(clp && clp.currentTime > 0 && clp.duration){ if(bars[shotI]) bars[shotI].style.width = (clp.currentTime / clp.duration * 100).toFixed(2) + '%'; if(clp.ended && playing && !turning) step(1); }
       else if(playing && !reduced && !turning){
         shotT += lastNow ? Math.min(100, now - lastNow) : 0;
         var q = Math.min(1, shotT / SHOT); if(bars[shotI]) bars[shotI].style.width = (q * 100).toFixed(2) + '%';
@@ -4645,10 +4736,10 @@ main li,main p{text-wrap:pretty}
       var x0 = 0, y0 = 0, t0 = 0, down = false;
       sv.addEventListener('pointerdown', function(e){
         if(e.target.closest('a,button')) return;
-        down = true; x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); playing = false; if(vid) vid.pause();
+        down = true; x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); playing = false; if(vid || clp) (vid || clp).pause();
       });
       sv.addEventListener('pointerup', function(e){
-        if(!down) return; down = false; playing = true; if(vid && !turning){ var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); }
+        if(!down) return; down = false; playing = true; if((vid || clp) && !turning){ var pr = (vid || clp).play(); if(pr && pr.catch) pr.catch(function(){}); }
         var dx = e.clientX - x0, dy = e.clientY - y0, dt = Date.now() - t0;
         if(dy > 90 && Math.abs(dy) > Math.abs(dx)){ closeStory(); return; }
         if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)){ goProject(dx < 0 ? 1 : -1); return; }
@@ -4657,7 +4748,7 @@ main li,main p{text-wrap:pretty}
           step(tap.classList.contains('l') ? -1 : 1);
         }
       });
-      sv.addEventListener('pointercancel', function(){ down = false; playing = true; });
+      sv.addEventListener('pointercancel', function(){ down = false; playing = true; if(clp && !vid){ var pr = clp.play(); if(pr && pr.catch) pr.catch(function(){}); } });
       document.addEventListener('keydown', function(e){
         if(!svOpen || document.querySelector('#projBack.open,#askBack.open,#lb.open')) return;
         if(e.key === 'Escape') closeStory(); else if(e.key === 'ArrowRight') step(1); else if(e.key === 'ArrowLeft') step(-1);
@@ -4670,7 +4761,7 @@ main li,main p{text-wrap:pretty}
       return lite ? r.replace('.mp4', '-m.mp4') : r; }
     function posterOf(p){ return p.poster && LANG === 'en' ? p.poster.replace('-poster.webp', '-poster-en.webp') : p.poster; }
     /* поверх истории открыт лист проекта — ролик ждёт; закрыли — идёт дальше */
-    svHold = function(on){ if(!svOpen) return; playing = !on; if(vid){ if(on) vid.pause(); else { var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){}); } } };
+    svHold = function(on){ if(!svOpen) return; playing = !on; if(vid || clp){ if(on) (vid || clp).pause(); else { var pr = (vid || clp).play(); if(pr && pr.catch) pr.catch(function(){}); } } };
     svClose = function(){ closeStory(); };
     var openStory = function(k){
       ensure();
@@ -4686,6 +4777,7 @@ main li,main p{text-wrap:pretty}
       if(!sv) return;
       svOpen = false; sv.classList.remove('open'); lockScroll(false);
       if(vid){ vid.pause(); vid = null; }
+      if(clp){ clp.pause(); clp = null; }
       if(raf){ cancelAnimationFrame(raf); raf = 0; }
       cube.innerHTML = '';
     };
@@ -5580,6 +5672,26 @@ main li,main p{text-wrap:pretty}
       v.src = 'assets/splash/' + keyOf(i) + '.mp4' + SPV; h.el.querySelector('.dk-s').insertBefore(v, h.el.querySelector('.dk-v'));
       reel.push(h); if(reel.length > 3){ var o = reel.shift(); if(o.v){ o.v.pause(); o.v.removeAttribute('src'); o.v.load(); o.v.parentNode.removeChild(o.v); } o.v = null; o.lv = false; }
     }
+    /* живой экран внутри телефона: грузим, пока показан предыдущий, играем один раз и до конца, потом листаем дальше. Телефон уехал — ролики сняты */
+    function clipMk(h, p, i){
+      var u = !reduced && !saver && clipOf(p, i); if(!u) return null;
+      var v = document.createElement('video'), c = { v: v, i: i, go: false, end: false }; v.className = 'dk-clip'; v.muted = v.defaultMuted = v.playsInline = true;
+      ['muted', 'playsinline', 'disablepictureinpicture', 'disableremoteplayback'].forEach(function(a){ v.setAttribute(a, ''); }); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.preload = 'auto';
+      v.addEventListener('timeupdate', function(){ if(v.currentTime > .03) v.classList.add('in'); }); v.addEventListener('ended', function(){ c.end = true; }); v.addEventListener('error', function(){ c.end = true; });
+      v.src = u; h.el.querySelector('.dk-v').appendChild(v); return c;
+    }
+    function clipCut(c){ if(!c) return null; clearTimeout(c.t); c.v.pause(); if(c.v.parentNode) c.v.parentNode.removeChild(c.v); c.v.removeAttribute('src'); c.v.load(); return null; }
+    /* правда, пока ролик текущего экрана не доиграл */
+    function clips(h, p, n){
+      if(h.n && h.n.i === h.shot){ clipCut(h.c); h.c = h.n; h.n = null; }
+      if(h.c && h.c.i !== h.shot) h.c = clipCut(h.c);
+      if(!h.c && h.seen !== h.shot){ h.seen = -1; h.c = clipMk(h, p, h.shot); if(!h.c) h.seen = h.shot; }
+      var c = h.c, nx = (h.shot + 1) % n;
+      if(!h.n && (!c || c.end || c.v.currentTime > 2)) h.n = clipMk(h, p, nx);
+      if(!c) return false;
+      if(!c.end){ if(!c.go){ c.go = true; var r = c.v.play(); if(r) r.catch(function(){}); /* сеть не успела — экран живёт как обычная картинка */ c.t = setTimeout(function(){ if(!c.v.currentTime) c.end = true; }, 6000); } return true; }
+      h.c = clipCut(c); h.seen = h.shot; cycT = 1; return false;
+    }
     var lastIn = Date.now(), tourAt = 0, over = false, shown = 0;
     ['scroll', 'pointermove', 'pointerdown', 'touchmove', 'wheel', 'keydown'].forEach(function(n){ window.addEventListener(n, function(){ lastIn = Date.now(); }, { passive: true }); });
     var mine = function(){ tourAt = Date.now() + 14000; shown = 0; };
@@ -5591,6 +5703,10 @@ main li,main p{text-wrap:pretty}
       for(var k = 0; k < list.length; k++){
         var h = ph[list[k]], on = h.on === 1 && Math.abs(h.d) < 2.2; if(!on && !h.w) continue;
         if(on && Math.abs(h.d) < .5 && !h.lv && !nap && !fed && !saver && !pos.live && !drag){ fed = true; live(list[k]); }
+        if(h.c || h.n){
+          if(Math.abs(h.d) > .5 || !on){ h.c = clipCut(h.c); h.n = clipCut(h.n); h.seen = -1; }
+          else if(h.c && h.c.go && !h.c.end){ var go2 = !nap && h.el.classList.contains('open'), pc; if(go2 && h.c.v.paused){ pc = h.c.v.play(); if(pc) pc.catch(function(){}); } else if(!go2 && !h.c.v.paused) h.c.v.pause(); }
+        }
         h.w = on; h.el.classList.toggle('fl', on && Math.abs(h.d) < .5 && !nap && !drag); /* в глубине телефоны стоят: движется только тот, что на свету */ if(h.v){ var go1 = on && Math.abs(h.d) < .5 && !nap && !(h.el.classList.contains('open') && h.op && Date.now() - h.op > 700); if(go1 && h.v.paused){ var pr = h.v.play(); if(pr) pr.catch(function(){}); } else if(!go1 && !h.v.paused) h.v.pause(); }
       }
       return nap;
@@ -5682,6 +5798,7 @@ main li,main p{text-wrap:pretty}
     var cycT = 0;
     setInterval(function(){
       if(breathe() || drag || flyEl || pos.live || box.classList.contains('cold')) return;
+      var hc = ph[cur], pn = Math.min(5, PROJECTS[cur].shots.length); if(PROJECTS[cur].clips && !hc.busy && hc.el.classList.contains('open') && clips(hc, PROJECTS[cur], pn)) return;
       if(++cycT < 3) return; cycT = 0;
       /* три экрана показаны — карусель сама едет к следующей работе. Коснулись, навели курсор — ждёт */
       if(++shown > 3 && Date.now() > tourAt && !over && list.length > 1 && !box.querySelector(':focus-visible')){ hop(1); return; }
@@ -5690,7 +5807,7 @@ main li,main p{text-wrap:pretty}
       b.onload = function(){
         b.classList.remove('mv'); a.classList.remove('mv'); b.style.transition = 'none'; b.style.transform = 'translateX(100%)'; b.style.zIndex = '2'; a.style.zIndex = '1'; b.classList.add('rdy'); void b.offsetWidth; b.style.transition = '';
         a.classList.add('mv'); b.classList.add('mv'); a.style.transform = 'translateX(-28%)'; b.style.transform = 'none';
-        setTimeout(function(){ a.classList.remove('rdy', 'mv'); a.style.transform = ''; b.classList.remove('mv'); h.a = b; h.b = a; h.shot = nx; h.busy = false; }, 560);
+        setTimeout(function(){ a.classList.remove('rdy', 'mv'); a.style.transform = ''; b.classList.remove('mv'); h.a = b; h.b = a; h.shot = nx; h.busy = false; if(p.clips && ph[cur] === h && !drag && !pos.live) clips(h, p, n); }, 560);
       };
       b.onerror = function(){ h.busy = false; h.shot = nx; };
       b.src = src(p, nx);
@@ -7064,7 +7181,7 @@ main li,main p{text-wrap:pretty}
       if(window.RochMine && window.RochMine.open){ if(lib !== 2){ lib = 2; hook(); wake(); } if(fn) fn(); return; }
       if(fn) wait.push(fn); if(lib) return; lib = 1;
       ['mine-app', 'mine'].forEach(function(f, i){
-        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=14'; sc.async = false; /* по порядку: сначала экраны, потом записка */
+        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=15'; sc.async = false; /* по порядку: сначала экраны, потом записка */
         if(i) sc.onload = function(){ if(!window.RochMine || !window.RochMine.open) return; need(); wait.splice(0).forEach(function(g){ g(); }); };
         sc.onerror = function(){ lib = 0; bare(); var w = wait.splice(0).some(function(g){ return g.own; }); sf.classList.remove('busy'); if(w) askMine(si.value.trim(), si.value.trim() ? '' : set[0].w); }; /* сеть упала — кнопка всё равно ведёт к разговору */
         document.head.appendChild(sc);
@@ -7080,6 +7197,12 @@ main li,main p{text-wrap:pretty}
       ahead();
     }
     function ahead(){ var M = window.RochMine, n = set[(Math.max(0, cur) + 1) % set.length]; if(M && M.pre && n && VIEW.mode === 'idea') M.pre(M.find(n.w), LANG === 'en'); }
+    /* Новый год: снег, сугробы и шар — отдельным файлом и только до 14 января */
+    if(OFFERS.proto.was){ var nyGo = function(){ if(!OFFERS.proto.was) return;
+      window.RochNYDeps = { rest: REST, reduced: reduced, need: need, track: track, en: function(){ return LANG === 'en'; } };
+      nyEnd = function(){ if(window.RochNY) window.RochNY.off(); };
+      var sc = document.createElement('script'); sc.src = 'assets/js/ny.js?v=1'; document.head.appendChild(sc); };
+      if(document.readyState === 'complete') setTimeout(nyGo, 700); else window.addEventListener('load', function(){ setTimeout(nyGo, 700); }); }
     /* «Три дня»: файл едет, когда до сцены остаётся полтора экрана; не доехал — возвращаются карточки */
     (function(){
       var dz = byId('days'), H = document.documentElement; if(!dz || reduced || !('IntersectionObserver' in window)) return; H.classList.add('days-on');
@@ -7160,7 +7283,8 @@ main li,main p{text-wrap:pretty}
     f2t: { idea: ['3\u00a0рабочих дня', '3\u00a0business days'], product: ['3\u00a0правки', '3\u00a0fixes'] },
     f2d: { idea: ['прототип с\u00a0правками', 'prototype with edits'], product: ['по\u00a0приоритету', 'in order of priority'] },
     f3t: { idea: ['{proto}', '{proto}'], product: ['{review}', '{review}'] },
-    f3d: { idea: ['вся цена', 'total price'], product: ['вся цена', 'total price'] },
+    f3d: { idea: ['вся цена', 'total price'], product: ['вся цена', 'total price'], ny: ['по\u00a013\u00a0января', 'through Jan\u00a013'] },
+    nyB: { idea: ['Воплотить мечту · {proto}', 'Bring it to life · {proto}'] },
     cta0: { idea: ['Заказать прототип · {proto}', 'Order a prototype · {proto}'], product: ['Заказать разбор · {review}', 'Request a review · {review}'] },
     cta: { idea: ['Обсудить прототип · {proto}', 'Discuss a prototype · {proto}'], product: ['Заказать разбор · {review}', 'Request a review · {review}'] },
     cta2: { idea: ['Смотреть демо', 'Explore demos'], product: ['Смотреть примеры', 'See examples'] },
@@ -7248,7 +7372,7 @@ main li,main p{text-wrap:pretty}
     renderOffers();
     renderHero(move);
     Array.prototype.forEach.call(document.querySelectorAll('[data-md]'), function(el){
-      var d = MD[el.getAttribute('data-md')], box = el.querySelector('.mqi') || el, v = d ? nb(L10(d[VIEW.mode])) : ''; if(!d || box.textContent === v) return;
+      var d = MD[el.getAttribute('data-md')], box = el.querySelector('.mqi') || el, v = d ? nb(L10(d.ny && OFFERS.proto.was && VIEW.mode === 'idea' ? d.ny : d[VIEW.mode] || d.idea)) : ''; if(!d || box.textContent === v) return;
       box.textContent = v;
       if(move){ el.classList.remove('md-in'); void el.offsetWidth; el.classList.add('md-in'); }
     });
@@ -7257,6 +7381,7 @@ main li,main p{text-wrap:pretty}
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-only]'), function(el){ el.hidden = el.getAttribute('data-only') !== VIEW.mode; });
     Array.prototype.forEach.call(document.querySelectorAll('[data-ai]'), function(a){ a.setAttribute('href', product ? '/rochai' : '/rochai?intake=idea'); });
+    if(byId('ny')) byId('ny').hidden = !OFFERS.proto.was || product;
     onSvc('.rung[data-svc]', 'here');
     WS.forEach(function(o){ if(!o.h.__md || o.k === LANG) return; o.k = LANG; o.words = wsBuild(o.h); if(!o.played) wsHide(o.words); });
     setHead('how', HOW_H[VIEW.mode], move); setHead('fin', FIN_H[VIEW.mode], move);
@@ -7270,6 +7395,12 @@ main li,main p{text-wrap:pretty}
     if(shelfLines) shelfLines();
     refreshAsk(); setupBtnMarquee(); fitHero();
   }
+  /* полночь 14 января: цена, блок, снег и сугробы уходят даже с открытой страницы */
+  (function nyClock(){
+    if(!OFFERS.proto.was) return; var t = 0;
+    function tick(){ clearTimeout(t); if(nyOn()){ t = setTimeout(tick, Math.min(NYE - Date.now() + 50, 36e5)); return; } document.removeEventListener('visibilitychange', tick); nyPrice(false); if(nyEnd) nyEnd(); WS.forEach(function(o){ o.k = ''; }); renderMode(); var go = document.querySelector('.dy-go span'); if(go && window.RochDaysDeps) go.textContent = window.RochDaysDeps.cta(); var b = byId('ny'); if(b) b.parentNode.removeChild(b); }
+    document.addEventListener('visibilitychange', tick); tick();
+  })();
   function setMode(mode, user){
     if(mode !== 'idea' && mode !== 'product') return;
     if(mode === VIEW.mode && user) return;

@@ -29,6 +29,7 @@ const EXTRA = { 'От идеи до прототипа за 24 часа.': HERO.
 const money = n => '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const P = k => { const a = k.split('.'), o = OFFERS[a[0]]; if (k === 'rest') return money(OFFERS.proto.sum - OFFERS.review.sum); if (k === 'minus') return '−' + money(OFFERS.review.sum);
   if (a[1] === 'half') return money(o.sum / 2);
+  if (a[1] === 'was') return money(o.sum); // новогодняя цена ложится скриптом, в разметке стоит обычная
   if (a[1] && a[1] !== 'sum') return o[a[1]][1].replace(/(\d) /g, '$1\u00a0'); return (o.from && !a[1] ? 'from\u00a0' : '') + money(o.sum); };
 const tpl = s => s.replace(/\{([a-z.]+)\}/g, (_, k) => P(k));
 
