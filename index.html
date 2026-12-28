@@ -2004,6 +2004,7 @@ html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 /* то место на экране, которое отвечает записке или вопросу */
 .mh-sp{position:absolute;border-radius:calc(var(--pw)*.07);opacity:0;transform:scale(1.25);transition:opacity var(--m-m) var(--ease),transform var(--m-l) var(--spring);
   box-shadow:0 0 0 max(1.5px,calc(var(--pw)*.012)) var(--lime),0 0 0 calc(var(--pw)*.012 + 2.5px) rgba(6,12,6,.5),0 0 calc(var(--pw)*.13) calc(var(--pw)*.02) rgba(212,255,79,.75)}
+.mh-p .mh-tg{opacity:0;transition:opacity var(--m-s) var(--ease)}.mh-p.in:not(.out) .mh-tg{opacity:1}.mh-p.out .mh-tg{transition-duration:.08s}
 .mh-p.in .mh-sp{opacity:1;transform:none;transition-delay:.15s}
 .mh-tg{flex-wrap:nowrap}.mh-tg span{display:block}.mh-tg small{display:block;margin-top:2px;font-size:.86em;font-weight:600;letter-spacing:var(--tr-t);color:rgba(255,255,255,.74)}.mh-tg::before{align-self:flex-start;margin-top:.3em}
 /* «Ваша идея?»: чистая записка и место под телефон. Человек пишет своё, и оно выходит из-за головы приложением — assets/js/mine.js */
@@ -2034,6 +2035,7 @@ html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 @media (max-width:1023.98px){
   .bz-hero{display:flex;flex-direction:column;padding-top:calc(var(--hw)*.572 - 17px)}
   .bz-hero .hr-id b,.bz-hero .hr-id span:not(.hr-x){display:block}.bz-hero .hr-id b::after{content:none}
+  .bz-hero .hr-id,.bz-hero h1{pointer-events:none} /* телефон спускается рядом со строками, и нажать можно на весь */
   .bz-hero > *{flex:none}
   .mh-halo{opacity:calc(.5 + var(--fl,0)*.26)}
   
@@ -2208,7 +2210,7 @@ h2:has(.grad){color:rgba(236,238,241,.5)}
     mask-image:linear-gradient(#000 44%,rgba(0,0,0,.62) 53%,rgba(0,0,0,.14) 63%,transparent 71%),radial-gradient(74% 44% at 10% 70%,transparent 44%,#000 100%);mask-composite:intersect}
 }
 /* портрет ставит скрипт: сдвиг через transform не двигает вёрстку при загрузке */
-.mh-me{left:0;top:0;transform:translate(var(--ix,0px),var(--iy,0px))}
+.mh-me{left:0;top:0;transform-origin:0 0;transform:translate(var(--ix,0px),var(--iy,0px)) scale(var(--is,1))}
 
 /* место под приложение человека: настоящий корпус, на экране рисуется каркас, искра — его идея */
 .mh-ph.em{display:block;border:0;background:#0A0B0C;box-shadow:0 0 0 calc(var(--pw)*.024) #050607,0 0 0 calc(var(--pw)*.024 + 1.6px) #B9BDC3,calc(var(--pw)*.03) 0 0 calc(var(--pw)*.024 + 1px) #6A6D73,calc(var(--pw)*.036) 0 0 calc(var(--pw)*.024 + 1px) #24262A,0 34px 50px -14px rgba(0,0,0,.9)}
@@ -7039,8 +7041,15 @@ html.ny-on #slotA .p-time{margin-top:4px}
     function near(i){ var s = set[(i + set.length) % set.length]; [s.n, s.g, s.p].forEach(function(e){ if(e) Array.prototype.forEach.call(e.querySelectorAll('img[data-s]'), function(m){ m.decoding = 'async'; m.src = m.getAttribute('data-s'); m.removeAttribute('data-s'); }); }); }
     /* телефон боком: места по высоте мало, поэтому сцена стоит справа, как на ноутбуке */
     var LAND = window.matchMedia('(orientation:landscape) and (max-height:500px) and (min-width:600px)');
+    /* строки имени и заголовка: где кончается каждая. Считаем по вёрстке, без сдвигов от анимаций */
+    function rows(hero, l, t){
+      var o = [], add = function(e, right){ var x = 0, y = 0, n = e; while(n && n !== hero){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } o.push([(right || x + e.offsetWidth) - l, y - t + e.offsetHeight * .1, y - t + e.offsetHeight]); }, q = document.createRange(), x0 = hero.getBoundingClientRect().left;
+      Array.prototype.forEach.call(hero.querySelectorAll('.hr-id b,.hr-id span'), function(e){ q.selectNodeContents(e); add(e, q.getBoundingClientRect().right - x0); });
+      Array.prototype.forEach.call(hero.querySelectorAll('#bzH1 .w'), function(e){ add(e); }); if(!o[2]) add(byId('bzH1'));
+      add(hero.querySelector('.hr-f'), 9999); return o;
+    }
     function fit(){
-      var hero = box.parentNode, me = box.querySelector('.mh-me'), h1 = byId('bzH1'), idea = VIEW.mode === 'idea', nr = idea ? 1.09 : .8, HL = .352, HR = .782, top = 0, b, hr, sc;
+      var hero = box.parentNode, me = box.querySelector('.mh-me'), h1 = byId('bzH1'), idea = VIEW.mode === 'idea', nr = idea ? 1.09 : .8, HL = .352, HR = .782, top = 0, is = 1, b, hr, sc, spot;
       W = box.clientWidth; wide = window.innerWidth >= 1024 || LAND.matches; H = box.clientHeight; iw = me.offsetWidth; if(!W || !iw) return;
       b = box.getBoundingClientRect(); hr = hero.getBoundingClientRect(); OFF = [b.left - hr.left, b.top - hr.top];
       /* голова: 35–77 % ширины снимка. Правило сцены: телефон стоит после лица и ничего на нём не закрывает */
@@ -7051,14 +7060,26 @@ html.ny-on #slotA .p-time{margin-top:4px}
       } else {
         /* сцена на телефоне заканчивается у заголовка; под аппаратом строка подписи */
         sc = (parseFloat(getComputedStyle(hero).paddingTop) || 0) + 38; iy = 5;
-        pw = idea ? (sc - 40) / 2.18 : Math.min((sc - 52) / 2.335, W * .262); nw = idea ? Math.min(118, W * .27) : Math.min(iw * .21, W * .205);
-        var gap = (W - (idea ? 0 : nw) - iw * (HR - HL) - pw) / (idea ? 3 : 4); ix = (idea ? Math.max(gap, 2) : Math.max(gap, 6) + nw + Math.max(gap, 0) * .9) - iw * HL;
+        if(W < 600 && !idea){ is = Math.min(1, (W * .48 - 33) / (iw * (HR - HL))); iy += iw * (1 - is) * .35; iw *= is; } /* рядом ещё и записка: на высоком экране лицо чуть уступает место */
+        pw = idea ? (sc - 40) / 2.18 : Math.min((sc - 52) / 2.335, W * .262); nw = idea ? Math.min(118, W * .27) : Math.min(iw * .21, W * (W < 600 ? .18 : .205));
+        spot = function(p){
+          if(idea && W < 600){ var z = Math.max(2, (W - iw * (HR - HL) - p - 19) * .5); return [z - iw * HL, W - p / 2 - 19, p * 1.102 + 16, z + iw * (HR - HL)]; } /* правый край телефона стоит по краю меню и поля */
+          var g = (W - (idea ? 0 : nw) - iw * (HR - HL) - p) / (idea ? 3 : 4), x = (idea ? Math.max(g, 2) : Math.max(g, 6) + nw + Math.max(g, 0) * .9) - iw * HL, f = x + iw * HR;
+          return [x, Math.min(f + Math.max(4, (W - f - p) * .55) + p / 2, W - p / 2 - 17), p * (1.082 + (idea ? .02 : .085)) + 16, f]; }; /* корпус не режется краем экрана */
+        /* справа от имени и заголовка пусто, и телефон спускается туда. Берём самый крупный, который не задевает ни лицо, ни строки, ни факты под заголовком */
+        if(W < 600){
+          var R = rows(hero, OFF[0], OFF[1]), tw = 0, th = 0, p; set.forEach(function(s){ var g = s.p.querySelector('.mh-tg'); tw = Math.max(tw, g.offsetWidth); th = Math.max(th, g.offsetHeight); });
+          for(p = Math.floor(W * .34); p > pw; p--){
+            var c = spot(p), l = c[1] - p * .56, t = c[2] - p * 1.09, e = c[2] + p * 1.11, tl = Math.min(c[1], W - 14 - tw / 2) - tw / 2, te = e + p * .075 + 8 + th;
+            if(l > c[3] + 2 && !R.some(function(r){ return r[1] < e + 9 && r[2] > t && r[0] + 12 > l || r[1] < te + 5 && r[2] > e && r[0] + 12 > tl; })){ pw = p; break; }
+          }
+        }
+        ix = spot(pw)[0];
       }
-      box.style.setProperty('--ix', ix.toFixed(1) + 'px'); box.style.setProperty('--iy', iy.toFixed(1) + 'px');
+      box.style.setProperty('--is', is.toFixed(4)); box.style.setProperty('--ix', ix.toFixed(1) + 'px'); box.style.setProperty('--iy', iy.toFixed(1) + 'px');
       [box, fly].forEach(function(e){ e.style.setProperty('--pw', pw.toFixed(1) + 'px'); e.style.setProperty('--nw', nw.toFixed(1) + 'px'); e.style.setProperty('--k', (pw / 390).toFixed(4)); });
       var ph = pw * 2.164, nh = nw * nr, hx = ix + iw * .56, hy = iy + iw * .27, hl = ix + iw * HL, hR = ix + iw * HR;
-      P1 = wide ? [hR + (idea ? 22 : 30) + pw / 2, idea ? ph / 2 + 16 : iy + iw * .385] : [hR + Math.max(4, (W - hR - pw) * .55) + pw / 2, ph / 2 + 16 + pw * (idea ? .02 : .085)];
-      if(!wide) P1[0] = Math.min(P1[0], W - pw / 2 - 17); /* корпус не режется краем экрана */
+      P1 = wide ? [hR + (idea ? 22 : 30) + pw / 2, idea ? ph / 2 + 16 : iy + iw * .385] : spot(pw).slice(1, 3);
       N1 = wide ? [hl - 10 - nw / 2, Math.min(iy + iw * .2, top - nh / 2 - 4)] : [hl - Math.max(2, (hl - nw) * .42) - nw / 2, Math.max(nh / 2 + 14, iy + iw * .25)];
       P1.h = ph; N1.h = nh; P1.hx = hx; P1.hy = hy;
       if(idea){ var r = si.getBoundingClientRect(); S0 = [r.left - b.left + Math.min(r.width / 2, nw * .8), r.top - b.top + r.height * .4]; E0 = [ix + iw * .43, iy + iw * .24]; }
@@ -7085,12 +7106,14 @@ html.ny-on #slotA .p-time{margin-top:4px}
       put(e, x, y, nw, N1.h, mix(mix(.9, 1, a), .42, b), mix(mix(-40, 10, cl(a)), 62, b), mix(mix(-16, -4, cl(a)), 8, b), Math.min(1, a * 1.6) * (1 - ss(.86, 1, b)), b > 0 ? 2 : 1);
     }
     /* продукт: 0 (за головой) → 1 (перед зрителем) → 2 (мимо камеры) */
-    function phone(s, u){
+    function phone(s, u, away){
       var a = Math.max(0, Math.min(u, 1.12)), b = cl(u - 1), sw = Math.sin(cl(a) * Math.PI);
       if(u > 1.0001 && b > 0) a = 1;
       var inn = u > .9 && b < .3; if(s.p.__i !== inn){ s.p.__i = inn; s.p.classList.toggle('in', inn); }
-      put(s.p, mix(P1.hx + iw * .05, P1[0], a) + sw * iw * .07 + b * pw * .75, mix(P1.hy, P1[1], a) - sw * iw * .05 + b * P1.h * .16, pw, P1.h,
-        mix(.3, 1, a) + b * .42, mix(-74, -12, cl(a)) + b * 34, mix(-10, 2.4, cl(a)) + b * 9, ss(0, .16, a) * (1 - ss(.35, 1, b)), a < .5 ? 3 : 6);
+      if(s.p.__o !== !!away){ s.p.__o = !!away; s.p.classList.toggle('out', !!away); } /* прилёт пружинит дальше единицы, поэтому уход называем прямо */
+      var sm = W < 600; /* на телефоне аппарат стоит рядом со строками, поэтому уходит вбок и вверх, а не на них */
+      put(s.p, mix(P1.hx + iw * .05, P1[0], a) + sw * iw * .07 + b * pw * (sm ? .95 : .75), mix(P1.hy, P1[1], a) - sw * iw * .05 + b * P1.h * (sm ? -.1 : .16), pw, P1.h,
+        mix(.3, 1, a) + b * (sm ? .26 : .42), mix(-74, -12, cl(a)) + b * 34, mix(-10, 2.4, cl(a)) + b * 9, ss(0, .16, a) * (1 - ss(.35, 1, b)), a < .5 ? 3 : 6);
     }
     function hide(e){ if(e) put(e, 0, 0, 0, 0, 1, 0, 0, 0, 1); }
     function paint(){
@@ -7103,12 +7126,12 @@ html.ny-on #slotA .p-time{margin-top:4px}
         if(idea){
           var f = cl(t / .86); f = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
           if(on === 0){ if(f > 0 && f < 1) lift(s.n, f); else hide(s.n); phone(s, t < .92 ? 0 : spr(t - .92, 5.6, .76)); }
-          else { hide(s.n); if(on === n - 1 && seenOne && t < 1.02) phone(s, 1.0002 + ss(.34, 1.02, t) * .999); else { hide(s.p); drop(s); } }
+          else { hide(s.n); if(on === n - 1 && seenOne && t < 1.02) phone(s, 1.0002 + ss(.34, 1.02, t) * .999, true); else { hide(s.p); drop(s); } }
         }
         else if(on === 0){ note(s.n, spr(t - .1, 6.5, .78), 0); if(u > 0 && u < 1) note(s.g, 1, u * u * (1.6 - .6 * u)); else hide(s.g); phone(s, t < 1.06 ? 0 : spr(t - 1.06, 5.4, .74)); }
         else {
           hide(s.g);
-          if(on === n - 1 && seenOne && t < .7){ note(s.n, 1 - ss(0, .34, t), 0); phone(s, 1.0002 + ss(0, .62, t) * .999); } else { hide(s.n); hide(s.p); }
+          if(on === n - 1 && seenOne && t < .7){ note(s.n, 1 - ss(0, .34, t), 0); phone(s, 1.0002 + ss(0, .62, t) * .999, true); } else { hide(s.n); hide(s.p); }
         }
       });
     }
@@ -7333,8 +7356,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
     si.addEventListener('input', function(){ say(false); });
     /* телефон на сцене открывается во весь экран: и свой набросок, и пример */
     wo.addEventListener('click', function(){ var s = set[Math.max(0, cur)]; if(!s || T >= 0 && T < 1.5) return; need(function(){ if(s.mine) window.RochMine.show(); else window.RochMine.pick(s.w); }); });
-    if(window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener('resize', fit);
-    build(); fit();
+    if(window.ResizeObserver){ var ro = new ResizeObserver(fit); ro.observe(box); ro.observe(byId('bzH1')); } else window.addEventListener('resize', fit);
+    build(); fit(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     function start(){ if(lit) return; lit = true; setTimeout(function(){ need(); }, 350); G = glow(); if(G) G.size(); if(reduced) still(); else intro(); }
     var ready = function(){ if(img.decode) img.decode().then(start, start); else start(); };
     onSeen(box, function(v){
