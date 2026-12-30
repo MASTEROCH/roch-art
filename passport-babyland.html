@@ -14,7 +14,8 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* Паспорт идеи — образец ROCH на светлой теме BabyLand (токены из живого приложения babyland-c3x7.vercel.app):
    крем #fff7ef, чернила #2e231c / #655648 / #7c6152, розовый #ff6f9c и его чернила #c43c6b (цена в приложении), мята #35c6ab / #12836e,
@@ -45,6 +46,7 @@ a{color:inherit}
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   background:rgba(255,247,239,.84);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
 .bar .back{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.bar .back{position:relative}.bar .back::before{content:'';position:absolute;inset:-2px -6px}
 .bar .back b{padding:3px 8px;border-radius:8px;color:var(--lime);background:var(--roch);font-weight:800;letter-spacing:.01em}
 .bar .tag{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 .bar .lt{margin-left:auto}
@@ -187,7 +189,7 @@ a{color:inherit}
 <header class="bar">
   <a class="back" href="/"><span aria-hidden="true">←</span><span><b>ROCH</b></span></a>
   <span class="tag" data-ru="Пример" data-en="Sample">Пример</span>
-  <div class="lt" role="group" aria-label="Язык"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
+  <div class="lt" role="group" aria-label="Язык" data-ru-label="Язык" data-en-label="Language"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
 </header>
 <nav class="cases" aria-label="Примеры" data-ru-label="Примеры" data-en-label="Samples">
   <span class="cl" data-ru="Примеры" data-en="Samples">Примеры</span>
@@ -411,16 +413,18 @@ a{color:inherit}
   'use strict';
   var root = document.documentElement; root.classList.add('js');
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LS = 'roch_lang', lang = 'ru';
-  try{ lang = localStorage.getItem(LS) === 'en' ? 'en' : 'ru'; }catch(e){}
+  /* язык — по правилу главной: ?lang= в ссылке, выбранный раньше, иначе язык телефона; поисковым роботам русский */
+  var LS = 'roch_lang', lang = (function(){ var q = /[?&]lang=(ru|en)(&|$)/.exec(location.search), s = null;
+    try{ s = localStorage.getItem('roch_lang'); if(q){ localStorage.setItem('roch_lang', q[1]); var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }catch(e){}
+    return q ? q[1] : s === 'ru' || s === 'en' ? s : /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) ? 'ru'
+      : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en'; })();
   var swaps = document.querySelectorAll('body > header [data-ru], body > nav [data-ru]');
-  var nav = document.querySelector('nav.cases');
   var apply = function(l){
     lang = l; root.lang = l;
     Array.prototype.forEach.call(document.querySelectorAll('main[data-lang]'), function(m){ m.hidden = m.getAttribute('data-lang') !== l; });
     Array.prototype.forEach.call(document.querySelectorAll('.lt button'), function(b){ b.classList.toggle('on', b.getAttribute('data-l') === l); });
     Array.prototype.forEach.call(swaps, function(el){ el.textContent = el.getAttribute('data-' + l); });
-    if(nav) nav.setAttribute('aria-label', nav.getAttribute('data-' + l + '-label'));
+    [].forEach.call(document.querySelectorAll('[data-en-label]'), function(e){ e.setAttribute('aria-label', e.getAttribute('data-' + l + '-label')); });
     document.title = l === 'en' ? 'BabyLand: an idea on one page — ROCH sample' : 'BabyLand: идея на одной странице — пример ROCH';
     stampIn();
   };

@@ -52,6 +52,7 @@ a{color:var(--lime)}
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   background:rgba(5,7,6,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:var(--t-m);font-weight:700;color:var(--text);text-decoration:none}
+.bar .back{position:relative}.bar .back::before{content:'';position:absolute;inset:-2px -6px}
 .lt{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:var(--r-full);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
 .lt button{min-width:40px;min-height:32px;padding:0 10px;border:0;border-radius:var(--r-full);background:none;color:var(--text3);font:700 var(--t-xs) var(--font);letter-spacing:var(--tr-caps);cursor:pointer}
 .lt button.on{color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35)}
@@ -85,13 +86,15 @@ p.t{margin-top:12px;color:var(--text2)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;padding:0 20px;border-radius:var(--r-full);font-weight:800;font-size:var(--t-l);
   text-decoration:none;color:var(--ink);background:var(--lime);box-shadow:0 14px 40px -12px rgba(212,255,79,.5)}
 .foot{margin-top:24px;text-align:center;font-size:var(--t-s);color:var(--text3)}
+/* ссылка в строке ниже пальца: зона нажатия 44 px по высоте */
+main a:not(.btn){position:relative}main a:not(.btn)::before{content:'';position:absolute;inset:-14px -4px}
 @media (min-width:720px){ main{padding-top:44px} }
 </style>
 </head>
 <body>
 <header class="bar">
   <a class="back" href="/"><span aria-hidden="true">←</span>ROCH</a>
-  <div class="lt" role="group" aria-label="Язык"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
+  <div class="lt" role="group" aria-label="Язык" data-ru-label="Язык" data-en-label="Language"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
 </header>
 
 <main lang="ru" data-lang="ru">
@@ -117,7 +120,7 @@ p.t{margin-top:12px;color:var(--text2)}
   <section>
     <h2><i>02</i>Живой прототип — $1 500</h2>
     <ul>
-      <li>Входит: один сценарий целиком, путь клиента от входа до заказа, по ссылке для телефона, краткий паспорт идеи (одна страница: кто клиент, за что заплатит и почему вернётся), вопросы для теста и предварительная оценка разработки. <a href="/passport">Посмотреть пример</a></li>
+      <li>Входит: один сценарий целиком, путь клиента от входа до заказа, по ссылке для телефона, краткий паспорт идеи (одна страница: кто клиент, за что заплатит и почему вернётся), вопросы для теста и предварительная оценка разработки. <a href="/passport-babyland">Посмотреть пример</a></li>
       <li>Срок — <b>3 рабочих дня</b> с момента предоплаты. Первую версию показываю через <b>24 часа</b> с того же момента.</li>
       <li>В цену входят <b>два круга правок</b> в рамках того же сценария. Новая идея или новый сценарий оцениваются отдельно и до начала работы.</li>
       <li>Бонус: если вы заказываете прототип в течение 48 часов после разбора, ROCH Motion Pro на 30 механик — в подарок.</li>
@@ -197,7 +200,7 @@ p.t{margin-top:12px;color:var(--text2)}
   <section>
     <h2><i>02</i>Interactive prototype — $1,500</h2>
     <ul>
-      <li>Included: one complete journey, the customer’s path from entry to order, at a link for your phone, a short idea passport (one page: who the customer is, what they pay for and why they come back), questions for the test and a preliminary development estimate. <a href="/passport">See a sample</a></li>
+      <li>Included: one complete journey, the customer’s path from entry to order, at a link for your phone, a short idea passport (one page: who the customer is, what they pay for and why they come back), questions for the test and a preliminary development estimate. <a href="/passport-babyland">See a sample</a></li>
       <li>Timeline: <b>3 business days</b> from the prepayment. You see the first version <b>24 hours</b> after the same moment.</li>
       <li>The price includes <b>two rounds of revisions</b> within the same journey. A new idea or a new journey is estimated separately, before work starts.</li>
       <li>Bonus: if you order a prototype within 48 hours after the review, ROCH Motion Pro with 30 mechanics is yours as a gift.</li>
@@ -257,12 +260,16 @@ p.t{margin-top:12px;color:var(--text2)}
 <script src="/assets/js/ny-price.js?v=2"></script>
 <script>
 (function(){
-  var LS = 'roch_lang', l = 'ru';
-  try{ l = localStorage.getItem(LS) === 'en' ? 'en' : 'ru'; }catch(e){}
+  /* язык — по правилу главной: ?lang= в ссылке, выбранный раньше, иначе язык телефона; поисковым роботам русский */
+  var LS = 'roch_lang', l = (function(){ var q = /[?&]lang=(ru|en)(&|$)/.exec(location.search), s = null;
+    try{ s = localStorage.getItem('roch_lang'); if(q){ localStorage.setItem('roch_lang', q[1]); var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }catch(e){}
+    return q ? q[1] : s === 'ru' || s === 'en' ? s : /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) ? 'ru'
+      : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en'; })();
   var apply = function(x){
     l = x; document.documentElement.lang = x;
     [].forEach.call(document.querySelectorAll('main[data-lang]'), function(m){ m.hidden = m.getAttribute('data-lang') !== x; });
     [].forEach.call(document.querySelectorAll('.lt button'), function(b){ b.classList.toggle('on', b.getAttribute('data-l') === x); });
+    [].forEach.call(document.querySelectorAll('[data-en-label]'), function(e){ e.setAttribute('aria-label', e.getAttribute('data-' + x + '-label')); });
     document.title = x === 'en' ? 'Terms and payment — ROCH' : 'Условия работы и оплаты — ROCH';
   };
   [].forEach.call(document.querySelectorAll('.lt button'), function(b){

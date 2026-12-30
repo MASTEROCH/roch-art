@@ -56,6 +56,7 @@ button{font:inherit;color:inherit}
 .bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   background:rgba(5,7,6,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:var(--t-m);font-weight:700;color:var(--text);text-decoration:none}
+.bar .back{position:relative}.bar .back::before{content:'';position:absolute;inset:-2px -6px}
 .lt{margin-left:auto;display:flex;gap:2px;padding:3px;border-radius:var(--r-full);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
 .lt button{min-width:40px;min-height:32px;padding:0 10px;border:0;border-radius:var(--r-full);background:none;color:var(--text3);font:700 var(--t-xs) var(--font);letter-spacing:var(--tr-caps);cursor:pointer}
 .lt button.on{color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 .5px 0 rgba(255,255,255,.35)}
@@ -134,7 +135,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:800}
 .done p{margin-top:6px;font-size:var(--t-m);color:var(--text2)}
 .gift{display:inline-flex;margin-top:10px;padding:6px 12px;border-radius:var(--r-full);font:700 var(--t-s) var(--mono);letter-spacing:var(--tr-caps);color:#FFB38A;background:rgba(255,110,140,.08);box-shadow:inset 0 0 0 1px rgba(255,130,170,.35)}
 .foot{margin-top:24px;text-align:center;font-size:var(--t-s);color:var(--text3)}
-.foot a{color:var(--text2)}
+.foot a{position:relative;color:var(--text2)}.foot a::before{content:'';position:absolute;inset:-14px -4px}
 
 /* нижняя плашка: сумма к оплате и единственная лаймовая кнопка */
 .pbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -155,7 +156,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:800}
 <body>
 <header class="bar">
   <a class="back" href="/"><span aria-hidden="true">←</span>ROCH</a>
-  <div class="lt" role="group" aria-label="Язык"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
+  <div class="lt" role="group" aria-label="Язык" data-ru-label="Язык" data-en-label="Language"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
 </header>
 
 <main lang="ru" data-lang="ru">
@@ -345,6 +346,7 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:800}
     [].forEach.call(document.querySelectorAll('main[data-lang]'), function(m){ m.hidden = m.getAttribute('data-lang') !== x; });
     [].forEach.call(document.querySelectorAll('.lt button'), function(b){ b.classList.toggle('on', b.getAttribute('data-l') === x); });
     [].forEach.call(document.querySelectorAll('.rq .cp'), function(c){ if(!c.parentNode.classList.contains('ok')) c.innerHTML = ICON + '<span>' + TX[x].copy + '</span>'; });
+    [].forEach.call(document.querySelectorAll('[data-en-label]'), function(e){ e.setAttribute('aria-label', e.getAttribute('data-' + x + '-label')); });
     document.title = TX[x].title;
     setMethod(method);
   };
@@ -370,9 +372,14 @@ h2 i{font-style:normal;color:var(--lime);margin-right:8px;font-weight:800}
     });
   });
   if(GIFT) [].forEach.call(document.querySelectorAll('[data-gift]'), function(s){ s.textContent = (s.closest('main').getAttribute('data-lang') === 'en' ? TX.en.gift : TX.ru.gift) + GIFT; s.hidden = false; });
-  try{ l = localStorage.getItem(LS) === 'en' ? 'en' : 'ru'; }catch(e){}
   var q = /[?&]m=(usdt|bank)/.exec(location.search); if(q) method = q[1];
-  var first = l; l = 'ru'; apply(first);
+  /* язык — по правилу главной: ?lang= в ссылке, выбранный раньше, иначе язык телефона; поисковым роботам русский */
+  apply((function(){ var q = /[?&]lang=(ru|en)(&|$)/.exec(location.search), s = null;
+    try{ s = localStorage.getItem('roch_lang'); if(q){ localStorage.setItem('roch_lang', q[1]); var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }catch(e){}
+    return q ? q[1] : s === 'ru' || s === 'en' ? s : /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) ? 'ru'
+      : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en'; })());
+  /* полночь 1 февраля: ny-price.js вернул обычные суммы в переключатели, итог внизу и сообщение пересобираем под них */
+  document.addEventListener('ny-off', function(){ sync(false); });
 })();
 </script>
 </body>

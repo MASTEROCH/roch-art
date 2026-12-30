@@ -3,8 +3,11 @@
   'use strict';
   var D = document, H = D.documentElement, l = 'ru', all = function(s){ return Array.prototype.slice.call(D.querySelectorAll(s)); };
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, touch = 'ontouchstart' in window, wide = window.matchMedia && matchMedia('(min-width:1024px)').matches;
-  try{ l = localStorage.getItem('roch_lang') === 'en' ? 'en' : 'ru'; }catch(e){}
-  try{ var q = new URLSearchParams(location.search).get('lang'); if(q === 'en' || q === 'ru') l = q; }catch(e){}
+  /* язык — по правилу главной: ?lang= в ссылке, выбранный раньше, иначе язык телефона; поисковым роботам русский */
+  l = (function(){ var q = /[?&]lang=(ru|en)(&|$)/.exec(location.search), s = null;
+    try{ s = localStorage.getItem('roch_lang'); if(q){ localStorage.setItem('roch_lang', q[1]); var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }catch(e){}
+    return q ? q[1] : s === 'ru' || s === 'en' ? s : /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) ? 'ru'
+      : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en'; })();
   var scenes = [];
   function lang(x, user){
     l = x; H.lang = x;
@@ -12,6 +15,7 @@
     all('[data-lang]').forEach(function(m){ m.hidden = m.getAttribute('data-lang') !== x; });
     all('.lt button').forEach(function(b){ var on = b.getAttribute('data-l') === x; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     D.title = H.getAttribute('data-title-' + x) || D.title;
+    all('[data-en-label]').forEach(function(e){ e.setAttribute('aria-label', e.getAttribute('data-' + x + '-label')); });
     all('a[data-keep]').forEach(function(a){ a.href = a.getAttribute('data-keep') + (x === 'en' ? (a.getAttribute('data-keep').indexOf('?') < 0 ? '?lang=en' : '&lang=en') + (a.getAttribute('data-hash') || '') : (a.getAttribute('data-hash') || '')); });
     mount();
     scenes.forEach(function(s){ s.lang(x); });

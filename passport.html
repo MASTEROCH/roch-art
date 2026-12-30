@@ -14,7 +14,8 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* Паспорт идеи — образец ROCH на тёмной теме Hotelito (токены из живого приложения hotelito-r4w8.vercel.app):
    бумага #171210, карточка #221a15, крем #f0e6d6, латунь #c9a468, кирпич #c05b3b, мох #8a9a6e; Merriweather + IBM Plex Sans.
@@ -52,7 +53,7 @@
 :root{
   color-scheme:dark;
   --paper:#171210;--paper-2:#100c0a;--card:#221a15;--card-2:#2a2019;
-  --ink:#f0e6d6;--ink-2:#c2b29d;--ink-3:#8d7d6b;
+  --ink:#f0e6d6;--ink-2:#c2b29d;--ink-3:#948471;
   --brass:#c9a468;--brass-hi:#e2c48d;--brass-text:#d3b078;--brick:#c05b3b;--brick-hi:#d76e4b;--moss:#8a9a6e;
   --line:rgba(240,230,214,.12);--line-2:rgba(240,230,214,.2);
   --lime:#D4FF4F;
@@ -69,6 +70,7 @@ a{color:inherit}
 .bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
   background:rgba(16,12,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .bar .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:var(--t-m);font-weight:600;color:var(--ink-2);text-decoration:none;white-space:nowrap}
+.bar .back{position:relative}.bar .back::before{content:'';position:absolute;inset:-2px -6px}
 .bar .back b{color:var(--ink);font-weight:700}
 .bar .tag{margin-left:auto;font-size:var(--t-xs);font-weight:600;letter-spacing:var(--tr-caps);text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
 .bar .lt{margin-left:auto}
@@ -204,7 +206,7 @@ a{color:inherit}
 <header class="bar">
   <a class="back" href="/"><span aria-hidden="true">←</span><span><b>ROCH</b></span></a>
   <span class="tag" data-ru="Пример" data-en="Sample">Пример</span>
-  <div class="lt" role="group" aria-label="Язык"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
+  <div class="lt" role="group" aria-label="Язык" data-ru-label="Язык" data-en-label="Language"><button type="button" data-l="ru" class="on">RU</button><button type="button" data-l="en">EN</button></div>
 </header>
 <nav class="cases" aria-label="Примеры" data-ru-label="Примеры" data-en-label="Samples">
   <span class="cl" data-ru="Примеры" data-en="Samples">Примеры</span>
@@ -426,16 +428,18 @@ a{color:inherit}
   'use strict';
   var root = document.documentElement; root.classList.add('js');
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LS = 'roch_lang', lang = 'ru';
-  try{ lang = localStorage.getItem(LS) === 'en' ? 'en' : 'ru'; }catch(e){}
+  /* язык — по правилу главной: ?lang= в ссылке, выбранный раньше, иначе язык телефона; поисковым роботам русский */
+  var LS = 'roch_lang', lang = (function(){ var q = /[?&]lang=(ru|en)(&|$)/.exec(location.search), s = null;
+    try{ s = localStorage.getItem('roch_lang'); if(q){ localStorage.setItem('roch_lang', q[1]); var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }catch(e){}
+    return q ? q[1] : s === 'ru' || s === 'en' ? s : /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) ? 'ru'
+      : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en'; })();
   var swaps = document.querySelectorAll('body > header [data-ru], body > nav [data-ru]');
-  var nav = document.querySelector('nav.cases');
   var apply = function(l){
     lang = l; root.lang = l;
     Array.prototype.forEach.call(document.querySelectorAll('main[data-lang]'), function(m){ m.hidden = m.getAttribute('data-lang') !== l; });
     Array.prototype.forEach.call(document.querySelectorAll('.lt button'), function(b){ b.classList.toggle('on', b.getAttribute('data-l') === l); });
     Array.prototype.forEach.call(swaps, function(el){ el.textContent = el.getAttribute('data-' + l); });
-    if(nav) nav.setAttribute('aria-label', nav.getAttribute('data-' + l + '-label'));
+    [].forEach.call(document.querySelectorAll('[data-en-label]'), function(e){ e.setAttribute('aria-label', e.getAttribute('data-' + l + '-label')); });
     document.title = l === 'en' ? 'Hotelito: an idea on one page — ROCH sample' : 'Hotelito: идея на одной странице — пример ROCH';
     stampIn();
   };

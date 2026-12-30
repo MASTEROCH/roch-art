@@ -42,8 +42,8 @@ const attr = (tag, n) => { const m = new RegExp('\\s' + n + '="([^"]*)"').exec(t
 /* ── шапка ── */
 const HEAD = [
   ['<html lang="ru">', '<html lang="en" data-mode="idea">'],
-  ['ROCH — прототип вашего приложения за 24 часа · Роман Чернявский', 'ROCH — a prototype of your app in 24 hours · Roman Chernyavsky'],
-  ['Придумываю и собираю приложения. Через сутки первая версия открывается в телефоне, за 3 рабочих дня готова с правками: $1 500. Уже есть продукт? Найду, где вы теряете клиентов: $490.', 'I design and build apps. In a day the first version opens on your phone, and in 3 business days it is ready with edits: $1,500. Already have a product? I’ll find where you lose customers: $490.'],
+  ['<title>Роман Чернявский, продуктовый дизайнер приложений</title>', '<title>Roman Chernyavsky, product designer who builds apps</title>'],
+  ['Придумываю приложение и сам его собираю. Через 24 часа после предоплаты первая версия открывается в телефоне. Игры, над которыми я работал, скачали больше миллиарда раз.', 'I design your app and build it myself. The first version opens on your phone 24 hours after the prepayment. Games I’ve worked on have been installed over a billion times.'],
   ['<link rel="canonical" href="https://roch-art.com/">', '<link rel="canonical" href="https://roch-art.com/en">'],
   ['<meta property="og:url" content="https://roch-art.com/">', '<meta property="og:url" content="https://roch-art.com/en">'],
   ['content="ROCH — от идеи до прототипа за 24 часа"', 'content="ROCH — from idea to prototype in 24 hours"'],

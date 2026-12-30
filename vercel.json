@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/rochai/",
+      "destination": "/rochai",
+      "permanent": false
+    },
+    {
       "source": "/ClientEngine/",
       "destination": "/ClientEngine",
       "permanent": false
@@ -105,6 +110,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/((?!rochai|motion|Motion|MOTION|ClientEngine).*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
         }
       ]
     }

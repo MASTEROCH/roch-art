@@ -62,8 +62,11 @@
 </main>
 <script>
 (function(){
-  var en = false;
-  try{ en = localStorage.getItem('roch_lang') === 'en'; }catch(e){}
+  /* язык — по правилу главной: ?lang= в ссылке, выбранный раньше, иначе язык телефона; поисковым роботам русский */
+  var en = (function(){ var q = /[?&]lang=(ru|en)(&|$)/.exec(location.search), s = null;
+    try{ s = localStorage.getItem('roch_lang'); if(q){ localStorage.setItem('roch_lang', q[1]); var u = new URL(location.href); u.searchParams.delete('lang'); history.replaceState(history.state, '', u.href); } }catch(e){}
+    return q ? q[1] : s === 'ru' || s === 'en' ? s : /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent) ? 'ru'
+      : (navigator.languages || [navigator.language || 'ru']).some(function(l){ return /^(ru|be|kk|ky|uz|tg)\b/i.test(l); }) ? 'ru' : 'en'; })() === 'en';
   if(en){
     document.documentElement.lang = 'en';
     document.getElementById('h').innerHTML = 'This page doesn’t exist — <span>the idea is still ahead</span>';

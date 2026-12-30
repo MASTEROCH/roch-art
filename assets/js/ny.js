@@ -30,7 +30,7 @@
     function born(f, any){
       var k = Math.random(), z; f.i = Math.floor(Math.random() * 3);
       if(k < .1){ z = 1.5; f.r = rnd(9, 17); f.a = rnd(.05, .1); f.i = 3; } else if(k < .62){ z = rnd(.5, 1); f.r = 2.6 + z * 2.6; f.a = .42 + z * .34; } else { z = rnd(.05, .4); f.r = 1.7 + z * 2; f.a = .26 + z * .5; }
-      f.z = z; f.x = rnd(-20, W + 20); f.y = any ? rnd(-12, HH) : -f.r - 2; f.v = 12 + z * 24; f.p = rnd(0, 6.28); f.w = rnd(.25, .6); f.s = rnd(6, 22); f.m = f.m === undefined ? 1 : f.m; f.out = false; return f;
+      f.z = z; f.x = rnd(-20, W + 20); f.y = any ? rnd(-12, HH) : -f.r - 2; f.v = 12 + z * 24; f.p = rnd(0, 6.28); f.w = rnd(.25, .6); f.s = rnd(6, 22); f.m = f.m === undefined ? 1 : f.m; return f;
     }
     /* где сейчас на экране текст: следим только за видимыми строками */
     var near = [], R = [], rt = 0, io = 'IntersectionObserver' in window ? new IntersectionObserver(function(e){ e.forEach(function(x){ var i = near.indexOf(x.target); if(x.isIntersecting){ if(i < 0) near.push(x.target); } else if(i >= 0) near.splice(i, 1); }); rt = 0; }) : null;
@@ -40,17 +40,16 @@
     function step(ts){
       raf = 0; if(dead) return; var dt = last ? Math.min(66, ts - last) : 16; last = ts; acc += dt;
       if(acc >= 32){
-        var d = acc / 1000, y = window.pageYOffset, dy = y - sy, live = 0, i, f, calm = REST.on(); sy = y; acc = 0; vis = Math.min(1, vis + d / 3); wind += (Math.sin(ts / 9000) * 7 - wind) * .02; if(dy || ts > rt){ if(dy) rt = Math.min(rt, ts + 90); if(ts > rt){ rects(); rt = ts + 900; } }
+        var d = acc / 1000, y = window.pageYOffset, dy = y - sy, i, f, calm = REST.on(); sy = y; acc = 0; vis = calm ? Math.max(0, vis - d / 2) : Math.min(1, vis + d / 3); /* страница уснула — снег тает за 2 с, и цикл встаёт */ wind += (Math.sin(ts / 9000) * 7 - wind) * .02; if(dy || ts > rt){ if(dy) rt = Math.min(rt, ts + 90); if(ts > rt){ rects(); rt = ts + 900; } }
         g.clearRect(0, 0, W, HH);
         for(i = 0; i < L.length; i++){
-          f = L[i]; if(f.out){ if(calm) continue; born(f); }
+          f = L[i];
           f.y += f.v * d - dy * (.10 + f.z * .32); f.p += f.w * d; f.x += wind * d * (.4 + f.z);
-          if(f.y > HH + f.r + 2){ if(calm){ f.out = true; continue; } born(f); } else if(f.y < -f.r - 4) f.y = (f.y + 14) % (HH + 28) + HH + 14;
-          live++;
+          if(f.y > HH + f.r + 2) born(f); else if(f.y < -f.r - 4) f.y = (f.y + 14) % (HH + 28) + HH + 14;
           var x = f.x + Math.sin(f.p) * f.s; if(x < -12) f.x += W + 20; else if(x > W + 12) f.x -= W + 20;
           f.m += ((f.z < 1.4 && over(x, f.y) ? .06 : 1) - f.m) * Math.min(1, d * 5); g.globalAlpha = f.a * vis * f.m; g.drawImage(DOT[f.i], x - f.r, f.y - f.r, f.r * 2, f.r * 2);
         }
-        if(!live || D.hidden || REST.held()){ last = 0; return; }
+        if(calm && !vis || D.hidden || REST.held()){ last = 0; return; }
       }
       raf = requestAnimationFrame(step);
     }

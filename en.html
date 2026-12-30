@@ -8,8 +8,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>ROCH — a prototype of your app in 24 hours · Roman Chernyavsky</title>
-<meta name="description" content="I design and build apps. In a day the first version opens on your phone, and in 3 business days it is ready with edits: $1,500. Already have a product? I’ll find where you lose customers: $490.">
+<title>Roman Chernyavsky, product designer who builds apps</title>
+<meta name="description" content="I design your app and build it myself. The first version opens on your phone 24 hours after the prepayment. Games I’ve worked on have been installed over a billion times.">
 <link rel="canonical" href="https://roch-art.com/en">
 <link rel="alternate" hreflang="ru" href="https://roch-art.com/">
 <link rel="alternate" hreflang="en" href="https://roch-art.com/en">
@@ -20,6 +20,7 @@
    Поисковых роботов не переводим: они читают обе страницы по их адресам. */
 (function(){
   var d = document.documentElement, here = d.lang, q = new URLSearchParams(location.search), ua = navigator.userAgent, ls = null, want = q.get('lang');
+  d.classList.add('js');
   try{
     if(sessionStorage.getItem('roch_src') === null){
       var u = ['utm_source', 'utm_medium', 'utm_campaign'].map(function(k){ return q.get(k); }).filter(Boolean).join(' / '), h = '';
@@ -57,7 +58,7 @@
 <meta name="twitter:image" content="https://roch-art.com/assets/og-roch-en.jpg?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Person","@id":"https://roch-art.com/#roman","name":"Roman Chernyavsky","alternateName":["Роман Чернявский","ROCH"],"jobTitle":"Product Designer & Creative Director","url":"https://roch-art.com/","image":"https://roch-art.com/assets/roch-ava.webp","email":"mailto:rc@roch-art.com","sameAs":["https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/","https://t.me/broch"]},
+{"@type":"Person","@id":"https://roch-art.com/#roman","name":"Roman Chernyavsky","alternateName":["Роман Чернявский","ROCH"],"jobTitle":"Product designer and art director","url":"https://roch-art.com/","image":"https://roch-art.com/assets/roch-ava.webp","email":"mailto:rc@roch-art.com","sameAs":["https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/","https://t.me/broch"]},
 {"@type":"ProfessionalService","@id":"https://roch-art.com/#roch","name":"ROCH","url":"https://roch-art.com/","image":"https://roch-art.com/assets/og-roch-en.jpg?v=2","founder":{"@id":"https://roch-art.com/#roman"},"email":"rc@roch-art.com","priceRange":"$490–$5500+","availableLanguage":["ru","en"],"makesOffer":[
 {"@type":"Offer","name":"Product Review","price":"490","priceCurrency":"USD","description":"A video on where you lose customers, three prioritized fixes and a sketch. 2 business days."},
 {"@type":"Offer","name":"Interactive Prototype","price":"1500","priceCurrency":"USD","description":"The customer’s path from entry to order, your idea on one page and questions for customers. First version in 24 hours, 3 business days with edits."},
@@ -70,7 +71,8 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 
 <style>
 /* ===== ОБЩИЕ ПРАВИЛА — дословно из index.html (не править здесь, править там и переносить) ===== */
@@ -331,6 +333,8 @@ h1 .w i{animation-delay:var(--wd)}
 
 
 .bonus{position:relative;margin-top:18px;padding:22px 20px;border-radius:var(--r-l)}
+/* подарок обещан после разбора, поэтому живёт в режиме «Есть продукт». Класс js ставится до отрисовки: блок не мелькает, а без скриптов остаётся виден */
+html.js:not([data-mode="product"]) .bonus{display:none}
 .bn-tag{color:#FFB38A;background:rgba(255,110,120,.12);box-shadow:inset 0 0 0 1px rgba(255,120,150,.32)}
 .bn-top h3{margin:12px 0 6px;font-size:var(--h4);font-weight:800;letter-spacing:var(--tr-h);line-height:var(--lh-h);text-wrap:balance}
 .bn-rule{font-size:var(--t-m);line-height:var(--lh-t);color:var(--text2)}
@@ -352,9 +356,6 @@ h1 .w i{animation-delay:var(--wd)}
 .bn-eb{font-size:var(--t-2xs);font-weight:800;letter-spacing:var(--tr-caps);text-transform:uppercase;color:#FFB38A}
 .bn-gift{font-size:var(--h3);font-weight:800;letter-spacing:var(--tr-d);line-height:1;color:#fff;text-shadow:0 0 34px rgba(255,90,150,.55)}
 .bn-sub{max-width:430px;font-size:var(--t-m);line-height:var(--lh-t);color:var(--text2)}
-.bn-price{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
-.bn-price s{font-size:var(--t-m);color:var(--text3)}
-.bn-price b{font-size:var(--t-2xl);font-weight:800;color:#FF7FA8;background-image:linear-gradient(90deg,#FFA24A,#FF4F8B 55%,#A86BFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .bn-wink{font-size:var(--t-xs);color:var(--text3)}
 .bn-cv{position:absolute;inset:0;display:block;width:100%;height:100%}
 .bn-lock{position:absolute;left:50%;bottom:14px;display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:var(--r-full);white-space:nowrap;pointer-events:none;
@@ -1863,6 +1864,7 @@ html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 .p-lead{margin-top:14px;font-size:var(--t-m);font-weight:500;line-height:var(--lh-t);color:var(--text)}
 .p-lead + .p-list{margin-top:10px}
 .p-note{margin-top:12px;font-size:var(--t-s);font-weight:500;line-height:var(--lh-t);color:var(--text2)}
+.p-note a{position:relative;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.p-note a::before{content:'';position:absolute;inset:-12px -2px}
 .p-in .btn{margin-top:18px}
 .credit{margin-top:16px;padding:20px}
 .credit h3{font-size:var(--t-xl);letter-spacing:var(--tr-h)}
@@ -1896,6 +1898,10 @@ html.days-on #how:has(.dy:not([hidden])){padding-bottom:0}
 .ask textarea,.ask input[type=text]{display:block;width:100%;padding:12px 16px;border:0;border-radius:var(--r-m);resize:none;
   font:500 var(--t-l)/var(--lh-t) var(--font);color:var(--text);background:rgba(255,255,255,.055);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);transition:box-shadow var(--m-s) var(--ease),background var(--m-s) var(--ease)}
 .ask textarea::placeholder,.ask input::placeholder{color:var(--text3)}
+/* подсказка контакта называет три способа связи и видна целиком на телефоне от 320 px */
+@media (max-width:479.98px){ .ak-c::placeholder{font-size:var(--t-m)} .ak-c:placeholder-shown{text-overflow:ellipsis} }
+@media (max-width:374.98px){ .ak-c::placeholder{font-size:var(--t-s)} }
+@media (max-width:359.98px){ .ak-c::placeholder{font-size:var(--t-xs)} }
 .ask textarea:focus,.ask input[type=text]:focus{outline:none;background:rgba(212,255,79,.05);box-shadow:inset 0 0 0 1.5px rgba(212,255,79,.75)}
 .ask [aria-invalid="true"]{box-shadow:inset 0 0 0 1.5px rgba(255,120,100,.85)}
 .ak-err{margin-top:8px;font-size:var(--t-s);font-weight:600;line-height:var(--lh-t);color:#FF9A86}
@@ -2780,7 +2786,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <div class="mh-hit" aria-hidden="true"></div>
     <button type="button" class="mh-o" id="mhO" aria-haspopup="dialog" hidden data-noi18n></button>
   </div>
-  <p class="hr-id boot d2"><b>Roman Chernyavsky</b><span>I design and prototype apps</span></p>
+  <p class="hr-id boot d2"><b>Roman Chernyavsky</b><span>Product designer and art director</span></p>
   <p class="sr" id="modeSay" role="status" aria-live="polite" data-noi18n></p>
   <h1 id="bzH1" aria-label="From idea to prototype in 24 hours.">
     <span class="h-main" aria-hidden="true"><span class="w"><i>From</i></span>&nbsp;<span class="w"><i>idea</i></span><br><span class="w"><i>to</i></span>&nbsp;<span class="w"><i>prototype</i></span><br><span class="w"><i><span class="hl"><em>in&nbsp;24&nbsp;hours.</em></span></i></span></span>
@@ -2807,7 +2813,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <p class="say-h" id="sayH" role="status" data-noi18n></p>
   </form>
   <div class="bz-cta boot d3">
-    <a class="btn offer-cta" id="heroUnpack" data-ask="rec" data-from="hero" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="cta0">Order a prototype · $1,500</span><span class="oc-arr">→</span></a>
+    <a class="btn offer-cta" id="heroUnpack" data-ask="rec" data-from="hero" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="cta0">Discuss a prototype · $1,500</span><span class="oc-arr">→</span></a>
     <a class="btn sec" id="heroCat" data-only="product" href="#cases" hidden><i class="ico i-grid"></i><span class="oc-txt" data-md="cta2">Explore demos</span></a>
   </div>
   <p class="hr-micro boot d3" data-md="micro">10+&nbsp;years in games, from artist to&nbsp;art director. Kick the Buddy, Bowmasters and others have been installed over a&nbsp;billion times.</p>
@@ -2859,7 +2865,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       <div class="act-k"><span class="act-n" data-md="a3n">Day 3</span><span class="ctag act-tag" data-md="a3t">Test</span></div>
       <h3 data-md="a3h">The whole journey is ready</h3>
       <p data-md="a3p">You get a link to send to customers, questions to ask them and a preliminary development estimate.</p>
-      <a class="pp-link" href="/passport" data-only="idea">See what that page looks like</a>
+      <a class="pp-link" href="/passport-babyland" data-only="idea">See what that page looks like</a>
     </div>
   </div>
 </section>
@@ -2869,7 +2875,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
   <div class="sec-head reveal">
     <div class="eyebrow">Work<b class="eb-n" id="casesN" data-noi18n></b></div>
     <h2>Apps <span class="grad">I’ve built</span></h2>
-    <p class="lead">Pick an app. You can open and try each one yourself.</p>
+    <p class="lead">There is a restaurant, a clinic, a hotel, a flower shop and a fitness app. Pick one, open it and try it yourself.</p>
   </div>
   <div data-ru="{&quot;aria-label&quot;:&quot;Фильтр кейсов&quot;}" class="fbar reveal" role="group" aria-label="Case filter">
     <button type="button" class="fpill on" data-f="all" aria-pressed="true">All</button>
@@ -3044,6 +3050,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
           </ul>
           <p class="p-note">App store release, payments and the server are quoted separately.</p>
           <p class="p-note">This is the starting price. We agree on the exact quote and scope before we start.</p>
+          <p class="p-note p-live">Open what AppHUB has already launched: <a href="https://t.me/MyGift_App_Bot" target="_blank" rel="noopener">the MyGift wishlist</a> and<a href="https://t.me/Link_AppHub_Bot" target="_blank" rel="noopener">the AppHUB Link card builder</a> both run in Telegram.</p>
           <a class="btn sec tier-cta" data-ask="launch" data-from="prices" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt">Get an estimate</span><span class="oc-arr">→</span></a>
         </div>
       </div>
@@ -3069,11 +3076,11 @@ html.ny-on #slotA .p-time{margin-top:4px}
   
   <div class="bonus glass reveal" id="bonus">
     <div class="bn-top">
-      <span class="ctag bn-tag">A separate gift with the prototype</span>
-      <h3>There’s a gift inside for your prototype</h3>
-      <p class="bn-rule">It’s yours if you book a prototype within 48 hours of your review. It doesn’t change the price or the review credit.</p>
+      <span class="ctag bn-tag">A gift after your review</span>
+      <h3>Book a prototype within 48 hours of your review and I’ll add 30 live effects to it</h3>
+      <p class="bn-rule">The effects come from my ROCH Motion library and stay yours forever. The gift doesn’t change the price or the review credit.</p>
     </div>
-    <div data-ru="{&quot;aria-label&quot;:&quot;Открыть секретный бонус&quot;}" class="bn-card" id="bnCard" role="button" tabindex="0" aria-label="Open the secret bonus">
+    <div data-ru="{&quot;aria-label&quot;:&quot;Посмотреть подарок&quot;}" class="bn-card" id="bnCard" role="button" tabindex="0" aria-label="See the gift">
       <div class="bn-under" id="bnUnder" aria-hidden="true">
         <div class="bn-media">
           <video class="bn-vid" id="bnVid" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/motion/roch-motion-gift.mp4" data-poster="assets/motion/roch-motion-gift.webp"></video>
@@ -3081,12 +3088,11 @@ html.ny-on #slotA .p-time{margin-top:4px}
         </div>
         <div class="bn-info">
           <b class="bn-gift">ROCH Motion Pro</b>
-          <span class="bn-price"><s>590 ★</s><b>0 ★</b></span>
           <span class="bn-sub">ROCH Motion is a library of live effects for apps. You pick 30 for your prototype, and they stay yours forever.</span>
         </div>
       </div>
       <canvas class="bn-cv" id="bnCv" aria-hidden="true"></canvas>
-      <span class="bn-lock" id="bnLock"><i class="ico i-lock"></i><b>Tap to open</b></span>
+      <span class="bn-lock" id="bnLock"><i class="ico i-lock"></i><b>See the gift</b></span>
     </div>
     <div class="bn-after" id="bnAfter" hidden>
       <div class="bn-code"><span><small>Your gift code</small><b id="bnCode">ROCH-0000</b></span><button type="button" class="bn-copy" id="bnCopy">Copy</button></div>
@@ -3122,12 +3128,12 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <div class="me reveal">
       <div class="me-t">
         <h3>I’m Roman Chernyavsky, and I design and build apps</h3>
-        <p class="me-r">Product strategist, creative director, co-founder of AppHUB</p>
+        <p class="me-r">Product designer and art director, co‑founder of AppHUB</p>
         <p>I spent over ten years working on games. There, people have only a few seconds to get interested, see what to tap and want to go on. On the Bowmasters team, I helped choose the visual direction and create the art.</p>
         <p>Now that experience goes into apps for businesses. I look at what the customer wants, what stops them from deciding and what would bring them back.</p>
         <p>I run every prototype and review myself. When it’s time for development, I bring in AppHUB. You can also take the finished prototype to your own team.</p>
       </div>
-      <div class="me-facts"><a class="me-in" href="https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/" target="_blank" rel="noopener"><i class="ico i-in"></i>LinkedIn<i class="ico i-out"></i></a><a class="me-in" href="/design"><i class="ico i-grid"></i>Designer portfolio</a></div>
+      <div class="me-facts"><a class="me-in" href="https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/" target="_blank" rel="noopener"><i class="ico i-in"></i>LinkedIn<i class="ico i-out"></i></a><a class="me-in" href="/design#company"><i class="ico i-grid"></i>Portfolio and terms for companies</a></div>
     </div>
   </div>
   <div class="bh reveal" id="behind">
@@ -3181,7 +3187,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <p data-md="finP">Write a couple of words or send a voice note. I’ll reply personally: where we start and which day you’ll see the first version.</p>
     <a class="btn offer-cta" id="finalBrief" data-brief="final" href="#brief"><span class="oc-txt" data-md="finB">Tell me about your idea · 3 steps</span><span class="oc-arr">→</span></a>
     <a class="btn sec js-tg" id="finalTg" href="https://t.me/broch" target="_blank" rel="noopener"><i class="ico i-tg"></i><span class="oc-txt">Message Roman on Telegram</span></a>
-    <p class="final-note">I run reviews and prototypes personally, so I take only a few projects at a time.</p>
+    <p class="final-note">I run reviews and prototypes personally. Development goes to AppHUB, the studio I co-founded, or to your own team.</p>
     <div class="fin-alt">
       <a class="bz-alt cal-link" href="#" hidden>or pick a meeting time in the calendar</a>
       <a class="bz-alt" id="finalAi" data-ai href="/rochai?intake=idea" target="_blank" rel="noopener" data-md="finAi">Try it for free in ROCH AI first</a>
@@ -3194,8 +3200,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
 <footer>
   <nav data-ru="{&quot;aria-label&quot;:&quot;Экосистема ROCH&quot;}" class="eco" aria-label="ROCH ecosystem">
     <a class="eco-card glass" id="ecoMotion" href="#" target="_blank" rel="noopener"><b>ROCH Motion</b><span>Ready-made effects for people who build their own</span></a>
-    <a class="eco-card glass" id="ecoAudit" href="https://roch-audit.com" target="_blank" rel="noopener"><b>ROCH AI</b><span>AI reviews your screen from a screenshot, with a free version</span></a>
-    <a class="eco-card glass" id="ecoAppHub" href="https://apphub.studio" target="_blank" rel="noopener"><b>AppHUB</b><span>Full app development, plus two builders: AppHUB Link and BuildOS</span></a>
+    <a class="eco-card glass" id="ecoAudit" href="/rochai" target="_blank" rel="noopener"><b>ROCH AI</b><span>AI reviews your screen from a screenshot, with a free version</span></a>
+    <a class="eco-card glass" id="ecoAppHub" href="https://apphub.studio" target="_blank" rel="noopener"><b>AppHUB</b><span>Full app development, plus two builders: AppHUB Link and AppHUB OS Builder</span></a>
   </nav>
   <div class="foot-lm"><img class="foot-logo" src="assets/logo-foot.png" width="379" height="160" alt="ROCH"></div>
   <div class="contacts">
@@ -3203,8 +3209,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <a class="c-chip" href="mailto:rc@roch-art.com"><i class="ico i-mail"></i>rc@roch-art.com</a>
     <a class="c-chip" href="https://www.linkedin.com/in/roman-chernyavsky-1b97a1aa/" target="_blank" rel="noopener"><i class="ico i-in"></i>LinkedIn</a>
   </div>
-  <p class="foot-links"><a href="/journal">ROCH Journal</a><a href="/passport">Sample: an idea on one page</a><a href="#brief" data-brief="footer">Request</a><a href="/terms">All terms</a></p>
-  <p>Roman Chernyavsky, ROCH. I design and build apps</p>
+  <p class="foot-links"><a href="/journal">ROCH Journal</a><a href="/passport-babyland">Sample: an idea on one page</a><a href="#brief" data-brief="footer">Request</a><a href="/terms">All terms</a></p>
+  <p>Roman Chernyavsky, product designer and art director</p>
 </footer>
 </div>
 
@@ -3256,7 +3262,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
         </div>
       </fieldset>
       <label class="ak-f"><span class="ak-l">About your project <em>optional</em></span><textarea id="akText" rows="3" maxlength="3000"></textarea></label>
-      <label class="ak-f"><span class="ak-l">Where should I reply?</span><input data-ru="{&quot;placeholder&quot;:&quot;@ник в Telegram или почта&quot;}" type="text" class="ak-c" id="akQC" maxlength="120" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Telegram @username or email" aria-describedby="akQCE"></label>
+      <label class="ak-f"><span class="ak-l">Where should I reply?</span><input data-ru="{&quot;placeholder&quot;:&quot;Почта, телефон или @ник в Telegram&quot;}" type="text" class="ak-c" id="akQC" maxlength="120" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Email, phone or Telegram @username" aria-describedby="akQCE"></label>
       <p class="ak-err" id="akQCE" role="alert" data-noi18n></p>
       <button type="button" class="btn offer-cta ak-send" id="akQSend"><span class="oc-txt">Send</span><span class="oc-arr">→</span></button>
       <p class="ak-hint ak-mid">Nothing to pay now: I’ll reply personally first, then send the terms and the invoice. I’ll receive only this text and your contact details.</p>
@@ -3301,7 +3307,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       <h3 tabindex="-1">Review your message</h3>
       <p class="m-sub">You can edit the text. Leave your contact details and send it. I’ll reply personally.</p>
       <label class="ak-f"><span class="sr">Message text</span><textarea id="akOut" rows="8" maxlength="9000"></textarea></label>
-      <label class="ak-f"><span class="ak-l">Where should I reply?</span><input data-ru="{&quot;placeholder&quot;:&quot;@ник в Telegram или почта&quot;}" type="text" class="ak-c" id="akOC" maxlength="120" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Telegram @username or email" aria-describedby="akOCE"></label>
+      <label class="ak-f"><span class="ak-l">Where should I reply?</span><input data-ru="{&quot;placeholder&quot;:&quot;Почта, телефон или @ник в Telegram&quot;}" type="text" class="ak-c" id="akOC" maxlength="120" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Email, phone or Telegram @username" aria-describedby="akOCE"></label>
       <p class="ak-err" id="akOCE" role="alert" data-noi18n></p>
       <button type="button" class="btn offer-cta ak-send" id="akOSend"><span class="oc-txt">Send</span><span class="oc-arr">→</span></button>
       <p class="ak-hint ak-mid">Nothing to pay now: I’ll reply personally first, then send the terms and the invoice. I’ll receive only this text and your contact details.</p>
@@ -3335,7 +3341,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
   <a class="btn" id="barUnpack" data-ask="rec" data-from="bar" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="barC">Discuss</span><span class="oc-arr">→</span></a>
 </div>
 
-<script type="application/json" id="ruSrc">{"t":[[2,"Как"],[3,"Работы"],[4,"Цены"],[5,"Кто"],[6,"Вопросы"],[7,"Заявка"],[8,"Роман Чернявский"],[9,"Придумываю и собираю приложения"],[15,"Вы получите экраны приложения, которые открываются в телефоне и нажимаются. Показывайте их клиентам ещё до разработки."],[16,"24 часа"],[17,"первая версия"],[18,"3 рабочих дня"],[19,"прототип с правками"],[20,"$1 500"],[21,"$1 500"],[22,"вся цена"],[23,"Есть идея"],[24,"Есть продукт"],[25,"Впишите свою идею"],[26,"Показать"],[27,"в телефоне"],[28,"Заказать прототип · $1 500"],[30,"Смотреть примеры"],[31,"10+ лет в играх: от художника до арт-директора. Kick the Buddy, Bowmasters и другие игры скачали больше миллиарда раз."],[32,"Как это происходит"],[33,"Сегодня идея. "],[34,"Завтра она в телефоне."],[35,"Пример разговора"],[36,"ТЗ у меня пока нет"],[37,"И не нужно. Расскажите голосом"],[39,"Кофейня у моря."],[40," Гость заказывает с пляжа и забирает без очереди"],[41,"Зашёл"],[42,"Выбрал"],[43,"Оплата"],[44,"Заказ"],[45,"Записал. Завтра откроете в телефоне"],[46,"Первые 24 часа"],[47,"Цель"],[48,"Рисую путь клиента и собираю первую версию"],[49,"Вы пишете пару слов или наговариваете голосовое. Через сутки первая версия открывается у вас в телефоне, и кнопки уже нажимаются."],[50,"Результат"],[51,"Действие"],[52,"Выбор"],[53,"Первый экран"],[54,"Путь клиента"],[55,"День 2"],[56,"Правки"],[57,"Вы говорите, что поправить"],[58,"Я меняю и показываю снова. В цену входят два круга правок."],[59,"День 3"],[60,"Тест"],[61,"Весь путь готов"],[62,"Отдаю ссылку, которую можно отправить клиентам, вопросы для разговора с ними и предварительную оценку разработки."],[63,"Посмотреть, как выглядит такая страница"],[64,"Работы"],[65,"Приложения, "],[66,"которые я собрал"],[67,"Нажмите на иконку. Каждое можно открыть и попробовать самому."],[68,"Все"],[69,"Запись и сервис"],[70,"Туризм и досуг"],[71,"Продажи"],[72,"Результат"],[73,"Что вы получите "],[74,"за $1 500"],[75,"Показываю на своём прототипе BabyLand: родитель сам собирает детский праздник и сразу видит цену. У вас будет такой же комплект про вашу идею."],[76,"Прототип в телефоне"],[77,"Прототип"],[78,"Путь клиента от входа до заказа, и всё нажимается."],[79,"Идея на одной странице"],[80,"Страница идеи"],[81,"Кто клиент, за что заплатит и почему вернётся."],[82,"Вопросы для клиентов"],[83,"Пять вопросов"],[84,"О чём спросить и на что смотреть."],[85,"Оценка разработки"],[86,"Оценка"],[87,"Что войдёт в первую версию, а что подождёт."],[88,"Два круга правок"],[89,"Правки"],[90,"Вы говорите, что не так. Я меняю и показываю снова."],[91,"Вход"],[92,"Программа"],[93,"Герой"],[94,"Стол"],[95,"Заявка"],[96,"Открыть BabyLand и попробовать"],[97,"Пример · BabyLand"],[98,"Праздник для ребёнка за три минуты"],[99,"Кто клиент"],[100,"Родители, которые готовят день рождения и не хотят неделю переписываться."],[101,"Почему вернётся"],[102,"Звёзды клуба за каждый праздник и скидка в день рождения."],[103,"Где деньги"],[104,"Стол, программа и герои складываются в одну смету. В примере вышло $471."],[105,"С чего начать"],[106,"Каталог с ценами, смета, которая считается сама, и заявка в Telegram."],[107,"Открыть страницу целиком"],[108,"Пример · BabyLand"],[109,"Пять вопросов родителям"],[110,"Расскажите, как вы готовили последний день рождения."],[111,"Что пришлось выяснять дольше всего?"],[112,"Соберите здесь праздник на девять детей и говорите вслух, что делаете."],[113,"Что вы сделаете с этой ценой дальше?"],[114,"Оставите заявку на свою дату?"],[115,"Похвала не считается. Считается заявка."],[116,"Пример · BabyLand"],[117,"Предварительная оценка"],[118,"Войдёт в первую версию"],[119,"Программы, герои и столы с ценами"],[120,"Смета, которая считается сама"],[121,"Клуб со звёздами"],[122,"Заявка в Telegram центра"],[123,"Подождёт"],[124,"Оплата в приложении"],[125,"Свободные даты без менеджера"],[126,"от $5 500"],[127,"от 2 недель по согласованному плану"],[128,"Пример · BabyLand"],[129,"Как идут правки"],[130,"Первый круг"],[131,"Цену видно только в конце"],[132,"Сумма теперь на каждом экране"],[133,"Второй круг"],[134,"Непонятно, много это или мало"],[135,"Рядом с суммой — цена на ребёнка"],[136,"Оба круга уже в цене."],[137,"Обсудить мой прототип · $1 500"],[139,"Не входят настоящие платежи, сервер и публикация в магазинах приложений: их считаем отдельно."],[140,"Результат"],[141,"Что вы получите "],[142,"за $490"],[143,"Показываю на своём прототипе BabyLand: прошёл путь родителя и нашёл три места, где он может остановиться. У вас будет такой же разбор вашего продукта."],[144,"Путь глазами клиента"],[145,"Путь"],[146,"Видео, где я прохожу его и говорю, на чём спотыкаюсь."],[147,"Три правки по порядку"],[148,"3 правки"],[149,"Что менять первым, вторым и третьим."],[150,"Эскиз первой правки"],[151,"Эскиз"],[152,"Рисунок, по которому понятно, что менять."],[153,"Способ проверить"],[154,"Проверка"],[155,"Что посчитать, чтобы увидеть разницу."],[159,"Первый экран"],[160,"Герои"],[161,"Заявка"],[162,"«Цена посчитается сама». А сколько выйдет примерно, здесь не видно."],[163,"Герой платный или уже входит в программу? Родитель не знает и откладывает выбор."],[164,"Кто ответит и надо ли платить сейчас? На этом экране ответа нет."],[165,"Пример · BabyLand"],[166,"Три правки по порядку"],[167,"Показать готовый праздник с ценой прямо на первом экране. Сейчас порядок цены виден только после выбора."],[168,"Написать на карточке героя, платный он или уже входит в программу."],[169,"Под кнопкой заявки сказать, кто ответит и что платить сейчас не нужно."],[170,"Первой идёт та, которую увидят все."],[171,"Пример · BabyLand"],[172,"Эскиз первой правки"],[173,"Праздник за"],[174,"три минуты"],[175,"Готовый праздник"],[176,"на 9 детей"],[178,"$52 на ребёнка"],[179,"Поменять под себя"],[180,"порядок цены виден сразу"],[181,"не с нуля, а с готового"],[182,"Пример · BabyLand"],[183,"Как понять, что стало лучше"],[184,"Что считаем"],[185,"Сколько родителей из ста, открывших приложение, дошли до сметы."],[186,"До правки"],[187,"Записываем это число за неделю."],[188,"После правки"],[189,"Смотрим то же число ещё неделю. Остальное пока не трогаем."],[190,"Если разницы нет"],[191,"Возвращаем как было и берём вторую правку."],[192,"Меняем одно за раз."],[193,"Заказать разбор · $490"],[195,"Если в течение 14 дней закажете прототип того же сценария, оплату разбора зачту полностью."],[196,"Новогодняя цена"],[197,"Воплотите мечту"],[198," в новом году"],[199,"Кофейня, школа, свой магазин. Расскажите, что давно хотели открыть, и через 24 часа после предоплаты первая версия откроется у вас в телефоне."],[200,"Впишите свою мечту"],[201,"Показать"],[202,"в шаре"],[203,"обычная цена "],[204,"$1 500"],[205,"$1 200"],[206,"за живой прототип, если внесёте предоплату "],[207,"по 31 января"],[208," включительно"],[209,"Воплотить мечту · $1 200"],[211,"Две части по "],[212,"$600"],[213,": до начала и после того, как приняли прототип."],[214,"толкните шар"],[215,"Цены"],[216,"Начать можно "],[217,"с любого шага"],[218,"Результат, цену и срок фиксируем до старта."],[219,"Для вашей идеи"],[220,"Живой прототип"],[221,"$1 500"],[222,"обычная цена "],[223,"$1 500"],[224,"новогодняя цена по 31 января"],[225,"3 рабочих дня"],[226,"с предоплаты"],[227,"первую версию увидите через 24 часа"],[228,"Идею трудно объяснить словами. Дам приложение, которое можно открыть и нажимать ещё до разработки."],[229,"Путь вашего клиента от входа до заказа. Экраны нажимаются и открываются на телефоне по ссылке."],[230,"Два круга правок: скажете, что не так, и я переделаю."],[231,"Ваша идея на одной странице: кто клиент, за что заплатит и почему вернётся."],[232,"Вопросы для разговора с клиентами и предварительная оценка разработки."],[233,"Посмотреть пример результата за $1 500"],[234,"Оплата двумя частями: "],[235,"$750"],[236," до начала и "],[237,"$750"],[238," после того, как приняли прототип."],[239,"Обсудить прототип"],[241,"Разбор продукта"],[242,"$490"],[243,"2 рабочих дня"],[244,"с оплаты"],[245,"зачту в цену прототипа"],[246,"Люди заходят, но не покупают? Найду, где вы их теряете."],[247,"Пройду путь вашего клиента от входа до заказа или оплаты."],[248,"Запишу видео с тремя правками: что менять первым, вторым и третьим."],[249,"Нарисую эскиз первой правки и скажу, как проверить, что стало лучше."],[250,"Посмотреть пример разбора"],[251,"Заказать разбор"],[253,"Запуск с AppHUB"],[254,"от $5 500"],[255,"от 2 недель по согласованному плану"],[256,"Идею проверили, пора дать людям рабочее приложение."],[257,"Решим, что войдёт в первую версию, а что подождёт."],[258,"Разработаем веб-приложение или мини-приложение в Telegram."],[259,"Подключим статистику, чтобы видеть, сколько людей дошли до заказа, и запустим."],[260,"Публикацию в магазинах приложений, приём платежей и сервер считаем отдельно."],[261,"Это нижняя граница. Точную смету и состав работ фиксируем до старта."],[262,"Получить оценку"],[264,"Если в течение 14 дней после разбора закажете прототип того же сценария, доплатите всего "],[265,"$1 010"],[267,"Оплату разбора зачту полностью."],[268,"Идея остаётся вашей"],[269,"Подпишу соглашение о неразглашении до того, как вы о ней расскажете."],[270,"Всё, что сделаю, ваше"],[271,"После оплаты файлы и права переходят к вам. Дальше можно идти с любой командой."],[272,"Скажу, где вижу слабое место"],[273,"Рост продаж не обещаю. Показываю, что мешает клиенту и как это проверить на людях."],[274,"Что будет дальше: вы пишете, я отвечаю лично, вместе решаем, что делаем и к какому дню. После этого пришлю счёт и условия. Оплата на счёт ИП или в USDT, договор и акт по запросу. До начала работы верну предоплату полностью. "],[275,"Все условия"],[276,"Бесплатно"],[277,"Хотите сначала подумать сами? ROCH AI за пару минут соберёт вашу идею на одной странице."],[279,"Отдельный подарок к прототипу"],[280,"Внутри — подарок для вашего прототипа"],[281,"Он ваш, если вы заказываете прототип в течение 48 часов после разбора. На цену и зачёт подарок не влияет."],[282,"Открыто для вас"],[286,"ROCH Motion — это живые эффекты для приложений. Вы выбираете 30 для своего прототипа, и они остаются вашими навсегда."],[287,"Нажмите, чтобы открыть"],[288,"Ваш код подарка"],[290,"Скопировать"],[291,"Выбрать свои 30 механик в ROCH Motion"],[292,"Эффект, который вы только что открыли, — один из них"],[293,"Обсудить прототип с подарком"],[295,"Кто это делает"],[297,"Игры, над которыми я работал, скачали "],[298,"больше миллиарда раз."],[322,"Роман Чернявский"],[323,"Я Роман Чернявский, придумываю и собираю приложения"],[324,"Продуктовый стратег, креативный директор, сооснователь AppHUB"],[325,"Больше десяти лет я работал над играми. Там у человека всего несколько секунд, чтобы заинтересоваться, понять, что нажать, и захотеть продолжить. В команде Bowmasters участвовал в выборе визуального направления и создании графики."],[326,"Теперь этот опыт работает на приложения для бизнеса. Я смотрю, чего хочет клиент, что мешает ему решиться и ради чего он вернётся."],[327,"Каждый прототип и разбор веду лично. Когда нужна разработка, подключаю AppHUB. С готовым прототипом можно пойти и к своей команде."],[329,"Портфолио дизайнера"],[330,"Изобретатель "],[331,"с детства."],[332,"В детстве я собирал из старых деталей, дерева и фанеры всё, что мог себе представить."],[333,"Я изобретаю до сих пор. Изменились инструменты, материалы и масштаб задач."],[334,"Видеть скрытый потенциал."],[335,"Соединять неочевидное."],[336,"Создавать то, чего ещё не существует."],[337,"Узнать мою историю"],[339,"Частые вопросы"],[340,"Что спрашивают "],[341,"до старта"],[342,"Что именно я получу за "],[343,"$1 500"],[345,"Приложение, которое открывается в телефоне по ссылке или QR-коду: весь путь вашего клиента от входа до заказа. К нему одна страница с вашей идеей, вопросы для клиентов и предварительная оценка разработки. "],[346,"Посмотреть на примере"],[347,"Что именно я получу за "],[348,"$490"],[350,"Видео, где я прохожу путь вашего клиента, три правки по порядку и эскиз первой. И способ проверить, что стало лучше. "],[351,"Посмотреть на примере"],[352,"Что понадобится от меня?"],[353,"Ссылка на продукт или запись экрана и одна цель, например подтверждение записи. Если знаете, на каком шаге люди уходят, пришлите и эти цифры."],[354,"Почему первая версия через 24 часа, а срок 3 рабочих дня?"],[355,"Через сутки вы открываете первую версию, и главные кнопки уже нажимаются. Остальное время уходит на ваши правки и на весь путь клиента до заказа. И 24 часа, и 3 рабочих дня считаются с предоплаты."],[356,"А если первая версия мне не понравится?"],[357,"Скажете, что не так, и я переделаю. В цену входят два круга правок того же пути. Новую идею или ещё один путь посчитаю отдельно и до начала работы."],[358,"Нужно ли готовить техническое задание?"],[359,"Нет. Хватит пары слов или голосового. Остальное спрошу сам: кто ваш клиент и что он хочет сделать."],[360,"Чем прототип отличается от готового приложения?"],[361,"Прототип выглядит и нажимается как настоящее приложение, его можно показать клиентам. Но данные в нём для примера, а настоящих платежей и сервера пока нет. Их делают при разработке и считают отдельно."],[362,"Как понять, что идея нужна людям?"],[363,"Заранее выберем действие, по которому это видно. Например, человек просит посчитать цену или соглашается на платный пробный запуск. Вы показываете прототип своим клиентам, вопросы для них готовлю я. Смотрим не на то, что люди хвалят, а на то, что они делают."],[364,"Что делать, когда прототип готов?"],[365,"Показать его клиентам и решить, что дальше. Если люди соглашаются, можно начинать разработку: у своей команды или у AppHUB. Предварительная оценка у вас уже будет."],[366,"Обязательно ли начинать с разбора?"],[367,"Нет. Если знаете, что хотите сделать, начнём сразу с прототипа. Разбор нужен, когда приложение уже работает, а люди уходят."],[368,"А если после разбора захочу прототип?"],[369,"Закажите прототип того же сценария в течение 14 дней, и доплатите только "],[370,"$1 010"],[371,". Оплату разбора зачту полностью."],[372,"Кто увидит мою идею и чей будет результат?"],[373,"Подпишу соглашение о неразглашении до того, как вы расскажете об идее. После оплаты файлы и права ваши. В портфолио покажу работу, только если вы согласны."],[374,"Как оплатить?"],[375,"На счёт ИП по выставленному счёту или в USDT. Разбор оплачивается до начала работы. Прототип — двумя частями: 50 % до начала и 50 % после того, как вы его приняли. Если передумаете до начала работы, верну предоплату полностью."],[376,"Первый шаг"],[377,"Расскажите, что хотите создать. "],[378,"Завтра откроете первую версию."],[379,"Напишите пару слов или пришлите голосовое. Отвечу лично: с чего начнём и к какому дню соберу первую версию."],[380,"Расскажите об идее · 3 шага"],[382,"Написать Роману в Telegram"],[383,"Разбор и прототип веду лично, поэтому беру немного проектов одновременно."],[384,"или выберите время встречи в календаре"],[385,"Сначала попробовать бесплатно в ROCH AI"],[387,"Готовые эффекты — для тех, кто строит сам"],[389,"Нейросеть разберёт ваш экран по скриншоту, есть бесплатная версия"],[391,"Разработка под ключ и конструкторы AppHUB Link, BuildOS"],[396,"Пример: идея на одной странице"],[397,"Заявка"],[398,"Все условия"],[399,"Роман Чернявский, ROCH. Придумываю и собираю приложения"],[401,"Похожую задачу можно проверить на прототипе"],[402,"Живой прототип: путь клиента от входа до заказа, 3 рабочих дня."],[403,"Попробовать приложение"],[404,"Обсудить похожую задачу"],[405,"Расскажите о задаче своими словами или заполните короткий бриф."],[406,"Понравился пример"],[407,"Убрать"],[408,"Формат"],[409,"Разбор продукта"],[410,"$490"],[411,"Живой прототип"],[412,"$1 500"],[413,"Запуск с AppHUB"],[414,"от $5 500"],[415,"Нужен совет по выбору"],[416,"О задаче "],[417,"необязательно"],[418,"Куда вам ответить?"],[419,"Отправить"],[421,"Платить сейчас не нужно: сначала отвечу лично, потом пришлю условия и счёт. Мне придут только этот текст и контакт."],[422,"Продолжить в Telegram"],[423,"Заполнить бриф · 3 шага"],[424,"По почте"],[425,"Скопировать"],[426,"Ваш проект"],[427,"На каком вы этапе?"],[428,"Есть идея"],[429,"Есть прототип"],[430,"Есть работающий продукт"],[431,"Кто ваш клиент? "],[432,"необязательно"],[433,"Понравился пример"],[434,"Убрать"],[435,"Задача клиента"],[436,"необязательно"],[437,"необязательно"],[438,"Ссылка на материалы "],[439,"необязательно"],[440,"Пароли и доступы присылать не нужно."],[441,"Условия работы"],[442,"Формат"],[443,"Разбор продукта"],[444,"$490"],[445,"Живой прототип"],[446,"$1 500"],[447,"Запуск с AppHUB"],[448,"от $5 500"],[449,"Нужен совет по выбору"],[450,"Когда хотите начать?"],[451,"Срок гибкий"],[452,"В ближайшую неделю"],[453,"В течение месяца"],[454,"В ближайшие 3 месяца"],[455,"Как к вам обращаться? "],[456,"необязательно"],[457,"Назад"],[458,"Далее"],[460,"Проверьте сообщение"],[461,"Текст можно править. Оставьте контакт и отправьте, я отвечу лично."],[462,"Текст сообщения"],[463,"Куда вам ответить?"],[464,"Отправить"],[466,"Платить сейчас не нужно: сначала отвечу лично, потом пришлю условия и счёт. Мне придут только этот текст и контакт."],[468,"По почте"],[469,"Скопировать"],[470,"Для Telegram и почты текст длинный, поэтому приложение откроется без него. Мы скопируем сообщение, останется его вставить."],[471,"Изменить ответы"],[472,"Заполнить заново"],[473,"Скачать .txt"],[474,"Сообщение у меня"],[475,"Отвечу лично:"],[476,"Вернуться на сайт"],[477,"Исправить контакт"],[480,"Прототип"],[481,"$1 500"],[482,"Обсудить"]]}</script>
+<script type="application/json" id="ruSrc">{"t":[[2,"Как"],[3,"Работы"],[4,"Цены"],[5,"Кто"],[6,"Вопросы"],[7,"Заявка"],[8,"Роман Чернявский"],[9,"Продуктовый дизайнер и арт‑директор"],[15,"Вы получите экраны приложения, которые открываются в телефоне и нажимаются. Показывайте их клиентам ещё до разработки."],[16,"24 часа"],[17,"первая версия"],[18,"3 рабочих дня"],[19,"прототип с правками"],[20,"$1 500"],[21,"$1 500"],[22,"вся цена"],[23,"Есть идея"],[24,"Есть продукт"],[25,"Впишите свою идею"],[26,"Показать"],[27,"в телефоне"],[28,"Обсудить прототип · $1 500"],[30,"Смотреть примеры"],[31,"10+ лет в играх: от художника до арт-директора. Kick the Buddy, Bowmasters и другие игры скачали больше миллиарда раз."],[32,"Как это происходит"],[33,"Сегодня идея. "],[34,"Завтра она в телефоне."],[35,"Пример разговора"],[36,"ТЗ у меня пока нет"],[37,"И не нужно. Расскажите голосом"],[39,"Кофейня у моря."],[40," Гость заказывает с пляжа и забирает без очереди"],[41,"Зашёл"],[42,"Выбрал"],[43,"Оплата"],[44,"Заказ"],[45,"Записал. Завтра откроете в телефоне"],[46,"Первые 24 часа"],[47,"Цель"],[48,"Рисую путь клиента и собираю первую версию"],[49,"Вы пишете пару слов или наговариваете голосовое. Через сутки первая версия открывается у вас в телефоне, и кнопки уже нажимаются."],[50,"Результат"],[51,"Действие"],[52,"Выбор"],[53,"Первый экран"],[54,"Путь клиента"],[55,"День 2"],[56,"Правки"],[57,"Вы говорите, что поправить"],[58,"Я меняю и показываю снова. В цену входят два круга правок."],[59,"День 3"],[60,"Тест"],[61,"Весь путь готов"],[62,"Отдаю ссылку, которую можно отправить клиентам, вопросы для разговора с ними и предварительную оценку разработки."],[63,"Посмотреть, как выглядит такая страница"],[64,"Работы"],[65,"Приложения, "],[66,"которые я собрал"],[67,"Здесь есть ресторан, клиника, отель, цветочный магазин и фитнес. Нажмите на иконку, откройте приложение и попробуйте сами."],[68,"Все"],[69,"Запись и сервис"],[70,"Туризм и досуг"],[71,"Продажи"],[72,"Результат"],[73,"Что вы получите "],[74,"за $1 500"],[75,"Показываю на своём прототипе BabyLand: родитель сам собирает детский праздник и сразу видит цену. У вас будет такой же комплект про вашу идею."],[76,"Прототип в телефоне"],[77,"Прототип"],[78,"Путь клиента от входа до заказа, и всё нажимается."],[79,"Идея на одной странице"],[80,"Страница идеи"],[81,"Кто клиент, за что заплатит и почему вернётся."],[82,"Вопросы для клиентов"],[83,"Пять вопросов"],[84,"О чём спросить и на что смотреть."],[85,"Оценка разработки"],[86,"Оценка"],[87,"Что войдёт в первую версию, а что подождёт."],[88,"Два круга правок"],[89,"Правки"],[90,"Вы говорите, что не так. Я меняю и показываю снова."],[91,"Вход"],[92,"Программа"],[93,"Герой"],[94,"Стол"],[95,"Заявка"],[96,"Открыть BabyLand и попробовать"],[97,"Пример · BabyLand"],[98,"Праздник для ребёнка за три минуты"],[99,"Кто клиент"],[100,"Родители, которые готовят день рождения и не хотят неделю переписываться."],[101,"Почему вернётся"],[102,"Звёзды клуба за каждый праздник и скидка в день рождения."],[103,"Где деньги"],[104,"Стол, программа и герои складываются в одну смету. В примере вышло $471."],[105,"С чего начать"],[106,"Каталог с ценами, смета, которая считается сама, и заявка в Telegram."],[107,"Открыть страницу целиком"],[108,"Пример · BabyLand"],[109,"Пять вопросов родителям"],[110,"Расскажите, как вы готовили последний день рождения."],[111,"Что пришлось выяснять дольше всего?"],[112,"Соберите здесь праздник на девять детей и говорите вслух, что делаете."],[113,"Что вы сделаете с этой ценой дальше?"],[114,"Оставите заявку на свою дату?"],[115,"Похвала не считается. Считается заявка."],[116,"Пример · BabyLand"],[117,"Предварительная оценка"],[118,"Войдёт в первую версию"],[119,"Программы, герои и столы с ценами"],[120,"Смета, которая считается сама"],[121,"Клуб со звёздами"],[122,"Заявка в Telegram центра"],[123,"Подождёт"],[124,"Оплата в приложении"],[125,"Свободные даты без менеджера"],[126,"от $5 500"],[127,"от 2 недель по согласованному плану"],[128,"Пример · BabyLand"],[129,"Как идут правки"],[130,"Первый круг"],[131,"Цену видно только в конце"],[132,"Сумма теперь на каждом экране"],[133,"Второй круг"],[134,"Непонятно, много это или мало"],[135,"Рядом с суммой — цена на ребёнка"],[136,"Оба круга уже в цене."],[137,"Обсудить мой прототип · $1 500"],[139,"Не входят настоящие платежи, сервер и публикация в магазинах приложений: их считаем отдельно."],[140,"Результат"],[141,"Что вы получите "],[142,"за $490"],[143,"Показываю на своём прототипе BabyLand: прошёл путь родителя и нашёл три места, где он может остановиться. У вас будет такой же разбор вашего продукта."],[144,"Путь глазами клиента"],[145,"Путь"],[146,"Видео, где я прохожу его и говорю, на чём спотыкаюсь."],[147,"Три правки по порядку"],[148,"3 правки"],[149,"Что менять первым, вторым и третьим."],[150,"Эскиз первой правки"],[151,"Эскиз"],[152,"Рисунок, по которому понятно, что менять."],[153,"Способ проверить"],[154,"Проверка"],[155,"Что посчитать, чтобы увидеть разницу."],[159,"Первый экран"],[160,"Герои"],[161,"Заявка"],[162,"«Цена посчитается сама». А сколько выйдет примерно, здесь не видно."],[163,"Герой платный или уже входит в программу? Родитель не знает и откладывает выбор."],[164,"Кто ответит и надо ли платить сейчас? На этом экране ответа нет."],[165,"Пример · BabyLand"],[166,"Три правки по порядку"],[167,"Показать готовый праздник с ценой прямо на первом экране. Сейчас порядок цены виден только после выбора."],[168,"Написать на карточке героя, платный он или уже входит в программу."],[169,"Под кнопкой заявки сказать, кто ответит и что платить сейчас не нужно."],[170,"Первой идёт та, которую увидят все."],[171,"Пример · BabyLand"],[172,"Эскиз первой правки"],[173,"Праздник за"],[174,"три минуты"],[175,"Готовый праздник"],[176,"на 9 детей"],[178,"$52 на ребёнка"],[179,"Поменять под себя"],[180,"порядок цены виден сразу"],[181,"не с нуля, а с готового"],[182,"Пример · BabyLand"],[183,"Как понять, что стало лучше"],[184,"Что считаем"],[185,"Сколько родителей из ста, открывших приложение, дошли до сметы."],[186,"До правки"],[187,"Записываем это число за неделю."],[188,"После правки"],[189,"Смотрим то же число ещё неделю. Остальное пока не трогаем."],[190,"Если разницы нет"],[191,"Возвращаем как было и берём вторую правку."],[192,"Меняем одно за раз."],[193,"Заказать разбор · $490"],[195,"Если в течение 14 дней закажете прототип того же сценария, оплату разбора зачту полностью."],[196,"Новогодняя цена"],[197,"Воплотите мечту"],[198," в новом году"],[199,"Кофейня, школа, свой магазин. Расскажите, что давно хотели открыть, и через 24 часа после предоплаты первая версия откроется у вас в телефоне."],[200,"Впишите свою мечту"],[201,"Показать"],[202,"в шаре"],[203,"обычная цена "],[204,"$1 500"],[205,"$1 200"],[206,"за живой прототип, если внесёте предоплату "],[207,"по 31 января"],[208," включительно"],[209,"Воплотить мечту · $1 200"],[211,"Две части по "],[212,"$600"],[213,": до начала и после того, как приняли прототип."],[214,"толкните шар"],[215,"Цены"],[216,"Начать можно "],[217,"с любого шага"],[218,"Результат, цену и срок фиксируем до старта."],[219,"Для вашей идеи"],[220,"Живой прототип"],[221,"$1 500"],[222,"обычная цена "],[223,"$1 500"],[224,"новогодняя цена по 31 января"],[225,"3 рабочих дня"],[226,"с предоплаты"],[227,"первую версию увидите через 24 часа"],[228,"Идею трудно объяснить словами. Дам приложение, которое можно открыть и нажимать ещё до разработки."],[229,"Путь вашего клиента от входа до заказа. Экраны нажимаются и открываются на телефоне по ссылке."],[230,"Два круга правок: скажете, что не так, и я переделаю."],[231,"Ваша идея на одной странице: кто клиент, за что заплатит и почему вернётся."],[232,"Вопросы для разговора с клиентами и предварительная оценка разработки."],[233,"Посмотреть пример результата за $1 500"],[234,"Оплата двумя частями: "],[235,"$750"],[236," до начала и "],[237,"$750"],[238," после того, как приняли прототип."],[239,"Обсудить прототип"],[241,"Разбор продукта"],[242,"$490"],[243,"2 рабочих дня"],[244,"с оплаты"],[245,"зачту в цену прототипа"],[246,"Люди заходят, но не покупают? Найду, где вы их теряете."],[247,"Пройду путь вашего клиента от входа до заказа или оплаты."],[248,"Запишу видео с тремя правками: что менять первым, вторым и третьим."],[249,"Нарисую эскиз первой правки и скажу, как проверить, что стало лучше."],[250,"Посмотреть пример разбора"],[251,"Заказать разбор"],[253,"Запуск с AppHUB"],[254,"от $5 500"],[255,"от 2 недель по согласованному плану"],[256,"Идею проверили, пора дать людям рабочее приложение."],[257,"Решим, что войдёт в первую версию, а что подождёт."],[258,"Разработаем веб-приложение или мини-приложение в Telegram."],[259,"Подключим статистику, чтобы видеть, сколько людей дошли до заказа, и запустим."],[260,"Публикацию в магазинах приложений, приём платежей и сервер считаем отдельно."],[261,"Это нижняя граница. Точную смету и состав работ фиксируем до старта."],[262,"Откройте то, что AppHUB уже запустил: "],[263,"вишлист MyGift"],[264," и "],[265,"конструктор визиток AppHUB Link"],[266," работают в Telegram."],[267,"Получить оценку"],[269,"Если в течение 14 дней после разбора закажете прототип того же сценария, доплатите всего "],[270,"$1 010"],[272,"Оплату разбора зачту полностью."],[273,"Идея остаётся вашей"],[274,"Подпишу соглашение о неразглашении до того, как вы о ней расскажете."],[275,"Всё, что сделаю, ваше"],[276,"После оплаты файлы и права переходят к вам. Дальше можно идти с любой командой."],[277,"Скажу, где вижу слабое место"],[278,"Рост продаж не обещаю. Показываю, что мешает клиенту и как это проверить на людях."],[279,"Что будет дальше: вы пишете, я отвечаю лично, вместе решаем, что делаем и к какому дню. После этого пришлю счёт и условия. Оплата на счёт ИП или в USDT, договор и акт по запросу. До начала работы верну предоплату полностью. "],[280,"Все условия"],[281,"Бесплатно"],[282,"Хотите сначала подумать сами? ROCH AI за пару минут соберёт вашу идею на одной странице."],[284,"Подарок после разбора"],[285,"Закажете прототип в течение 48 часов после разбора, и я добавлю к нему 30 живых эффектов"],[286,"Эффекты из моей библиотеки ROCH Motion останутся вашими навсегда. На цену и зачёт разбора подарок не влияет."],[287,"Открыто для вас"],[289,"ROCH Motion — это живые эффекты для приложений. Вы выбираете 30 для своего прототипа, и они остаются вашими навсегда."],[290,"Посмотреть подарок"],[291,"Ваш код подарка"],[293,"Скопировать"],[294,"Выбрать свои 30 механик в ROCH Motion"],[295,"Эффект, который вы только что открыли, — один из них"],[296,"Обсудить прототип с подарком"],[298,"Кто это делает"],[300,"Игры, над которыми я работал, скачали "],[301,"больше миллиарда раз."],[325,"Роман Чернявский"],[326,"Я Роман Чернявский, придумываю и собираю приложения"],[327,"Продуктовый дизайнер и арт‑директор, сооснователь AppHUB"],[328,"Больше десяти лет я работал над играми. Там у человека всего несколько секунд, чтобы заинтересоваться, понять, что нажать, и захотеть продолжить. В команде Bowmasters участвовал в выборе визуального направления и создании графики."],[329,"Теперь этот опыт работает на приложения для бизнеса. Я смотрю, чего хочет клиент, что мешает ему решиться и ради чего он вернётся."],[330,"Каждый прототип и разбор веду лично. Когда нужна разработка, подключаю AppHUB. С готовым прототипом можно пойти и к своей команде."],[332,"Портфолио и условия для компаний"],[333,"Изобретатель "],[334,"с детства."],[335,"В детстве я собирал из старых деталей, дерева и фанеры всё, что мог себе представить."],[336,"Я изобретаю до сих пор. Изменились инструменты, материалы и масштаб задач."],[337,"Видеть скрытый потенциал."],[338,"Соединять неочевидное."],[339,"Создавать то, чего ещё не существует."],[340,"Узнать мою историю"],[342,"Частые вопросы"],[343,"Что спрашивают "],[344,"до старта"],[345,"Что именно я получу за "],[346,"$1 500"],[348,"Приложение, которое открывается в телефоне по ссылке или QR-коду: весь путь вашего клиента от входа до заказа. К нему одна страница с вашей идеей, вопросы для клиентов и предварительная оценка разработки. "],[349,"Посмотреть на примере"],[350,"Что именно я получу за "],[351,"$490"],[353,"Видео, где я прохожу путь вашего клиента, три правки по порядку и эскиз первой. И способ проверить, что стало лучше. "],[354,"Посмотреть на примере"],[355,"Что понадобится от меня?"],[356,"Ссылка на продукт или запись экрана и одна цель, например подтверждение записи. Если знаете, на каком шаге люди уходят, пришлите и эти цифры."],[357,"Почему первая версия через 24 часа, а срок 3 рабочих дня?"],[358,"Через сутки вы открываете первую версию, и главные кнопки уже нажимаются. Остальное время уходит на ваши правки и на весь путь клиента до заказа. И 24 часа, и 3 рабочих дня считаются с предоплаты."],[359,"А если первая версия мне не понравится?"],[360,"Скажете, что не так, и я переделаю. В цену входят два круга правок того же пути. Новую идею или ещё один путь посчитаю отдельно и до начала работы."],[361,"Нужно ли готовить техническое задание?"],[362,"Нет. Хватит пары слов или голосового. Остальное спрошу сам: кто ваш клиент и что он хочет сделать."],[363,"Чем прототип отличается от готового приложения?"],[364,"Прототип выглядит и нажимается как настоящее приложение, его можно показать клиентам. Но данные в нём для примера, а настоящих платежей и сервера пока нет. Их делают при разработке и считают отдельно."],[365,"Как понять, что идея нужна людям?"],[366,"Заранее выберем действие, по которому это видно. Например, человек просит посчитать цену или соглашается на платный пробный запуск. Вы показываете прототип своим клиентам, вопросы для них готовлю я. Смотрим не на то, что люди хвалят, а на то, что они делают."],[367,"Что делать, когда прототип готов?"],[368,"Показать его клиентам и решить, что дальше. Если люди соглашаются, можно начинать разработку: у своей команды или у AppHUB. Предварительная оценка у вас уже будет."],[369,"Обязательно ли начинать с разбора?"],[370,"Нет. Если знаете, что хотите сделать, начнём сразу с прототипа. Разбор нужен, когда приложение уже работает, а люди уходят."],[371,"А если после разбора захочу прототип?"],[372,"Закажите прототип того же сценария в течение 14 дней, и доплатите только "],[373,"$1 010"],[374,". Оплату разбора зачту полностью."],[375,"Кто увидит мою идею и чей будет результат?"],[376,"Подпишу соглашение о неразглашении до того, как вы расскажете об идее. После оплаты файлы и права ваши. В портфолио покажу работу, только если вы согласны."],[377,"Как оплатить?"],[378,"На счёт ИП по выставленному счёту или в USDT. Разбор оплачивается до начала работы. Прототип — двумя частями: 50 % до начала и 50 % после того, как вы его приняли. Если передумаете до начала работы, верну предоплату полностью."],[379,"Первый шаг"],[380,"Расскажите, что хотите создать. "],[381,"Завтра откроете первую версию."],[382,"Напишите пару слов или пришлите голосовое. Отвечу лично: с чего начнём и к какому дню соберу первую версию."],[383,"Расскажите об идее · 3 шага"],[385,"Написать Роману в Telegram"],[386,"Разбор и прототип веду лично. Разработку берёт AppHUB, студия, в которой я сооснователь, или ваша команда."],[387,"или выберите время встречи в календаре"],[388,"Сначала попробовать бесплатно в ROCH AI"],[390,"Готовые эффекты — для тех, кто строит сам"],[392,"Нейросеть разберёт ваш экран по скриншоту, есть бесплатная версия"],[394,"Разработка под ключ и конструкторы AppHUB Link и AppHUB OS Builder"],[399,"Пример: идея на одной странице"],[400,"Заявка"],[401,"Все условия"],[402,"Роман Чернявский, продуктовый дизайнер и арт‑директор"],[404,"Похожую задачу можно проверить на прототипе"],[405,"Живой прототип: путь клиента от входа до заказа, 3 рабочих дня."],[406,"Попробовать приложение"],[407,"Обсудить похожую задачу"],[408,"Расскажите о задаче своими словами или заполните короткий бриф."],[409,"Понравился пример"],[410,"Убрать"],[411,"Формат"],[412,"Разбор продукта"],[413,"$490"],[414,"Живой прототип"],[415,"$1 500"],[416,"Запуск с AppHUB"],[417,"от $5 500"],[418,"Нужен совет по выбору"],[419,"О задаче "],[420,"необязательно"],[421,"Куда вам ответить?"],[422,"Отправить"],[424,"Платить сейчас не нужно: сначала отвечу лично, потом пришлю условия и счёт. Мне придут только этот текст и контакт."],[425,"Продолжить в Telegram"],[426,"Заполнить бриф · 3 шага"],[427,"По почте"],[428,"Скопировать"],[429,"Ваш проект"],[430,"На каком вы этапе?"],[431,"Есть идея"],[432,"Есть прототип"],[433,"Есть работающий продукт"],[434,"Кто ваш клиент? "],[435,"необязательно"],[436,"Понравился пример"],[437,"Убрать"],[438,"Задача клиента"],[439,"необязательно"],[440,"необязательно"],[441,"Ссылка на материалы "],[442,"необязательно"],[443,"Пароли и доступы присылать не нужно."],[444,"Условия работы"],[445,"Формат"],[446,"Разбор продукта"],[447,"$490"],[448,"Живой прототип"],[449,"$1 500"],[450,"Запуск с AppHUB"],[451,"от $5 500"],[452,"Нужен совет по выбору"],[453,"Когда хотите начать?"],[454,"Срок гибкий"],[455,"В ближайшую неделю"],[456,"В течение месяца"],[457,"В ближайшие 3 месяца"],[458,"Как к вам обращаться? "],[459,"необязательно"],[460,"Назад"],[461,"Далее"],[463,"Проверьте сообщение"],[464,"Текст можно править. Оставьте контакт и отправьте, я отвечу лично."],[465,"Текст сообщения"],[466,"Куда вам ответить?"],[467,"Отправить"],[469,"Платить сейчас не нужно: сначала отвечу лично, потом пришлю условия и счёт. Мне придут только этот текст и контакт."],[471,"По почте"],[472,"Скопировать"],[473,"Для Telegram и почты текст длинный, поэтому приложение откроется без него. Мы скопируем сообщение, останется его вставить."],[474,"Изменить ответы"],[475,"Заполнить заново"],[476,"Скачать .txt"],[477,"Сообщение у меня"],[478,"Отвечу лично:"],[479,"Вернуться на сайт"],[480,"Исправить контакт"],[483,"Прототип"],[484,"$1 500"],[485,"Обсудить"]]}</script>
 <!-- ============ ЕДИНЫЙ ИСТОЧНИК ЦЕН И СРОКОВ ============
      Менять цены только здесь: страница сама подставляет их во все блоки, кнопки, бриф и сообщения, RU и EN.
      После правки: node docs/catalog/check.mjs — страж покажет, где в статическом тексте осталась старая сумма.
@@ -3457,7 +3463,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "Рядом с суммой — цена на ребёнка":"The price per child is next to the total",
     "Не входят настоящие платежи, сервер и публикация в магазинах приложений: их считаем отдельно.":"Real payments, a server and app store release are not included. They’re quoted separately.",
     "Роман Чернявский · ROCH":"Roman Chernyavsky · ROCH",
-    "Портфолио дизайнера":"Designer portfolio",
+    "Портфолио и условия для компаний":"Portfolio and terms for companies",
     "3 дня":"3 days",
     "ROCH — на главную":"ROCH — home","Для кого":"Audience","Навигация":"Navigation",
     "Как":"How","Цены":"Pricing","Вопросы":"FAQ",
@@ -3496,6 +3502,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "Подключим статистику, чтобы видеть, сколько людей дошли до заказа, и запустим.":"We’ll set up analytics to see how many people get as far as ordering, then launch.",
     "Публикацию в магазинах приложений, приём платежей и сервер считаем отдельно.":"App store release, payments and the server are quoted separately.",
     "Это нижняя граница. Точную смету и состав работ фиксируем до старта.":"This is the starting price. We agree on the exact quote and scope before we start.",
+    "Откройте то, что AppHUB уже запустил:":"Open what AppHUB has already launched:","вишлист MyGift":"the MyGift wishlist","и":"and","конструктор визиток AppHUB Link":"the AppHUB Link card builder","работают в Telegram.":"both run in Telegram.",
     "Если в течение 14 дней после разбора закажете прототип того же сценария, доплатите всего":"Order a prototype of the same customer flow within 14 days of your review and pay only",
     "Идея остаётся вашей":"Your idea stays yours",
     "Подпишу соглашение о неразглашении до того, как вы о ней расскажете.":"I’ll sign a non-disclosure agreement before you tell me about it.",
@@ -3519,7 +3526,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "Попробовать":"Try it",
     "Приложения,":"Apps",
     "которые я собрал":"I’ve built",
-    "Нажмите на иконку. Каждое можно открыть и попробовать самому.":"Pick an app. You can open and try each one yourself.",
+    "Здесь есть ресторан, клиника, отель, цветочный магазин и фитнес. Нажмите на иконку, откройте приложение и попробуйте сами.":"There is a restaurant, a clinic, a hotel, a flower shop and a fitness app. Pick one, open it and try it yourself.",
     "Расскажите, что хотите создать.":"Tell me what you want to create.",
     "Покажите мне ваш продукт.":"Show me your product.","Скажу, что изменить первым.":"I’ll tell you what to change first.",
     "Завтра откроете первую версию.":"Open the first version tomorrow.",
@@ -3537,7 +3544,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "да":"yes",
     "Оплату разбора зачту полностью.":"The review fee is credited in full.",
     "Каждый прототип и разбор веду лично. Когда нужна разработка, подключаю AppHUB. С готовым прототипом можно пойти и к своей команде.":"I run every prototype and review myself. When it’s time for development, I bring in AppHUB. You can also take the finished prototype to your own team.",
-    "Продуктовый стратег, креативный директор, сооснователь AppHUB":"Product strategist, creative director, co-founder of AppHUB",
+    "Продуктовый дизайнер и арт‑директор, сооснователь AppHUB":"Product designer and art director, co‑founder of AppHUB",
     "Что именно я получу за":"What exactly do I get for",
     "Приложение, которое открывается в телефоне по ссылке или QR-коду: весь путь вашего клиента от входа до заказа. К нему одна страница с вашей идеей, вопросы для клиентов и предварительная оценка разработки.":"An app that opens on a phone via a link or a QR code: your customer’s whole journey from the first screen to the order. It comes with your idea on one page, questions for customers and a preliminary development estimate.",
     "Посмотреть на примере":"See an example",
@@ -3598,7 +3605,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
 "Запустить прототип":"Launch the prototype",
 "Готовые эффекты — для тех, кто строит сам":"Ready-made effects for people who build their own",
 "Аудит и геймификация продукта, который уже работает":"Audit and gamification for a product that already runs",
-"Разработка под ключ и конструкторы AppHUB Link, BuildOS":"Full app development, plus two builders: AppHUB Link and BuildOS",
+"Разработка под ключ и конструкторы AppHUB Link и AppHUB OS Builder":"Full app development, plus two builders: AppHUB Link and AppHUB OS Builder",
     "Сколько ждать":"How long it takes","Двигайте время —":"Move the time —","смотрите, что получите":"see what you get",
     "◆ Идея владельца":"◆ The owner's idea",
     "«Хочу, чтобы клиенты записывались сами, копили баллы и приводили подруг»":"“I want clients to book on their own, collect points and bring their friends”",
@@ -3615,11 +3622,10 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "$1 500":"$1,500",
     "Работы":"Work",
     "Разработка":"Development",
-    "Внутри — подарок для вашего прототипа":"There’s a gift inside for your prototype",
-    "Открыть секретный бонус":"Open the secret bonus",
+    "Закажете прототип в течение 48 часов после разбора, и я добавлю к нему 30 живых эффектов":"Book a prototype within 48 hours of your review and I’ll add 30 live effects to it",
     "Открыто для вас":"Unlocked for you",
     "ROCH Motion — это живые эффекты для приложений. Вы выбираете 30 для своего прототипа, и они остаются вашими навсегда.":"ROCH Motion is a library of live effects for apps. You pick 30 for your prototype, and they stay yours forever.",
-    "Нажмите, чтобы открыть":"Tap to open",
+    "Посмотреть подарок":"See the gift",
     "Ролик":"Reel",
     "История":"Story",
     "ROCH — Роман Чернявский":"ROCH — Roman Chernyavsky",
@@ -3636,7 +3642,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "Роман, привет! Пишу с сайта roch-art.com.":"Hi Roman! I’m writing from roch-art.com.",
     "Бриф":"Brief",
     "Что у вас есть":"What you have",
-    "Придумываю и собираю приложения":"I design and prototype apps",
+    "Продуктовый дизайнер и арт‑директор":"Product designer and art director",
 "Впишите свою идею":"Type your own idea",
     "Что хотите запустить?":"What do you want to launch?",
 "Кофейня у моря":"Coffee by the sea",
@@ -3691,8 +3697,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "Получить оценку":"Get an estimate",
     ". Останется доплатить":". The remaining balance is",
     "Останется доплатить":"Remaining balance",
-    "Отдельный подарок к прототипу":"A separate gift with the prototype",
-    "Он ваш, если вы заказываете прототип в течение 48 часов после разбора. На цену и зачёт подарок не влияет.":"It’s yours if you book a prototype within 48 hours of your review. It doesn’t change the price or the review credit.",
+    "Подарок после разбора":"A gift after your review",
+    "Эффекты из моей библиотеки ROCH Motion останутся вашими навсегда. На цену и зачёт разбора подарок не влияет.":"The effects come from my ROCH Motion library and stay yours forever. The gift doesn’t change the price or the review credit.",
     "Обсудить прототип с подарком":"Discuss a prototype with the gift",
     "AppHUB":"AppHUB",
     "Что будет дальше: вы пишете, я отвечаю лично, вместе решаем, что делаем и к какому дню. После этого пришлю счёт и условия. Оплата на счёт ИП или в USDT, договор и акт по запросу. До начала работы верну предоплату полностью.":"What happens next: you write, I reply personally, and we agree on what we’re making and by when. Then I send the invoice and the terms. Pay by bank transfer or in USDT, with a contract and a signed acceptance certificate on request. Cancel before work starts and I’ll refund the prepayment in full.",
@@ -3701,7 +3707,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "На счёт ИП по выставленному счёту или в USDT. Разбор оплачивается до начала работы. Прототип — двумя частями: 50 % до начала и 50 % после того, как вы его приняли. Если передумаете до начала работы, верну предоплату полностью.":"By bank transfer against an invoice, or in USDT. A review is paid before work starts. A prototype is paid in two parts: 50% before the start and 50% after you accept it. If you change your mind before work starts, I return your money in full.",
     "Первый шаг":"First step",
     "Заполнить бриф · 3 шага":"Start a 3-step brief",
-    "Разбор и прототип веду лично, поэтому беру немного проектов одновременно.":"I run reviews and prototypes personally, so I take only a few projects at a time.",
+    "Разбор и прототип веду лично. Разработку берёт AppHUB, студия, в которой я сооснователь, или ваша команда.":"I run reviews and prototypes personally. Development goes to AppHUB, the studio I co-founded, or to your own team.",
     "ROCH · дизайн и прототипы приложений — Roman Chernyavsky · roch-art.com":"ROCH · app design and prototypes — Roman Chernyavsky · roch-art.com",
     "Обсудить проект":"Discuss your project",
     "Расскажите о задаче своими словами или заполните короткий бриф.":"Describe the task in your own words or fill in a short brief.",
@@ -3712,7 +3718,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "О задаче":"About your project",
     "необязательно":"optional",
     "Продолжить в Telegram":"Continue in Telegram",
-    "Куда вам ответить?":"Where should I reply?","@ник в Telegram или почта":"Telegram @username or email",
+    "Куда вам ответить?":"Where should I reply?","Почта, телефон или @ник в Telegram":"Email, phone or Telegram @username",
     "Отправить":"Send","Первый экран":"First screen",
     "Видео, где я прохожу его и говорю, на чём спотыкаюсь.":"A video of me going through it and saying where I get stuck.",
     "Показываю на своём прототипе BabyLand: прошёл путь родителя и нашёл три места, где он может остановиться. У вас будет такой же разбор вашего продукта.":"Here’s an example on my own BabyLand prototype: I went through it as a parent and found three spots where they may stop. You’ll get the same kind of review for your product.",
@@ -3761,7 +3767,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     
     "до начала и":"upfront and","после того, как приняли прототип.":"after you accept the prototype.",
     "Все условия":"All terms",
-    "Роман Чернявский, ROCH. Придумываю и собираю приложения":"Roman Chernyavsky, ROCH. I design and build apps",
+    "Роман Чернявский, продуктовый дизайнер и арт‑директор":"Roman Chernyavsky, product designer and art director",
     "Нейросеть разберёт ваш экран по скриншоту, есть бесплатная версия":"AI reviews your screen from a screenshot, with a free version",
     "Открыть в Telegram":"Open in Telegram",
     "Платить сейчас не нужно: сначала отвечу лично, потом пришлю условия и счёт. Мне придут только этот текст и контакт.":"Nothing to pay now: I’ll reply personally first, then send the terms and the invoice. I’ll receive only this text and your contact details.",
@@ -5325,7 +5331,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     document.documentElement.setAttribute('lang', LANG);
     /* адрес и имя вкладки идут за языком: ссылку копируют из строки браузера */
     try{ var lu = new URL(location.href); if(/^\/(en\/?)?$/.test(lu.pathname)){ lu.pathname = LANG === 'en' ? '/en' : '/'; lu.searchParams.delete('lang'); history.replaceState(history.state, '', lu.pathname + lu.search + lu.hash); } }catch(e){}
-    document.title = LANG === 'en' ? 'ROCH — a prototype of your app in 24 hours · Roman Chernyavsky' : 'ROCH — прототип вашего приложения за 24 часа · Роман Чернявский';
+    document.title = LANG === 'en' ? 'Roman Chernyavsky, product designer who builds apps' : 'Роман Чернявский, продуктовый дизайнер приложений';
     localizeTree(document.body); updateLangUI(); refreshTgLinks(); motionLang(); renderMode(false); if(mindMode) mindMode(false); if(planeLang) planeLang();
     Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function(el){
       if(el._done) el.innerHTML = statHtml(el, parseInt(el.getAttribute('data-count'), 10));
@@ -6743,7 +6749,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
       var next = function(){
         while(busy < 2 && q.length){
           var im = q.shift();
-          if(im.complete && im.naturalWidth) continue;
+          /* картинка в скрытом блоке (другой режим, другой размер экрана) не нужна: покажут блок — загрузит сам браузер */
+          if(im.complete && im.naturalWidth || !im.getClientRects().length) continue;
           busy++;
           var done = function(){ busy--; next(); };
           im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true });
@@ -7077,9 +7084,9 @@ html.ny-on #slotA .p-time{margin-top:4px}
     /* показ на сцене: карандаш рисует скелет, экран оживает, палец жмёт кнопку, наружу летит своё — и только потом следующий */
     function perform(s, ready){
       if(!s.scr || s.act) return; s.act = true; var scr = s.scr, ph = scr.parentNode.parentNode, k = run;
-      var o = { press: true, ready: ready, hit: function(key){ window.RochMine.hit(ph, key, { right: wide ? .74 : .62, wide: wide ? 400 : 300, low: true }); setTimeout(function(){ if(s.scr === scr && T < 0 && auto() && set.length > 1){ clearTimeout(timer); beat(); } }, 1900); } };
+      var o = { press: true, ready: ready, hit: function(key){ window.RochMine.hit(ph, key, { right: wide ? .74 : .62, wide: wide ? 400 : 300, low: true }); setTimeout(function(){ if(s.scr === scr && T < 0 && may() && set.length > 1){ clearTimeout(timer); beat(); } }, 1900); } };
       if(s.go) s.go(o); else { o.born = false; scr.play(o); }
-      clearTimeout(timer); timer = setTimeout(function(){ if(T < 0 && auto()) beat(); }, 13000);
+      clearTimeout(timer); timer = setTimeout(function(){ if(T < 0 && may()) beat(); }, 13000);
     }
     function drop(s){ if(s.scr){ var b = s.scr.parentNode; b.removeChild(s.scr); Array.prototype.forEach.call(b.parentNode.querySelectorAll('.my-sk,.my-pn,.my-fx,.my-out'), function(e){ e.parentNode.removeChild(e); }); } s.scr = s.go = null; s.act = s.drawn = false; }
     function near(i){ var s = set[(i + set.length) % set.length]; [s.n, s.g, s.p].forEach(function(e){ if(e) Array.prototype.forEach.call(e.querySelectorAll('img[data-s]'), function(m){ m.decoding = 'async'; m.src = m.getAttribute('data-s'); m.removeAttribute('data-s'); }); }); }
@@ -7185,23 +7192,27 @@ html.ny-on #slotA .p-time{margin-top:4px}
       G.v.F = f; G.v.H = mix(.16, .92, ss(.7, 1.7, t));
       box.style.setProperty('--fl', f.toFixed(3));
     }
-    function auto(){ return vis && !held && beats < 8 && !(VIEW.mode === 'idea' && (MINE || si.value || document.activeElement === si)); }
+    function auto(){ return vis && !held && !REST.on() && beats < 8 && !(VIEW.mode === 'idea' && (MINE || si.value || document.activeElement === si)); }
+    /* страница уснула (REST): такт доигрывает до готового экрана и стоит на нём; parked — ход ждёт, пока человек вернётся */
+    var parked = false;
+    function may(){ var a = auto(); if(!a) parked = true; return a; }
+    REST.wake(function(){ if(parked && lit && T < 0 && !reduced && auto()){ clearTimeout(timer); timer = setTimeout(beat, 700); } });
     /* пример сам пишется в поле: видно, что здесь пишут */
     function type(v, then){
       var old = si.placeholder, i = old.length, k = run;
       (function step(){
-        if(k !== run) return; if(!auto()){ si.placeholder = v; return; }
+        if(k !== run) return; if(!may()){ si.placeholder = cur < 0 ? v : set[cur].w; return; }
         if(i > 0 && v.indexOf(old.slice(0, i)) !== 0){ i -= 2; if(i < 0) i = 0; si.placeholder = old.slice(0, i); timer = setTimeout(step, 22); return; }
         old = v; i++; si.placeholder = v.slice(0, i); if(i < v.length) timer = setTimeout(step, 46); else timer = setTimeout(then, 240);
       })();
     }
     /* первый телефон выходит сразу, пока загорается контур: at — с какого места начать такт */
     function beat(at){
-      clearTimeout(timer); if(T >= 0 && T < DUR || held && !onLand) return;
+      clearTimeout(timer); if(T >= 0 && T < DUR || held && !onLand) return; parked = false;
       var idea = VIEW.mode === 'idea', n = set.length, nx = MINE && idea ? 0 : (cur + 1) % n, cold = at > 0 || onLand || MINE;
       if(idea && !cold){
-        if(!window.RochMine || !window.RochMine.open){ need(function(){ if(auto() && T < 0){ clearTimeout(timer); timer = setTimeout(beat, 60); } }); return; }
-        fill(set[nx]); hide(set[nx].p); run++; type(set[nx].w, function(){ if(auto()) go(nx, 0); }); return;
+        if(!window.RochMine || !window.RochMine.open){ need(function(){ if(T < 0 && may()){ clearTimeout(timer); timer = setTimeout(beat, 60); } }); return; }
+        fill(set[nx]); hide(set[nx].p); run++; type(set[nx].w, function(){ if(may()) go(nx, 0); }); return;
       }
       go(nx, at || 0);
     }
@@ -7215,7 +7226,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
         if(idea && !s.pl && T > 1.32){ s.pl = true; if(s.scr && !onLand) perform(s, s.drawn); }
         paint(); light(); if(G) G.draw();
         if(onLand && T > 1.75){ var f = onLand; onLand = null; f(); }
-        if(T >= DUR){ T = -1; if(EY.side && !EY.hold) setTimeout(eyeBack, 700); if(auto() && !(idea && s.act)) timer = setTimeout(beat, idea ? (s.scr ? 2700 : 9000) : HOLD); return false; }
+        if(T >= DUR){ T = -1; if(EY.side && !EY.hold) setTimeout(eyeBack, 700); if(!(idea && s.act) && may()) timer = setTimeout(beat, idea ? (s.scr ? 2700 : 9000) : HOLD); return false; }
       });
     }
     function still(){ cur = 0; near(0); if(VIEW.mode === 'idea'){ if(MINE){ fill(set[0], true); set[0].act = true; } } else near(1); T = -1; paint(); light(); if(G){ G.v.I = 1; G.draw(); } box.classList.add('lit'); }
@@ -7316,7 +7327,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       if(window.RochMine && window.RochMine.open){ if(lib !== 2){ lib = 2; hook(); wake(); } if(fn) fn(); return; }
       if(fn) wait.push(fn); if(lib) return; lib = 1;
       ['mine-app', 'mine'].forEach(function(f, i){
-        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=16'; sc.async = false; /* по порядку: сначала экраны, потом записка */
+        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=17'; sc.async = false; /* по порядку: сначала экраны, потом записка */
         if(i) sc.onload = function(){ if(!window.RochMine || !window.RochMine.open) return; need(); wait.splice(0).forEach(function(g){ g(); }); };
         sc.onerror = function(){ lib = 0; bare(); var w = wait.splice(0).some(function(g){ return g.own; }); sf.classList.remove('busy'); if(w) askMine(si.value.trim(), si.value.trim() ? '' : set[0].w); }; /* сеть упала — кнопка всё равно ведёт к разговору */
         document.head.appendChild(sc);
@@ -7336,7 +7347,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     if(OFFERS.proto.was){ var nyGo = function(){ if(!OFFERS.proto.was) return;
       window.RochNYDeps = { rest: REST, reduced: reduced, need: need, track: track, en: function(){ return LANG === 'en'; }, seen: onSeen };
       nyEnd = function(){ if(window.RochNY) window.RochNY.off(); };
-      var sc = document.createElement('script'); sc.src = 'assets/js/ny.js?v=2'; sc.onerror = function(){ byId('ny').classList.add('plain', 'on'); }; document.head.appendChild(sc); };
+      var sc = document.createElement('script'); sc.src = 'assets/js/ny.js?v=3'; sc.onerror = function(){ byId('ny').classList.add('plain', 'on'); }; document.head.appendChild(sc); };
       if(document.readyState === 'complete') setTimeout(nyGo, 700); else window.addEventListener('load', function(){ setTimeout(nyGo, 700); }); }
     /* переписка: файл едет вместе со сценой «Три дня»; не доехал — разговор просто виден целиком */
     (function(){
@@ -7348,7 +7359,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       var dz = byId('days'), H = document.documentElement; if(!dz || reduced || !('IntersectionObserver' in window)) return; H.classList.add('days-on');
       var io = new IntersectionObserver(function(e){ if(!e[0].isIntersecting) return; io.disconnect(); need(function(){
         window.RochDaysDeps = { way: way, cta: function(){ return tpl(MD.cta0.idea[LANG === 'en' ? 1 : 0]); }, ask: function(){ askMine(window.RochMine.name() || ''); } };
-        var sc = document.createElement('script'); sc.src = 'assets/js/days.js?v=16'; sc.onload = function(){ window.RochDays.start(); }; sc.onerror = function(){ H.classList.remove('days-on'); }; document.head.appendChild(sc); }); }, { rootMargin: '150% 0px' }); io.observe(dz);
+        var sc = document.createElement('script'); sc.src = 'assets/js/days.js?v=17'; sc.onload = function(){ window.RochDays.start(); }; sc.onerror = function(){ H.classList.remove('days-on'); }; document.head.appendChild(sc); }); }, { rootMargin: '150% 0px' }); io.observe(dz);
     })();
     (function(){
       var ff = byId('finFace'), box = null, was = ''; if(!ff) return;
@@ -7427,7 +7438,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     f3t: { idea: ['{proto}', '{proto}'], product: ['{review}', '{review}'] },
     f3d: { idea: ['вся цена', 'total price'], product: ['вся цена', 'total price'], ny: ['по\u00a031\u00a0января', 'through Jan\u00a031'] },
     nyB: { idea: ['Воплотить мечту · {proto}', 'Bring it to life · {proto}'] },
-    cta0: { idea: ['Заказать прототип · {proto}', 'Order a prototype · {proto}'], product: ['Заказать разбор · {review}', 'Request a review · {review}'] },
+    cta0: { idea: ['Обсудить прототип · {proto}', 'Discuss a prototype · {proto}'], product: ['Обсудить разбор · {review}', 'Discuss a review · {review}'] },
     cta: { idea: ['Обсудить прототип · {proto}', 'Discuss a prototype · {proto}'], product: ['Заказать разбор · {review}', 'Request a review · {review}'] },
     cta2: { idea: ['Смотреть демо', 'Explore demos'], product: ['Смотреть примеры', 'See examples'] },
     micro: { idea: ['10+\u00a0лет в\u00a0играх: от\u00a0художника до\u00a0арт-директора. Kick the Buddy, Bowmasters и\u00a0другие игры скачали больше миллиарда раз.', '10+\u00a0years in games, from artist to\u00a0art director. Kick the Buddy, Bowmasters and others have been installed over a\u00a0billion times.'], product: ['10+\u00a0лет в\u00a0играх: от\u00a0художника до\u00a0арт-директора. Kick the Buddy, Bowmasters и\u00a0другие игры скачали больше миллиарда раз.', '10+\u00a0years in games, from artist to\u00a0art director. Kick the Buddy, Bowmasters and others have been installed over a\u00a0billion times.'] },
