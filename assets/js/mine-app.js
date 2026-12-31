@@ -4,7 +4,7 @@
    API: RochMine.screen(text, en, live, onUse) → элемент 390×844, у живого есть .play(); find, title, glue, pre, amb, glow, keys. Слой записки — assets/js/mine.js */
 (function(){
   'use strict';
-  var UI = {}, DIR = 'assets/mine/', VER = '.webp?v=4', RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var UI = {}, ME = document.currentScript, DIR = ME && ME.src ? ME.src.replace(/js\/[^\/]*$/, 'mine/') : 'assets/mine/', /* кадры лежат рядом с этим файлом, на какой бы странице он ни стоял: тот же движок берёт ROCH AI */ VER = '.webp?v=4', RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   /* порядок проверки: частное раньше общего («школа танцев» — танцы, «дом у моря» — жильё) */
   var ORDER = 'coffee cake barber flower gift yoga nails fashion beauty dance music pets edu talk kids book travel hotel pizza food fit med wash auto fix forum event photo law astro shop home'.split(' ');
 
@@ -17,7 +17,7 @@
     t = t.replace(/ (у|на|для|возле|рядом с) (дома|дому|домом)(?= )/g, '').replace(/ (next door|at home|for home|near home|home delivery|home made)(?= )/g, '');
     function has(w){ return new RegExp(' (' + w + ')').test(t); }
     /* чинят вещь, а не квартиру — экран ремонта комнаты врал бы; обувь — это одежда, даже спортивная */
-    if(/ (ремонт|починк|repair)[а-яa-z]* ([а-яa-z]+ )?(обув|телефон|айфон|смартфон|ноутбук|компьют|техник|холодил|стирал|час|велос|самокат|авто|машин|мото|одежд|phone|shoe|laptop|comput|watch|bike|car |cars|applian)| (phone|shoe|laptop|computer|watch|bike|car|appliance)s? repair| (шиномонтаж|автосервис)/.test(t)) return 'gen';
+    if(/ (ремонт|починк|repair)[а-яa-z]* ([а-яa-z]+ )?(обув|телефон|айфон|смартфон|ноутбук|компьют|техник|холодил|стирал|посудомо|кондиционер|час|велос|самокат|авто|машин|мото|одежд|phone|shoe|laptop|comput|watch|bike|car |cars|applian)| (phone|shoe|laptop|computer|watch|bike|car|appliance)s? repair| (шиномонтаж|автосервис)/.test(t)) return 'gen';
     /* кофемашина — техника, а не кофейня: чашка тут врала бы */
     if(has('ремонт|починк|repair') && has('коф|coffee|espresso')) return 'gen';
     if(has('кофемаш|кофевар|кофемол|coffee machine|coffee maker|espresso machine') && !has('кофейн|кафе|coffee shop|coffee house|cafe')) return 'gen';
@@ -227,6 +227,16 @@
     /* снаружи: палец нажимает ещё раз (сцена «Три дня»), и экран возвращается к началу */
     box.press = function(then){ if(!x.used && !box.classList.contains('ok')) finger(then); else if(then) then(k); };
     box.reset = function(){ if(box.classList.contains('ok')){ box.classList.remove('ok'); if(x.undo) x.undo(); } };
+    /* вторая кнопка: её попросили люди в ROCH AI. Главная сужается и говорит в две строки, новая вырастает рядом и нажимается по-настоящему */
+    box.extra = function(label, done){
+      if(box.__ex || !go) return null; var b = el(B, 'my-ex'), a = el('span', 'my-ea', label), r = el('span', 'my-er'), i = el('i'), w = el('b', '', done || ''); i.innerHTML = TICK; r.appendChild(i); r.appendChild(w); b.appendChild(a); b.appendChild(r); box.__ex = b;
+      function two(n, text, max){ var W = text.split(' '), best = 99, at = 0, j; for(j = 1; j < W.length; j++){ var m = Math.max(wide(W.slice(0, j).join(' '), -.03), wide(W.slice(j).join(' '), -.03)); if(m < best){ best = m; at = j; } }
+        var one = wide(text, -.03), sz1 = 140 / one, sz2 = at ? 140 / best : 0; n.textContent = text; if(at && sz2 > sz1 && sz1 < max){ n.textContent = ''; n.appendChild(document.createTextNode(W.slice(0, at).join(' '))); n.appendChild(el('br')); n.appendChild(document.createTextNode(W.slice(at).join(' '))); } n.style.fontSize = Math.min(max, at ? Math.max(sz1, sz2) : sz1) + 'px'; }
+      x.say = function(s){ two(ga, s.replace(/\u00a0/g, ' '), 21); }; x.say(ga.textContent); two(a, label, 21); two(w, done || '', 17); box.appendChild(b); box.classList.add('two');
+      if(live){ b.type = 'button'; w.setAttribute('role', 'status'); b.addEventListener('click', function(){ hands(); var on = b.classList.toggle('on'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); if(on){ x.puff(292, 770, 'star glow', 12, 150, 0); if(onUse) onUse('extra'); } }); }
+      if(live && !RM && b.animate) b.animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 620, easing: 'cubic-bezier(.3,1.3,.5,1)' });
+      return b;
+    };
     box.key = k;
     return box;
   }
@@ -242,6 +252,8 @@
     '.my-gb i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bt,#111)}.my-gb svg{width:28px;height:28px;fill:none;stroke:var(--b,#fff);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}.my.ok .my-gb svg{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease .25s}.my-gb span{min-width:0}.my-gb b,.my-gb em{display:block;white-space:nowrap}.my-gb b{font-weight:800;letter-spacing:-.035em;line-height:1.1}.my-gb em{margin-top:4px;font-weight:600;letter-spacing:-.015em;line-height:1.1;opacity:.76}',
     '.my-sk{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(var(--k,.2));transform-origin:0 0;overflow:hidden;background:#F3EEE2 radial-gradient(circle at 10px 10px,rgba(60,66,84,.26) 1.15px,transparent 1.7px) 0 0/19.5px 19.5px}.my-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.my-fx{position:absolute;z-index:11;pointer-events:none}.my-pn{position:absolute;left:0;top:0;z-index:12;pointer-events:none;will-change:transform;visibility:hidden}',
     '.my-out{position:absolute;left:0;top:0;width:0;height:0;z-index:9;pointer-events:none}.my-out i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}.my-pf{position:absolute;left:0;top:0;z-index:8;pointer-events:none}.my-out svg{display:block;width:100%;height:100%;overflow:visible}.my-out .gl{border-radius:50%;background:radial-gradient(closest-side,#fff,currentColor 34%,transparent)}.my-fg{position:absolute;z-index:30;left:-32px;top:-32px;width:64px;height:64px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,.28) 70%,rgba(255,255,255,.75) 74% 82%,transparent 86%);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0}',
+    '.my.two .my-go{right:203px}.my.two .my-ga{text-align:center;line-height:1.08;white-space:nowrap}.my.two .my-gb{padding:0 10px;gap:0;justify-content:center}.my.two .my-gb i{display:none}.my.two .my-gb span{text-align:center}.my.two .my-gb b{font-size:20px!important}.my.two .my-gb em{display:none}',
+    '.my .my-ex{position:absolute;z-index:12;right:20px;bottom:26px;width:167px;height:74px;border-radius:99px;overflow:hidden;background:#F6FFE1;color:#14200A;box-shadow:0 0 0 4px #D4FF4F,0 14px 40px rgba(212,255,79,.45);transition:background .35s}.my .my-ex:active{scale:.97}.my-ea,.my-er{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;letter-spacing:-.03em;line-height:1.08;white-space:nowrap;transition:opacity .25s,transform .45s var(--ease)}.my-ea{display:grid;place-content:center}.my-er{opacity:0;transform:translateY(60%)}.my-er i{display:none}.my-er b{font-weight:800}.my-ex.on{background:#D4FF4F}.my-ex.on .my-ea{opacity:0;transform:translateY(-60%)}.my-ex.on .my-er{opacity:1;transform:none}',
     '.my button:focus-visible,.my [role=slider]:focus-visible{outline:4px solid currentColor;outline-offset:4px}.my [role=slider]:focus:not(:focus-visible){outline:none}',
     '.my.hint .my-go::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);transform:translateX(-100%);animation:myGlint 3s ease-in-out 1.6s infinite}@keyframes myGlint{45%,to{transform:translateX(100%)}}'
   ].join('');

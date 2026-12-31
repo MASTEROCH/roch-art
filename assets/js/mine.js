@@ -6,10 +6,10 @@
   var d = null, L = null, step = '', text = '', name = '', pushed = false, opener = null, p = 0, from = null, used = false, busy = 0, own = false, idea = '', deck = [], at = 0, turning = false;
   var T = {
     q: ['Впишите свою идею', 'Type your own idea'], ph: ['Ваше дело в\u00a0двух\u00a0словах', 'Your business in\u00a0two\u00a0words'], go: ['Показать в телефоне', 'Show it on a phone'],
-    safe: ['Текст останется на этой странице.', 'Your text stays on this page.'], empty: ['Напишите пару слов или выберите пример.', 'Write a couple of words or pick an example.'],
+    safe: ['Текст останется на этой странице, пока вы сами его не отправите.', 'Your text stays on this page until you send it.'], empty: ['Напишите пару слов или выберите пример.', 'Write a couple of words or pick an example.'],
     ex: ['Или возьмите готовую мысль', 'Or start from one of these'],
     chips: [['Кофейня у моря', 'Барбершоп', 'Цветы за час', 'Школа танцев', 'Отель у озера', 'Ремонт за день', 'Кондитерская', 'Свадебный фотограф'], ['Coffee by the sea', 'Barbershop', 'Flowers in an hour', 'Dance school', 'Lake cabin', 'Same-day repairs', 'Cake studio', 'Wedding photographer']],
-    h: ['Представьте его под\u00a0ваших клиентов', 'Picture it built for your\u00a0customers'], p: ['Это быстрый набросок на\u00a0готовом экране. Первую версию под\u00a0вас соберу за\u00a024\u00a0часа.', 'This is a quick sketch based on a\u00a0template. I’ll build your own first version in\u00a024\u00a0hours.'],
+    h: ['Представьте его под\u00a0ваших клиентов', 'Picture it built for your\u00a0customers'], ho: ['Что скажут люди?', 'What will people say?'], p: ['Это быстрый набросок на\u00a0готовом экране. ИИ\u00a0придумает 23\u00a0человека, и\u00a0они скажут, что им\u00a0мешает. Идею увидит и\u00a0Роман Чернявский.', 'This is a quick sketch on a\u00a0ready-made screen. AI\u00a0invents 23\u00a0people, and they tell you what stops them. Roman Chernyavsky will see the idea too.'], show: ['Показать людям', 'Show it to people'],
     p2: ['Это мой готовый пример. Первую версию под\u00a0вас соберу за\u00a024\u00a0часа.', 'This is one of my ready examples. I’ll build your own first version in\u00a024\u00a0hours.'],
     prev: ['Предыдущий пример', 'Previous example'], next: ['Следующий пример', 'Next example'], full: ['Посмотреть полный пример', 'See a full example'],
     tap: ['Экран живой, нажмите кнопку', 'It’s live. Tap the button'], more: ['Другая идея', 'Another idea'], x: ['Закрыть', 'Close'], app: ['Набросок приложения', 'App sketch']
@@ -52,7 +52,7 @@
     /* стрелки по бокам телефона: старый телефон уходит с поворотом, новый приезжает с другой стороны */
     '.mn-ph.off{pointer-events:none}.mn-ph{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}.mn-ar{position:absolute;z-index:5;left:0;top:0;width:44px;height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .75px rgba(255,255,255,.22);opacity:0;visibility:hidden;transition:opacity var(--m-m),visibility 0s var(--m-m),background var(--m-m),scale var(--m-m) var(--spring)}.mn-r.in .mn-ar{opacity:1;visibility:visible;transition:opacity var(--m-l) .1s,visibility 0s,background var(--m-m),scale var(--m-m) var(--spring)}.mn-ar:active{scale:.9}.mn-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media (min-width:1100px){.mn.side .mn-ar{width:52px;height:52px}}.mn-live{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}' +
     '.mn-t{position:absolute;left:20px;right:20px;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center}.mn-t > *{opacity:0;transform:translateY(16px);transition:opacity var(--m-l) var(--ease),transform var(--m-l) var(--ease)}.mn-r.in .mn-t > *{opacity:1;transform:none}.mn-r.in .mn-t > :nth-child(2){transition-delay:.08s}.mn-r.in .mn-t > :nth-child(3){transition-delay:.16s}.mn-r.in .mn-t > :nth-child(n+4){transition-delay:.24s}' +
-    '.mn-t h3{margin:0;font-size:clamp(20px,6vw,25px);font-weight:800;line-height:var(--lh-d);letter-spacing:var(--tr-d);color:#fff}.mn-t p{margin:6px auto 0;max-width:340px;font-size:var(--t-m);font-weight:500;line-height:var(--lh-t);color:rgba(255,255,255,.84)}.mn-t .btn{margin-top:12px;min-height:56px}.mn-t h3:focus{outline:none}.mn-t h3{text-wrap:balance}@media (max-width:359.98px){.mn-t .btn{padding-left:16px;padding-right:16px;font-size:var(--t-m)}}.mn-t .mn-tap{display:none}.mn-t .mn-p{display:grid}.mn-p span{grid-area:1/1;transition:opacity var(--m-m)}.mn-p span[aria-hidden=true]{opacity:0}.mn-t .mn-full{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:0 16px;border:0;background:none;color:rgba(255,255,255,.84);font-size:var(--t-m);font-weight:600}@media (max-height:699.98px) and (max-width:899.98px){.mn-t .mn-full{display:none}}' +
+    '.mn-t h3{margin:0;font-size:clamp(20px,6vw,25px);font-weight:800;line-height:var(--lh-d);letter-spacing:var(--tr-d);color:#fff}.mn-t p{margin:6px auto 0;max-width:340px;font-size:var(--t-m);font-weight:500;line-height:var(--lh-t);color:rgba(255,255,255,.84)}.mn-t .btn{margin-top:12px;min-height:56px}.mn-t h3:focus{outline:none}.mn-t h3{text-wrap:balance}@media (max-width:359.98px){.mn-t .btn{padding-left:16px;padding-right:16px;font-size:var(--t-m)}}.mn-t .mn-tap{display:none}.mn-t .mn-p{display:grid}.mn-p span{grid-area:1/1;transition:opacity var(--m-m)}.mn-p span[aria-hidden=true]{opacity:0}.mn-t .mn-full{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;padding:0 16px;border:0;background:none;color:rgba(255,255,255,.84);font-size:var(--t-m);font-weight:600}@media (max-height:699.98px) and (max-width:899.98px){.mn:not(.own) .mn-t .mn-full{display:none}}' +
     '.mn.side .mn-t{right:auto;bottom:auto;text-align:left}.mn.side .mn-t p{margin-left:0;max-width:none}.mn.side .mn-t .mn-full{padding:0}.mn.side .mn-t h3{font-size:clamp(24px,3.7vw,54px);line-height:var(--lh-d)}.mn.side .mn-t p{margin-top:clamp(8px,1.4vw,18px);font-size:clamp(14px,1.35vw,18px);line-height:var(--lh-t)}.mn.side .mn-t .btn{margin-top:clamp(12px,2vw,26px)}' +
     '@media (min-width:900px) and (min-height:481px){.mn-w{top:clamp(40px,9vh,110px);bottom:clamp(28px,6vh,64px);justify-content:space-evenly}.mn-a{width:460px}.mn-a label{margin:0 -200px 34px;font-size:var(--h3)}.mn-note{padding:38px 32px 28px}.mn-note textarea{height:104px;font-size:var(--d-s);line-height:52px}.mn-go{min-height:62px;margin-top:28px;font-size:var(--t-l)}.mn-b{flex:0 1 330px;width:min(1180px,calc(100vw - 80px));margin:0 auto}.mn-ex{margin:0 0 14px;text-align:center;font-size:var(--t-l)}.mn-chs{padding:6px 0 0;overflow:visible;gap:12px}.mn-ch{min-width:0}.mn-chs{justify-content:center}' +
       '.mn.side .mn-t .mn-tap{display:block;margin-top:14px;font-size:var(--t-m);color:rgba(255,255,255,.62)}.mn-x{right:26px;top:24px}.mn-more{left:26px;top:24px}}@media (min-width:900px) and (max-width:1099.98px){.mn-ch:nth-child(n+7){display:none}}' +
@@ -76,8 +76,12 @@
     q('.mn-w').addEventListener('submit', function(e){ e.preventDefault(); send(q('textarea').value, 'own'); });
     q('textarea').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); send(this.value, 'own'); } });
     q('textarea').addEventListener('input', function(){ if(/\n/.test(this.value)) this.value = this.value.replace(/\n+/g, ' '); hint(false); fitText(); world(this.value); });
-    q('.mn-t a').addEventListener('click', function(e){ if(e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); var n = own ? name : '', l = deck[at] === name && own ? '' : deck[at]; drop(); d.scene.pause(false); pushed = false; d.ask(n, l); });
-    q('.mn-full').addEventListener('click', function(){ drop(); d.scene.pause(false); pushed = false; opener = null; d.way('sample'); d.full(); });
+    q('.mn-t a').addEventListener('click', function(e){
+      if(mineNow()){ d.track('mine-people'); try{ localStorage.setItem('roch_idea', JSON.stringify({ t: text, at: Date.now() })); }catch(er){} return; } /* дальше обычная ссылка. Идея едет внутри браузера: в адрес страницы не попадает, ROCH AI читает её один раз и стирает */
+      if(e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); ask();
+    });
+    q('.mn-t a').addEventListener('keydown', function(e){ if((e.key === 'Enter' || e.key === ' ') && !this.hasAttribute('href')){ e.preventDefault(); this.click(); } });
+    q('.mn-full').addEventListener('click', function(){ if(mineNow()){ ask(); return; } drop(); d.scene.pause(false); pushed = false; opener = null; d.way('sample'); d.full(); });
     Array.prototype.forEach.call(L.querySelectorAll('.mn-ar'), function(b){ b.addEventListener('click', function(){ flip(+b.getAttribute('data-to'), 0); }); });
     swipe(q('.mn-r'));
     window.addEventListener('popstate', function(){ if(step){ pushed = false; close(true); } });
@@ -92,6 +96,9 @@
       if(e.shiftKey ? i <= 0 : i === f.length - 1 || !L.contains(a)){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     });
   }
+  /* на экране набросок своей идеи, а не пример из колоды */
+  function mineNow(){ return own && !at; }
+  function ask(){ var n = own ? name : '', l = deck[at] === name && own ? '' : deck[at]; drop(); d.scene.pause(false); pushed = false; d.ask(n, l); }
   function hint(er){ var h = q('.mn-h'); h.textContent = t(er ? 'empty' : 'safe'); h.classList.toggle('er', !!er); }
   /* длинная мысль пишется мельче, чтобы остаться на двух строках */
   function fitText(){
@@ -115,7 +122,7 @@
   }
   function words(){
     q('.mn-a label').textContent = t('q'); q('textarea').placeholder = t('ph'); q('.mn-go span').textContent = t('go'); q('.mn-more').textContent = t('more'); q('.mn-x').setAttribute('aria-label', t('x'));
-    q('.mn-t h3').textContent = t('h'); q('.mn-p').children[0].textContent = t('p'); q('.mn-p').children[1].textContent = t('p2'); q('.mn-full').textContent = t('full'); q('.mn-tap').textContent = t('tap'); q('.mn-ph').setAttribute('aria-label', t('app')); q('.mn-t .oc-txt').textContent = d.cta();
+    q('.mn-p').children[0].textContent = t('p'); q('.mn-p').children[1].textContent = t('p2'); q('.mn-tap').textContent = t('tap'); q('.mn-ph').setAttribute('aria-label', t('app'));
     q('.mn-ex').textContent = t('ex'); var b = q('.mn-chs'), at = b.scrollLeft; b.textContent = '';
     t('chips').forEach(function(s, i){ var c = document.createElement('button'), g = document.createElement('img'); c.type = 'button'; c.className = 'mn-ch'; c.style.setProperty('--i', i); g.alt = ''; g.draggable = false; g.src = M.url('chip-' + M.find(s) + (d.en() ? '-en' : '-ru')); c.setAttribute('aria-label', s); c.appendChild(g); c.addEventListener('click', function(){ pickChip(s); }); b.appendChild(c); });
     b.scrollLeft = at;
@@ -201,9 +208,12 @@
     deck = [name].concat(ALL.slice(i + 1), i < 0 ? [] : ALL.slice(0, i)).map(function(a){ return typeof a === 'string' ? a : a[e]; }); at = 0; turning = false; says(); near();
   }
   function says(){
-    var A = L.querySelectorAll('.mn-ar'), n = deck.length, S = q('.mn-p').children, mine = own && !at;
+    var A = L.querySelectorAll('.mn-ar'), n = deck.length, S = q('.mn-p').children, mine = mineNow(), a = q('.mn-t a');
     A[0].setAttribute('aria-label', t('prev') + ': ' + deck[(at + n - 1) % n]); A[1].setAttribute('aria-label', t('next') + ': ' + deck[(at + 1) % n]);
     S[0].setAttribute('aria-hidden', mine ? 'false' : 'true'); S[1].setAttribute('aria-hidden', mine ? 'true' : 'false');
+    /* своя идея идёт к людям, пример ведёт к разговору */
+    L.classList.toggle('own', mine); q('.mn-t h3').textContent = t(mine ? 'ho' : 'h'); q('.mn-t .oc-txt').textContent = mine ? t('show') : d.cta(); q('.mn-full').textContent = mine ? d.cta() : t('full');
+    if(mine){ a.href = '/rochai?intake=idea'; a.removeAttribute('target'); } else { a.removeAttribute('href'); a.target = '_blank'; a.setAttribute('role', 'button'); a.tabIndex = 0; }
   }
   /* соседние экраны грузятся заранее, когда этот уже стоит */
   function near(){ var now = at; setTimeout(function(){ if(step !== 'show' && step !== 'fly' || now !== at) return; var n = deck.length; [1, n - 1].forEach(function(j){ M.pre(M.find(deck[(at + j) % n]), d.en()); }); }, 900); }

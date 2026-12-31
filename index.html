@@ -3067,7 +3067,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
 
   <a class="pr-free glass reveal" data-ai href="/rochai?intake=idea" target="_blank" rel="noopener">
     <span class="pf-k" data-md="pfK">Бесплатно</span>
-    <span class="pf-t" data-md="pfT">Хотите сначала подумать сами? ROCH AI за&nbsp;пару минут соберёт вашу идею на&nbsp;одной странице.</span>
+    <span class="pf-t" data-md="pfT">Что люди скажут о&nbsp;вашей идее? ROCH AI покажет её 23&nbsp;людям, которых придумал ИИ.</span>
     <span class="pf-go" aria-hidden="true">→</span>
   </a>
 
@@ -3189,7 +3189,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <p class="final-note">Разбор и&nbsp;прототип веду лично. Разработку берёт AppHUB, студия, в&nbsp;которой я&nbsp;сооснователь, или ваша команда.</p>
     <div class="fin-alt">
       <a class="bz-alt cal-link" href="#" hidden>или выберите время встречи в&nbsp;календаре</a>
-      <a class="bz-alt" id="finalAi" data-ai href="/rochai?intake=idea" target="_blank" rel="noopener" data-md="finAi">Сначала попробовать бесплатно в&nbsp;ROCH AI</a>
+      <a class="bz-alt" id="finalAi" data-ai href="/rochai?intake=idea" target="_blank" rel="noopener" data-md="finAi">Сначала узнать, что скажут люди. Бесплатно</a>
     </div>
   </div>
   </div>
@@ -3199,7 +3199,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
 <footer>
   <nav class="eco" aria-label="Экосистема ROCH">
     <a class="eco-card glass" id="ecoMotion" href="#" target="_blank" rel="noopener"><b>ROCH Motion</b><span>Готовые эффекты — для тех, кто строит сам</span></a>
-    <a class="eco-card glass" id="ecoAudit" href="/rochai" target="_blank" rel="noopener"><b>ROCH AI</b><span>Нейросеть разберёт ваш экран по&nbsp;скриншоту, есть бесплатная версия</span></a>
+    <a class="eco-card glass" id="ecoAudit" href="/rochai" target="_blank" rel="noopener"><b>ROCH AI</b><span>Покажет идею людям, которых придумал ИИ, и&nbsp;разберёт экран по&nbsp;скриншоту</span></a>
     <a class="eco-card glass" id="ecoAppHub" href="https://apphub.studio" target="_blank" rel="noopener"><b>AppHUB</b><span>Разработка под ключ и&nbsp;конструкторы AppHUB Link и&nbsp;AppHUB OS Builder</span></a>
   </nav>
   <div class="foot-lm"><img class="foot-logo" src="assets/logo-foot.png" width="379" height="160" alt="ROCH"></div>
@@ -3769,7 +3769,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     "до начала и":"upfront and","после того, как приняли прототип.":"after you accept the prototype.",
     "Все условия":"All terms",
     "Роман Чернявский, продуктовый дизайнер и арт‑директор":"Roman Chernyavsky, product designer and art director",
-    "Нейросеть разберёт ваш экран по скриншоту, есть бесплатная версия":"AI reviews your screen from a screenshot, with a free version",
+    "Покажет идею людям, которых придумал ИИ, и разберёт экран по скриншоту":"Shows your idea to people made up by AI and reviews a screen from a screenshot",
     "Открыть в Telegram":"Open in Telegram",
     "Платить сейчас не нужно: сначала отвечу лично, потом пришлю условия и счёт. Мне придут только этот текст и контакт.":"Nothing to pay now: I’ll reply personally first, then send the terms and the invoice. I’ll receive only this text and your contact details.",
     
@@ -7328,7 +7328,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       if(window.RochMine && window.RochMine.open){ if(lib !== 2){ lib = 2; hook(); wake(); } if(fn) fn(); return; }
       if(fn) wait.push(fn); if(lib) return; lib = 1;
       ['mine-app', 'mine'].forEach(function(f, i){
-        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=17'; sc.async = false; /* по порядку: сначала экраны, потом записка */
+        var sc = document.createElement('script'); sc.src = 'assets/js/' + f + '.js?v=18'; sc.async = false; /* по порядку: сначала экраны, потом записка */
         if(i) sc.onload = function(){ if(!window.RochMine || !window.RochMine.open) return; need(); wait.splice(0).forEach(function(g){ g(); }); };
         sc.onerror = function(){ lib = 0; bare(); var w = wait.splice(0).some(function(g){ return g.own; }); sf.classList.remove('busy'); if(w) askMine(si.value.trim(), si.value.trim() ? '' : set[0].w); }; /* сеть упала — кнопка всё равно ведёт к разговору */
         document.head.appendChild(sc);
@@ -7471,14 +7471,14 @@ html.ny-on #slotA .p-time{margin-top:4px}
     tlBadge: { idea: ['◆ Идея владельца', '◆ The owner’s idea'], product: ['◆ Вопрос владельца', '◆ The owner’s question'] },
     tlQ: { idea: ['«Хочу, чтобы клиенты записывались сами, копили баллы и приводили подруг»', '“I want clients to book on their own, collect points and bring friends”'], product: ['«Клиенты выбирают время, но уходят до подтверждения записи. Что им мешает?»', '“Clients pick a time but leave before confirming the booking. What stops them?”'] },
     aiEb: { idea: ['ROCH AI · бесплатно', 'ROCH AI · free'], product: ['ROCH AI · бесплатно', 'ROCH AI · free'] },
-    aiH: { idea: ['Сначала хотите подумать сами?', 'Want to think it through first?'], product: ['Сначала хотите посмотреть сами?', 'Want to take a look first?'] },
-    aiP: { idea: ['Опишите идею словами, и ROCH AI за пару минут соберёт её на одной странице: кто клиент, почему он вернётся и за что заплатит.', 'Describe the idea in words, and in a couple of minutes ROCH AI will put it on one page: who the customer is, why they’ll come back and what they’ll pay for.'], product: ['Загрузите скриншот своего экрана, и ROCH AI покажет, что в нём можно улучшить.', 'Upload a screenshot of your app, and ROCH AI will show what could be improved.'] },
-    aiB: { idea: ['Собрать идею на одной странице', 'Put my idea on one page'], product: ['Разобрать экран в ROCH AI', 'Review a screen in ROCH AI'] },
-    r1p: { idea: ['Подойдёт, если хотите сначала разложить мысль сами. Опишите идею, и ROCH AI соберёт её на одной странице.', 'A fit if you want to sort out your thoughts first. Describe the idea, and ROCH AI will put it on one page.'], product: ['Подойдёт, если хотите сначала посмотреть сами. Загрузите скриншот, и ROCH AI разберёт экран.', 'A fit if you want to look first. Upload a screenshot, and ROCH AI will review the screen.'] },
-    pfT: { idea: ['Хотите сначала подумать сами? ROCH AI за пару минут соберёт вашу идею на одной странице.', 'Want to think it over first? ROCH AI puts your idea on one page in a couple of minutes.'], product: ['Хотите сначала посмотреть сами? ROCH AI разберёт скриншот вашего экрана.', 'Want to look for yourself first? ROCH AI will review a screenshot of your app.'] },
+    aiH: { idea: ['Что люди скажут о вашей идее?', 'What will people say about your idea?'], product: ['Сначала хотите посмотреть сами?', 'Want to take a look first?'] },
+    aiP: { idea: ['Расскажите её одной фразой. ИИ придумает 23 человека, и через пару минут вы узнаете, нужна ли она им и что мешает.', 'Tell it in one sentence. AI makes up 23 people, and in a couple of minutes you’ll know whether they need it and what stops them.'], product: ['Загрузите скриншот своего экрана, и ROCH AI покажет, что в нём можно улучшить.', 'Upload a screenshot of your app, and ROCH AI will show what could be improved.'] },
+    aiB: { idea: ['Рассказать идею', 'Tell my idea'], product: ['Разобрать экран в ROCH AI', 'Review a screen in ROCH AI'] },
+    r1p: { idea: ['Подойдёт, если хотите сначала проверить идею. ROCH AI покажет её 23 людям, которых придумал ИИ, и они скажут, что мешает.', 'A fit if you want to test the idea first. ROCH AI shows it to 23 people made up by AI, and they say what stops them.'], product: ['Подойдёт, если хотите сначала посмотреть сами. Загрузите скриншот, и ROCH AI разберёт экран.', 'A fit if you want to look first. Upload a screenshot, and ROCH AI will review the screen.'] },
+    pfT: { idea: ['Что люди скажут о вашей идее? ROCH AI покажет её 23 людям, которых придумал ИИ.', 'What will people say about your idea? ROCH AI shows it to 23 people made up by AI.'], product: ['Хотите сначала посмотреть сами? ROCH AI разберёт скриншот вашего экрана.', 'Want to look for yourself first? ROCH AI will review a screenshot of your app.'] },
     finP: { idea: ['Напишите пару слов или пришлите голосовое. Отвечу лично: с чего начнём и к какому дню соберу первую версию.', 'Write a couple of words or send a voice note. I’ll reply personally: where we start and which day you’ll see the first version.'], product: ['Посмотрю на него свежим взглядом. Пришлите ссылку или запись экрана, отвечу лично: что посмотрю первым и в какой день пришлю разбор.', 'I’ll look at it with fresh eyes. Send a link or a screen recording, and I’ll reply personally: what I’ll look at first and which day you’ll get the review.'] },
     finB: { idea: ['Расскажите об идее · 3 шага', 'Tell me about your idea · 3 steps'], product: ['Расскажите о продукте · 3 шага', 'Tell me about your product · 3 steps'] },
-    finAi: { idea: ['Сначала попробовать бесплатно в ROCH AI', 'Try it for free in ROCH AI first'], product: ['Сначала разобрать экран в ROCH AI', 'Review a screen in ROCH AI first'] },
+    finAi: { idea: ['Сначала узнать, что скажут люди. Бесплатно', 'First find out what people say. Free'], product: ['Сначала разобрать экран в ROCH AI', 'Review a screen in ROCH AI first'] },
     pjB: { idea: ['Похожую задачу можно проверить на прототипе', 'You can test a similar task with a prototype'], product: ['С похожей задачи можно начать разбор', 'A similar task is a good place to start a review'] },
     pjS: { idea: ['Живой прототип: путь клиента от входа до заказа, {proto.term}, {proto}.', 'Interactive prototype: the customer journey from the first screen to the order, {proto.term}, {proto}.'], product: ['Разбор продукта: видео, три правки по приоритету и эскиз, {review.term}, {review}.', 'Product review: a video, three prioritized fixes and a sketch, {review.term}, {review}.'] }
   };
@@ -7535,7 +7535,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
       var on = b.getAttribute('data-mode') === VIEW.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-only]'), function(el){ el.hidden = el.getAttribute('data-only') !== VIEW.mode; });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-ai]'), function(a){ a.setAttribute('href', product ? '/rochai' : '/rochai?intake=idea'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ai]'), function(a){ a.setAttribute('href', product ? '/rochai?intake=screen' : '/rochai?intake=idea'); });
     if(byId('ny')) byId('ny').hidden = !OFFERS.proto.was || product;
     onSvc('.rung[data-svc]', 'here');
     WS.forEach(function(o){ if(!o.h.__md || o.k === LANG) return; o.k = LANG; o.words = wsBuild(o.h); if(!o.played) wsHide(o.words); });
