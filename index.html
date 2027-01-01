@@ -2479,7 +2479,6 @@ html[data-mode="product"] .hr-mode::before{transform:translateX(100%)}
 .hr-f{position:relative;z-index:5;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;margin:16px 0 0}
 .hr-f > div{padding:0 12px;border-left:1px solid rgba(255,255,255,.16)}.hr-f > div:first-child{padding-left:0;border-left:0}.hr-f > div:last-child{padding-right:0}
 .hr-f dt{font-size:var(--t-l);font-weight:700;letter-spacing:var(--tr-h);line-height:var(--lh-h);color:#fff;white-space:nowrap}
-.f-was{display:none}html.ny-on:not([data-mode=product]) .f-was{display:inline;margin-left:5px;font-size:.7em;font-weight:600;color:var(--text2);text-decoration-thickness:1.5px;text-decoration-color:#E5484D}@media (max-width:389.98px){html.ny-on:not([data-mode=product]) .f-was{display:none}}
 .hr-f dd{margin:2px 0 0;font-size:var(--t-s);line-height:var(--lh-m);color:var(--text2);white-space:nowrap}
 .mh-tg{gap:6px}
 html:not([data-mode="product"]) .mh-tg{font-size:var(--t-s)}
@@ -2790,11 +2789,11 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <span class="h-main" aria-hidden="true"><span class="w"><i>От</i></span>&nbsp;<span class="w"><i>идеи</i></span> <br><span class="w"><i>до</i></span>&nbsp;<span class="w"><i>прототипа</i></span> <br><span class="w"><i><span class="hl"><em>за&nbsp;24&nbsp;часа.</em></span></i></span></span>
   </h1>
   <p class="lead boot d2" data-md="lead">Вы получите экраны приложения, которые открываются в&nbsp;телефоне и&nbsp;нажимаются. Показывайте их клиентам ещё до&nbsp;разработки.</p>
-  <!-- сроки разведены: первая версия и готовый прототип — разные даты. Здесь же цена: на телефоне кнопка с ней ниже сгиба -->
+  <!-- сроки разведены: первая версия и готовый прототип — разные даты. Цены здесь нет намеренно (Роч, 01.01.2027): она в «Ценах» и в заявке -->
   <dl class="hr-f boot d2">
+    <div><dt data-md="f0t">Бесплатно</dt><dd data-md="f0d">набросок</dd></div>
     <div><dt data-md="f1t">24&nbsp;часа</dt><dd data-md="f1d">первая версия</dd></div>
     <div><dt data-md="f2t">3&nbsp;рабочих дня</dt><dd data-md="f2d">прототип с&nbsp;правками</dd></div>
-    <div><dt><span data-md="f3t">$1&nbsp;500</span><s class="f-was" data-p="proto.was">$1&nbsp;500</s></dt><dd data-md="f3d">вся цена</dd></div>
   </dl>
   <!-- две задачи посетителя равноправны: переключатель меняет заголовок, сроки, цену, кнопку, рекомендованную услугу и бриф. Логика — setMode() -->
   <div class="hr-mode boot d3" id="hrMode" role="group" aria-label="Что у вас есть">
@@ -2811,12 +2810,12 @@ html.ny-on #slotA .p-time{margin-top:4px}
     <p class="say-h" id="sayH" role="status" data-noi18n></p>
   </form>
   <div class="bz-cta boot d3">
-    <a class="btn offer-cta" id="heroUnpack" data-ask="rec" data-from="hero" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="cta0">Обсудить прототип · $1&nbsp;500</span><span class="oc-arr">→</span></a>
+    <a class="btn offer-cta" id="heroUnpack" data-ask="rec" data-from="hero" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="cta0">Обсудить прототип</span><span class="oc-arr">→</span></a>
     <a class="btn sec" id="heroCat" data-only="product" href="#cases" hidden><i class="ico i-grid"></i><span class="oc-txt" data-md="cta2">Смотреть примеры</span></a>
   </div>
   <p class="hr-micro boot d3" data-md="micro">10+&nbsp;лет в&nbsp;играх: от&nbsp;художника до&nbsp;арт-директора. Kick the Buddy, Bowmasters и&nbsp;другие игры скачали больше миллиарда раз.</p>
 </section>
-<script>if(Date.now()<new Date(2027,1,1)){document.documentElement.classList.add('ny-on');document.querySelectorAll('.bz-hero [data-md="f3t"],.bz-hero [data-md="cta0"]').forEach(function(e){e.textContent=e.textContent.replace(/1([^\d])500/,'1$1200')})}</script>
+<script>if(Date.now()<new Date(2027,1,1)){document.documentElement.classList.add('ny-on')}</script>
 
 <!-- ============ КАК ЭТО ПРОИСХОДИТ: три акта ============ -->
 <section id="how">
@@ -3339,7 +3338,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
 
 <!-- ============ FLOATING TAB BAR ============ -->
 <div class="cta-bar" id="ctaBar">
-  <div class="info"><small data-md="barS">Прототип</small><b data-md="barB">$1&nbsp;500</b></div>
+  <div class="info"><small data-md="barS">Первая версия</small><b data-md="barB">за&nbsp;24&nbsp;часа</b></div>
   <a class="btn" id="barUnpack" data-ask="rec" data-from="bar" href="https://t.me/broch" target="_blank" rel="noopener"><span class="oc-txt" data-md="barC">Обсудить</span><span class="oc-arr">→</span></a>
 </div>
 
@@ -7432,15 +7431,15 @@ html.ny-on #slotA .p-time{margin-top:4px}
   var MD = {
     lead: { idea: ['Вы получите экраны приложения, которые открываются в\u00a0телефоне и\u00a0нажимаются. Показывайте их клиентам ещё до\u00a0разработки.', 'You get app screens that open on a phone and respond to taps. Show them to customers before you pay for development.'],
       product: ['Пройду путь вашего клиента от\u00a0первого экрана до\u00a0оплаты и\u00a0покажу, где он уходит. Для начала хватит ссылки или записи экрана.', 'I’ll go through your customer’s journey from the first screen to payment and show you where they leave. A link or a screen recording is enough to start.'] },
+    f0t: { idea: ['Бесплатно', 'Free'], product: ['1\u00a0ссылка', '1\u00a0link'] },
+    f0d: { idea: ['набросок', 'quick sketch'], product: ['нужна от\u00a0вас', 'from\u00a0you'] },
     f1t: { idea: ['24\u00a0часа', '24\u00a0hours'], product: ['2\u00a0рабочих дня', '2\u00a0business days'] },
     f1d: { idea: ['первая версия', 'first version'], product: ['видео и\u00a0эскиз', 'video and a\u00a0sketch'] },
     f2t: { idea: ['3\u00a0рабочих дня', '3\u00a0business days'], product: ['3\u00a0правки', '3\u00a0fixes'] },
     f2d: { idea: ['прототип с\u00a0правками', 'prototype with edits'], product: ['по\u00a0приоритету', 'in order of priority'] },
-    f3t: { idea: ['{proto}', '{proto}'], product: ['{review}', '{review}'] },
-    f3d: { idea: ['вся цена', 'total price'], product: ['вся цена', 'total price'], ny: ['по\u00a031\u00a0января', 'through Jan\u00a031'] },
     nyB: { idea: ['Воплотить мечту · {proto}', 'Bring it to life · {proto}'] },
-    cta0: { idea: ['Обсудить прототип · {proto}', 'Discuss a prototype · {proto}'], product: ['Обсудить разбор · {review}', 'Discuss a review · {review}'] },
-    cta: { idea: ['Обсудить прототип · {proto}', 'Discuss a prototype · {proto}'], product: ['Заказать разбор · {review}', 'Request a review · {review}'] },
+    cta0: { idea: ['Обсудить прототип', 'Discuss a prototype'], product: ['Обсудить разбор', 'Discuss a review'] },
+    cta: { idea: ['Обсудить прототип', 'Discuss a prototype'], product: ['Заказать разбор', 'Request a review'] },
     cta2: { idea: ['Смотреть демо', 'Explore demos'], product: ['Смотреть примеры', 'See examples'] },
     micro: { idea: ['10+\u00a0лет в\u00a0играх: от\u00a0художника до\u00a0арт-директора. Kick the Buddy, Bowmasters и\u00a0другие игры скачали больше миллиарда раз.', '10+\u00a0years in games, from artist to\u00a0art director. Kick the Buddy, Bowmasters and others have been installed over a\u00a0billion times.'], product: ['10+\u00a0лет в\u00a0играх: от\u00a0художника до\u00a0арт-директора. Kick the Buddy, Bowmasters и\u00a0другие игры скачали больше миллиарда раз.', '10+\u00a0years in games, from artist to\u00a0art director. Kick the Buddy, Bowmasters and others have been installed over a\u00a0billion times.'] },
     kitH: { idea: ['за\u00a0{proto}', 'for\u00a0{proto}'], product: ['за\u00a0{proto}', 'for\u00a0{proto}'] },
@@ -7450,8 +7449,8 @@ html.ny-on #slotA .p-time{margin-top:4px}
     kitB: { idea: ['Обсудить мой прототип · {proto}', 'Discuss my prototype · {proto}'], product: ['Обсудить мой прототип · {proto}', 'Discuss my prototype · {proto}'] },
     b0: { idea: ['◆ Идея на словах', '◆ The idea in words'], product: ['◆ Где сложно клиенту', '◆ Where customers struggle'] },
     b2: { idea: ['✦ Прототип ROCH', '✦ ROCH prototype'], product: ['✦ Что можно изменить', '✦ What could change'] },
-    barS: { idea: ['Прототип', 'Prototype'], product: ['Разбор', 'Review'] },
-    barB: { idea: ['{proto}', '{proto}'], product: ['{review}', '{review}'] },
+    barS: { idea: ['Первая версия', 'First version'], product: ['Разбор', 'Review'] },
+    barB: { idea: ['за\u00a024\u00a0часа', 'in\u00a024\u00a0hours'], product: ['2\u00a0рабочих дня', '2\u00a0business days'] },
     barC: { idea: ['Обсудить', 'Discuss'], product: ['Заказать', 'Request'] },
     badge: { idea: ['Для вашей идеи', 'For your idea'], product: ['Для вашего продукта', 'For your product'] },
     chatYou: { idea: ['ТЗ у меня пока нет', 'I don’t have a spec yet'], product: ['Люди заходят, но не покупают', 'People visit but don’t buy'] },
@@ -7527,7 +7526,7 @@ html.ny-on #slotA .p-time{margin-top:4px}
     renderOffers();
     renderHero(move);
     Array.prototype.forEach.call(document.querySelectorAll('[data-md]'), function(el){
-      var d = MD[el.getAttribute('data-md')], box = el.querySelector('.mqi') || el, v = d ? nb(L10(d.ny && OFFERS.proto.was && VIEW.mode === 'idea' ? d.ny : d[VIEW.mode] || d.idea)) : ''; if(!d || box.textContent === v) return;
+      var d = MD[el.getAttribute('data-md')], box = el.querySelector('.mqi') || el, v = d ? nb(L10(d[VIEW.mode] || d.idea)) : ''; if(!d || box.textContent === v) return;
       box.textContent = v;
       if(move){ el.classList.remove('md-in'); void el.offsetWidth; el.classList.add('md-in'); }
     });
